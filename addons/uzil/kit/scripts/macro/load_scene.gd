@@ -10,10 +10,10 @@ var is_auto_load : bool = true
 @export
 var is_release_current : bool = true
 
-## 下一個要讀取的場景
+## 預設下一個要讀取的場景
 ## 不能直接用PackedScene, 因為這樣會因為資源關連而直接預載. 無法實現一些動態需求.
 @export
-var next_scene_path : String = ""
+var next_scene_path_default : String = ""
 
 ## 場景 名稱:路徑 表
 @export
@@ -33,7 +33,7 @@ func _ready () :
 
 ## 切換場景
 func change_scene () :
-	var path : String = self.next_scene_path
+	var path : String = self.next_scene_path_default
 	
 	# 若 執行命令 有 指定讀取場景
 	for each in OS.get_cmdline_args() :

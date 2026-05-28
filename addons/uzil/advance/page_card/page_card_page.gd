@@ -154,11 +154,11 @@ func combo (combo_id: String, query_mode: int = -1) :
 	return self.query(query_str, query_mode)
 
 ## 查詢
-func query (query_str: String, query_mode: int = -1) :
+func query (query_str: String, query_mode: int = -1, with_base := true) :
 	if self._is_query_prepared == false :
 		self.prepare_query()
 	
-	if not self.base_query.is_empty() :
+	if with_base and not self.base_query.is_empty() :
 		query_str = "%s %s" % [self.base_query, query_str]
 	
 	self.current_query = query_str

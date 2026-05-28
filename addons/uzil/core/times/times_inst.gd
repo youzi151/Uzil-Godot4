@@ -105,7 +105,7 @@ func is_paused () :
 	return self._is_pause_vals.current()
 
 ## 取得 當前時間 (豪秒)
-func now () :
+func now () -> int :
 	return self._time
 
 ## 取得 該幀時間差 (豪秒)

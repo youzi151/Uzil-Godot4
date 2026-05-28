@@ -153,8 +153,8 @@ func get_cards () :
 	return self._cards.duplicate()
 
 ## 查詢
-func query (query_str: String, query_mode: int = -1) :
-	self.get_page().query(query_str, query_mode)
+func query (query_str: String, query_mode: int = -1, with_base := true) :
+	self.get_page().query(query_str, query_mode, with_base)
 	return self
 
 ## 重新開始
@@ -306,6 +306,8 @@ func change (page_id: String, data := {}) :
 	if not self._page_stack.has(last_page) :
 		await last_page.deactive(data)
 
+## 導航至頁面
+## 依照頁面樹路徑, 可能會先退回父層頁面, 然後再前進子層頁面.
 func nav (page_id, options := {}) :
 	#G.print("self._page_stack")
 	#G.print(self._page_stack.map(func(a):return a.id))
@@ -351,14 +353,14 @@ func nav (page_id, options := {}) :
 	
 	# 倒回路徑上 的 頁面 (不包含基底或目標)
 	var backward_pages : Array = []
-	for idx in range(backward_path_size) :
+	for idx in backward_path_size :
 		var each = backward_path[idx]
 		var page = self._graph_id_to_page[each]
 		backward_pages.push_back(page)
 	
 	# 前進路徑上 的 頁面 (不包含目標)
 	var forward_pages : Array = []
-	for idx in range(forward_path_size) :
+	for idx in forward_path_size :
 		var each = forward_path[idx]
 		var page = self._graph_id_to_page[each]
 		forward_pages.push_back(page)
@@ -421,12 +423,12 @@ func refresh (transition_fn = null, transition_data := {}) :
 	for each in self._card_to_active_vals :
 		self._card_to_active_vals[each].clear()
 	
-	# 設置 所有 卡片與啟用狀態多重數值 為 預設啟用
+	# 設置 所有 卡片與啟用狀態多重數值 為 預設關閉
 	for card in self._cards :
 		self._card_to_active_vals[card].set_default(false)
 	
 	# 每個頁面
-	for page in self._pages :
+	for page in self._page_stack :
 		# 取得 頁面的卡片與啟用狀態
 		var card_to_state : Dictionary = page.get_card_to_state()
 		#G.print("page[%s] %s" % [page.id, card_to_state.keys().map(func(a): return "%s : %s" % [a.id, card_to_state[a]])])

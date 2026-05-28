@@ -35,7 +35,7 @@ func _init (_UTQ) :
 # Public =====================
 
 ## 清空資料
-func clear_datas () :
+func clear_data () :
 	self.target_to_data.clear()
 
 ## 設定目標資料
