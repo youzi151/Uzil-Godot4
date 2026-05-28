@@ -63,7 +63,6 @@ func read (inst, file_path: String, routes: Array, options: Dictionary) :
 			cfg_file = self._read_file(regular_path)
 			if cfg_file == null and OS.has_feature("web") :
 				cfg_file = await self._read_file_webjs(regular_path)
-			
 			inst._path_to_cache[regular_path] = cfg_file
 			_read_path_to_cache[regular_path] = cfg_file
 		
@@ -154,7 +153,7 @@ func write (inst, file_path: String, route_to_val: Dictionary, options := {}) :
 	if exist_cfg == null :
 		exist_cfg = ConfigFile.new()
 	
-	# 喻社區快
+	# 預設區塊
 	var default_section : String = ""
 	if "section" in options :
 		default_section = options["section"]

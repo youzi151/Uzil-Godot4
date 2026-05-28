@@ -22,7 +22,7 @@ var TEMPLATE_PATHS : Array = []
 const FORMAT_VERSION := "1.0.0t"
 
 ## 存檔路徑
-const SAVE_FOLDER_ROOT_PC := "./userdata"
+const SAVE_FOLDER_ROOT_PC := "file://userdata"
 const SAVE_FOLDER_ROOT_MOBILE := "user://userdata"
 const SAVE_FOLDER_ROOT_WEB := "user://userdata"
 var SAVE_FOLDER_ROOT_CUSTOM := ""

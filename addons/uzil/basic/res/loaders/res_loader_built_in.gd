@@ -154,6 +154,7 @@ func process (_dt) :
 		
 		# 若不存在
 		if not ResourceLoader.exists(task.path, task.type_hint) :
+			if self.is_debug : G.print("not exist : %s" % task.path)
 			# 設置 空資源
 			task.res = null
 			# 加入 已結束任務

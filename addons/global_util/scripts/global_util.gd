@@ -91,16 +91,18 @@ func load_script (path: String, is_reload := false) :
 
 ## 路徑
 func path (path: String) :
+	if path.begins_with("file://"):
+		path = self.get_current_file_path().path_join(path.right(-7))
 	if path.begins_with("./") :
-		path = self.get_current_file_path().path_join(path.simplify_path())
-	return path
+		path = self.get_current_file_path().path_join(path.right(-2))
+	return path.simplify_path()
 
 ## 取得當前檔案路徑
 func get_current_file_path () :
 	if OS.has_feature("editor") :
 		return ProjectSettings.globalize_path("res://")
 	elif OS.has_feature("pc") :
-		return OS.get_executable_path()
+		return OS.get_executable_path().get_base_dir()
 		
 	return ""
 

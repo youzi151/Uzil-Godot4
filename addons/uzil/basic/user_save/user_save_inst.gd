@@ -80,7 +80,7 @@ func writes (file_path: String, route_to_val: Dictionary, options := {}) :
 func _get_regular_path (file_path) -> String :
 	var path_var : Dictionary = self.setting.get_path_var()
 	path_var["FILE"] = file_path
-	return self._base_path.format(path_var).simplify_path()
+	return G.path(self._base_path.format(path_var))
 
 ## 是否使用快取
 func _is_allow_cache (options: Dictionary) -> bool :
