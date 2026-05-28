@@ -46,6 +46,8 @@ var gdscript
 var signals
 ## 輸入
 var input
+## 視圖內容
+var viewport_content
 ## 節點
 var node
 ## UI
@@ -89,7 +91,7 @@ func index (Uzil, _parent_index) :
 			self._class._Signals = Uzil.load_script(self.PATH.path_join("signals.gd"))
 			self._class._Input = Uzil.load_script(self.PATH.path_join("input/input.gd"))
 			self._class._Keycode = Uzil.load_script(self.PATH.path_join("input/keycode.gd"))
-			self._class._ViewportMouse = Uzil.load_script(self.PATH.path_join("input/viewport_mouse/viewport_mouse.gd"))
+			self._class._ViewportContent = Uzil.load_script(self.PATH.path_join("viewport_content/viewport_content.gd"))
 			self._class._Node = Uzil.load_script(self.PATH.path_join("node.gd"))
 			self._class._UI = Uzil.load_script(self.PATH.path_join("ui.gd"))
 			self._class._Dictionary = Uzil.load_script(self.PATH.path_join("dictionary.gd"))
@@ -142,9 +144,11 @@ func init (__parent_index) :
 	self.screenshot = self._class._Screenshot.new()
 	self.bmp = self._class._BMP.new()
 	
+	self.viewport_content = self._class._ViewportContent.new()
+	self.viewport_content.init(self)
+	
 	self.input = self._class._Input.new().init(self, {
 		"keycode" : self._class._Keycode.new(),
-		"viewport_mouse" : self._class._ViewportMouse.new(),
 	})
 	
 	return self
