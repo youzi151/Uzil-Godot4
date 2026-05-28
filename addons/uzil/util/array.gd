@@ -19,6 +19,13 @@ func filter (arr: Array, fn: Callable) -> Array :
 			result.push_back(val)
 	return result
 
+func intersects (arr1: Array, arr2: Array) -> Array :
+	var arr := arr1.duplicate()
+	for each in arr2 :
+		if not arr.has(each) :
+			arr.push_back(each)
+	return arr
+
 func is_intersects (arr1: Array, arr2: Array) -> bool :
 	for v in arr1 :
 		if arr2.has(v) :

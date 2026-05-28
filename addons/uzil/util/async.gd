@@ -53,7 +53,7 @@ func signal_waiter () :
 func each (list_or_dict, fn_each: Callable, options := {}) :
 	
 	# 總數
-	var count = list_or_dict.size()
+	var count : int = list_or_dict.size()
 	
 	# 當 完成
 	var fn_done := Callable()

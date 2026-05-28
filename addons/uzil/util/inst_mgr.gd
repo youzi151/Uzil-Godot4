@@ -20,8 +20,9 @@ var destroy_inst_fn : Callable
 
 # GDScript ===================
 
-func _init (create_fn: Callable, destroy_fn: Callable = Callable()) :
-	self.create_inst_fn = create_fn
+func _init (create_fn: Callable = Callable(), destroy_fn: Callable = Callable()) :
+	if not create_fn.is_null() :
+		self.create_inst_fn = create_fn
 	if not destroy_fn.is_null() :
 		self.destroy_inst_fn = destroy_fn
 
@@ -35,8 +36,9 @@ func _init (create_fn: Callable, destroy_fn: Callable = Callable()) :
 func inst (key = "") :
 	var inst = null
 	if not self.key_to_inst.has(key) :
-		inst = self.create_inst_fn.call(key)
-		self.key_to_inst[key] = inst
+		if not self.create_inst_fn.is_null() :
+			inst = self.create_inst_fn.call(key)
+			self.key_to_inst[key] = inst
 	else :
 		inst = self.key_to_inst[key]
 	return inst
@@ -49,3 +51,7 @@ func del (key) :
 	if not self.destroy_inst_fn.is_null() :
 		self.destroy_inst_fn.call(inst)
 		
+
+## 註冊
+func reg (key, inst) :
+	self.key_to_inst[key] = inst

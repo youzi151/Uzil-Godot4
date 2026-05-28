@@ -28,14 +28,17 @@ class WaitCtrlr :
 	signal on_emit
 	
 	## 建構
-	func _init (_signal: Signal) :
+	func _init (_signal := Signal()) :
 		# 設置 訊號
 		self.signal_connected = _signal
 		# 開始等候訊號
 		self._start_wait()
 		# 取 最後一個連接 為 已連接callable
-		self.callable_connected = self.signal_connected.get_connections().back()[&"callable"]
+		if not self.signal_connected.is_null() :
+			self.callable_connected = self.signal_connected.get_connections().back()[&"callable"]
 	func _start_wait () :
+		if self.signal_connected.is_null() : return
+		
 		# 等候訊號
 		await self.signal_connected
 		# 觸發 已完成
@@ -47,6 +50,8 @@ class WaitCtrlr :
 	func _notification (what: int) -> void :
 		if what != NOTIFICATION_PREDELETE : return
 		#print("NOTIFICATION_PREDELETE : %s" % self.signal_connected.get_name())
+		
+		if self.signal_connected.is_null() : return
 		
 		# 移除 已連接
 		if self.signal_connected.is_connected(self.callable_connected) :
@@ -65,7 +70,7 @@ class WaitCtrlr :
 
 
 ## 建立 等候控制器
-func wait_ctrlr (_signal: Signal) :
+func wait_ctrlr (_signal := Signal()) :
 	return WaitCtrlr.new(_signal)
 
 ## 清空 連接

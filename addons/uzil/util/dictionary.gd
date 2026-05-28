@@ -262,6 +262,13 @@ func map (dict: Dictionary, fn: Callable) -> Dictionary :
 		result[key] = new_val
 	return result
 
+func mapkv (dict: Dictionary, fn: Callable) -> Dictionary :
+	var result := {}
+	for key in dict :
+		var kvarr : Array = fn.call(key, dict[key])
+		result[kvarr[0]] = kvarr[1]
+	return result
+
 func filter (dict: Dictionary, fn: Callable) -> Dictionary :
 	var result := {}
 	for key in dict :
@@ -292,3 +299,27 @@ func get_from_dicts (key: String, dicts: Array, default_res = null) :
 func get_from_dict (key: String, dict: Dictionary, default_res = null) :
 	if dict.has(key) : return dict[key]
 	return default_res
+
+func sum_from_array (arr: Array) -> Dictionary :
+	var dict := {}
+	for each in arr :
+		dict[each] = dict[each] + 1 if dict.has(each) else 1
+	return dict
+
+func sum_add (sum_dict: Dictionary, to_add_dict: Dictionary) :
+	var new_dict := sum_dict.duplicate()
+	for to_add_key in to_add_dict :
+		new_dict[to_add_key] = new_dict.get(to_add_key, 0) + to_add_dict[to_add_key]
+	return new_dict
+
+func sum_sub (sum_dict: Dictionary, to_sub_dict: Dictionary, erase_if_zero := true) :
+	var new_dict := sum_dict.duplicate()
+	for to_sub_key in to_sub_dict :
+		var cur : int = new_dict.get(to_sub_key, 0)
+		var to_sub : int = to_sub_dict[to_sub_key]
+		var nxt : int = cur - to_sub
+		if erase_if_zero and nxt <= 0 :
+			new_dict.erase(to_sub_key)
+		else :
+			new_dict[to_sub_key] = nxt
+	return new_dict

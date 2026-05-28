@@ -32,7 +32,7 @@ var _max := 0
 var _rng_seed = null
 
 # 目前的結果
-var _peeked_idx = null
+var _peeked_idx : int = -1
 
 # 最後一次的結果
 var _last_res = null
@@ -121,7 +121,7 @@ func reset () :
 
 # 取出下一個
 func next () :
-	if self._rates.size() == 0 : return null
+	if self._rates.size() == 0 : return -1
 	
 	var res = self.peek()
 	
@@ -136,7 +136,7 @@ func next () :
 		self._pool[self._peeked_idx] = left_count
 	
 	# 移除 當前暫存	
-	self._peeked_idx = null
+	self._peeked_idx = -1
 	
 	# 存為前次結果
 	self._last_res = res
@@ -148,10 +148,10 @@ func next () :
 
 # 查看下一個
 func peek () :
-	if self._peeked_idx == null :
+	if self._peeked_idx == -1 :
 		self._peeked_idx = self._gen_idx()
-	if self._peeked_idx == null :
-		return null
+	if self._peeked_idx == -1 :
+		return -1
 	return self._get_res(self._peeked_idx)
 
 # 產生隨機
@@ -169,7 +169,7 @@ func _gen_idx () :
 
 	match pool_size :
 		0 : 
-			return null
+			return -1
 		1 :
 			target_idx = self._pool.keys()[0]
 		_ :

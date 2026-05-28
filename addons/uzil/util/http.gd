@@ -142,7 +142,6 @@ func post_data (url: String, data: Dictionary, opts := {}) :
 		
 		# 當完成
 		request.request_completed.connect(func(_result, _response_code, _headers, _body):
-			G.print("http : response %s" % response.res)
 			# 若 成功
 			if _result == HTTPRequest.RESULT_SUCCESS :
 				# 取出並設置結果
@@ -155,13 +154,17 @@ func post_data (url: String, data: Dictionary, opts := {}) :
 			http_node.remove_child(request)
 			request.queue_free()
 			
+			if opts.get("debug", false) :
+				G.print("http : res %s code %s response %s" % [_result, _response_code, response.res])
+			
 			# 通知等候器
 			signal_waiter.emit()
 		)
 		http_node.add_child(request)
 		
 		# 送出請求
-		G.print("http : send request : %s" % [data_str])
+		if opts.get("debug", false) :
+			G.print("http : send request : %s" % [data_str])
 		var error := request.request(url, headers, HTTPClient.METHOD_POST, data_str)
 		# 若 沒有成功送出
 		if error != OK :
