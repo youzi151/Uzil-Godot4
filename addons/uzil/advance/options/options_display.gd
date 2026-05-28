@@ -115,6 +115,7 @@ func load_config (file_path := "", target_display_keys: Array = [], save_key_tag
 	if save_key_tag != null : 
 		to_load_keys.push_back(self._get_key_window_size(save_key_tag))
 		to_load_keys.push_back(self._get_key_window_borderless(save_key_tag))
+		to_load_keys.push_back(self._get_key_window_screen(save_key_tag))
 		to_load_keys.push_back(self._get_key_window_fullscreen_mode(save_key_tag))
 		to_load_keys.push_back(self._get_key_viewport_scaling_3d_scale(save_key_tag))
 	# 若 無指定 則 以每個display的key作為 設置檔中的display tag
@@ -122,6 +123,7 @@ func load_config (file_path := "", target_display_keys: Array = [], save_key_tag
 		for each in windows :
 			to_load_keys.push_back(self._get_key_window_size(each))
 			to_load_keys.push_back(self._get_key_window_borderless(each))
+			to_load_keys.push_back(self._get_key_window_screen(each))
 			to_load_keys.push_back(self._get_key_window_fullscreen_mode(each))
 		for each in viewports :
 			to_load_keys.push_back(self._get_key_viewport_scaling_3d_scale(each))
@@ -157,7 +159,6 @@ func get_window_borderless (window_key := "", _is_from_state := true) -> bool :
 		var state = self._get_window_state(window_key, "borderless")
 		if state != null : return state
 	
-	
 	var window : Window = self.get_window(window_key)
 	return window.get_flag(Window.FLAG_BORDERLESS)
 
@@ -166,6 +167,22 @@ func set_window_borderless (is_borderless: bool, window_key := "", is_save_to_co
 	self._set_state_window(window_key, "borderless", is_borderless)
 	if is_save_to_config :
 		await self._write_to_config(self._get_key_window_borderless(window_key), is_borderless)
+
+## 取得 螢幕
+func get_window_screen (window_key := "", _is_from_state := true) -> int :
+	if _is_from_state :
+		var state = self._get_window_state(window_key, "screen")
+		if state != null : return state
+	
+	var window : Window = self.get_window(window_key)
+	return DisplayServer.window_get_current_screen(window.get_window_id())
+
+## 設置 螢幕
+func set_window_screen (screen: int, window_key := "", is_save_to_config := true) :
+	self._set_state_window(window_key, "screen", screen)
+	if is_save_to_config :
+		await self._write_to_config(self._get_key_window_screen(window_key), screen)
+
 
 ## 取得 視窗模式
 func get_window_fullscreen_mode (window_key := "", _is_from_state := true) -> int :
@@ -207,6 +224,10 @@ func _load_config_window (window_key: String, configs: Dictionary, save_key_tag 
 	
 	if save_key_tag == null :
 		save_key_tag = window_key
+	
+	var key_screen = self._get_key_window_screen(save_key_tag)
+	if configs.has(key_screen) :
+		self.set_window_screen(configs[key_screen], window_key, false)
 	
 	# 視窗尺寸 (預設 全螢幕 不由模板檔決定)
 	var window_size = DisplayServer.screen_get_size(0)
@@ -290,6 +311,15 @@ func _set_state_viewport (key: String, attr: String, val) :
 ## 但此方法可能會在 display/window/stretch/mode 非 disabled 時造成問題.
 func _apply_to_main_window (state: Dictionary) :
 	var window_id := 0
+	
+	var screen := DisplayServer.window_get_current_screen(window_id)
+	if "screen" in state :
+		var cur = screen
+		var nxt = state["screen"]
+		if cur != nxt :
+			DisplayServer.window_set_current_screen(nxt, window_id)
+			screen = nxt
+	
 	var window_mode = DisplayServer.window_get_mode(window_id)
 	if "fullscreen" in state :
 		var cur = window_mode
@@ -325,6 +355,13 @@ func _apply_to_main_window (state: Dictionary) :
 
 ## 應用 至 視窗
 func _apply_to_window (window: Window, state: Dictionary) :
+	var screen := DisplayServer.window_get_current_screen(window.get_window_id())
+	if "screen" in state :
+		var cur = screen
+		var nxt = state["screen"]
+		if cur != nxt :
+			DisplayServer.window_set_current_screen(nxt, window.get_window_id())
+			screen = nxt
 	
 	if state.has("fullscreen") :
 		var cur = window.mode
@@ -391,6 +428,10 @@ func _get_key_window_size (window_key: String) -> String :
 ## 取得 視窗無邊框 的 關鍵字
 func _get_key_window_borderless (window_key: String) -> String :
 	return self._get_key_with_suffix(window_key, "window%s_borderless")
+
+## 取得 視窗所在螢幕 的 關鍵字
+func _get_key_window_screen (window_key: String) -> String :
+	return self._get_key_with_suffix(window_key, "window%s_screen")
 
 ## 取得 視窗內容比例 的 關鍵字
 #func _get_key_window_content_scale (window_key: String) -> String :
