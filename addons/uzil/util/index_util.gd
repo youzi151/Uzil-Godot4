@@ -31,6 +31,8 @@ var Graph
 var InstMgr
 ## 實例管理節點
 var InstMgrNode
+## 位元組交換器
+var BytesTransfer
 
 # inst ==========
 
@@ -46,6 +48,8 @@ var signals
 var input
 ## 節點
 var node
+## UI
+var ui
 ## 字典
 var dict
 ## 陣列
@@ -87,6 +91,7 @@ func index (Uzil, _parent_index) :
 			self._class._Keycode = Uzil.load_script(self.PATH.path_join("input/keycode.gd"))
 			self._class._ViewportMouse = Uzil.load_script(self.PATH.path_join("input/viewport_mouse/viewport_mouse.gd"))
 			self._class._Node = Uzil.load_script(self.PATH.path_join("node.gd"))
+			self._class._UI = Uzil.load_script(self.PATH.path_join("ui.gd"))
 			self._class._Dictionary = Uzil.load_script(self.PATH.path_join("dictionary.gd"))
 			self._class._Array = Uzil.load_script(self.PATH.path_join("array.gd"))
 			self._class._AES = Uzil.load_script(self.PATH.path_join("aes.gd"))
@@ -99,6 +104,7 @@ func index (Uzil, _parent_index) :
 			
 			# class
 			self.Graph = Uzil.load_script(self.PATH.path_join("graph/graph.gd"))
+			self.BytesTransfer = Uzil.load_script(self.PATH.path_join("bytes_transfer.gd"))
 			self.InstMgr = Uzil.load_script(self.PATH.path_join("inst_mgr.gd"))
 			self.InstMgrNode = Uzil.load_script(self.PATH.path_join("inst_mgr_node.gd"))
 
@@ -127,6 +133,7 @@ func init (__parent_index) :
 	self.aes = self._class._AES.new()
 	self.string = self._class._String.new()
 	self.node = self._class._Node.new()
+	self.ui = self._class._UI.new()
 	self.dict = self._class._Dictionary.new()
 	self.array = self._class._Array.new()
 	self.uniq_id = self._class._UniqID.new()
