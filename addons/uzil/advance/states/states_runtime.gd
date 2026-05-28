@@ -43,6 +43,9 @@ var _is_transition_busy := false
 ## 是否除錯
 var is_debug := false
 
+## 是否已經建置
+var _is_setup := false
+
 ## 是否已開始
 var _is_start := false
 
@@ -78,6 +81,9 @@ func start (root = null) :
 
 ## 建置
 func setup () :
+	if self._is_setup : return
+	self._is_setup = true
+	
 	# 每個狀態 呼叫 建置
 	var args := [self, null]
 	for each in self.states_inst.id_to_state.values() :
@@ -96,7 +102,9 @@ func process (_dt: float) :
 ## 前往 狀態
 func go_state (id_or_state, is_force := false) :
 	# 若 狀態轉換中 則 返回 (關係較大, 不得強制)
-	if self._is_state_in_trans : return false
+	if self._is_state_in_trans : 
+		G.error("[states_runtime] inst[%s] go_state state[%s] failed, still in trans" % [self, id_or_state])
+		return false
 	
 	# 若 當前轉場 存在 則
 	if self.current_transition != null :
@@ -108,20 +116,21 @@ func go_state (id_or_state, is_force := false) :
 	
 	var next_state_id := ""
 	var next_state = null
-	if typeof(id_or_state) == TYPE_STRING :
-		next_state_id = id_or_state
-		next_state = self.states_inst.get_state(id_or_state)
-	else :
-		next_state = id_or_state
+	match typeof(id_or_state) :
+		TYPE_STRING, TYPE_STRING_NAME :
+			next_state_id = str(id_or_state)
+			next_state = self.states_inst.get_state(id_or_state)
+		_ :
+			next_state = id_or_state
 	
 	# 若 缺少 指定狀態 則 返回
 	if next_state == null and not next_state_id.is_empty() : 
-		G.print("[states_runtime] inst[%s] go_state state[%s] not found." % [next_state_id])
+		G.print("[states_runtime] inst[%s] go_state state[%s] not found." % [self, next_state_id])
 		return false
 	
 	# 若 已鎖住狀態 且 非強制 則 設置 為 下一個狀態
 	if self._is_locked and not is_force :
-		G.print("[states_runtime] inst[%s] set next_state : %s" % [next_state.id])
+		G.print("[states_runtime] inst[%s] set next_state : %s" % [self, next_state.id])
 		self._next_state = next_state
 		return false
 	else :

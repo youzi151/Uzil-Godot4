@@ -9,37 +9,31 @@
 
 ## 初始化設置
 func setup (runtime, state) :
-	var data : Dictionary = state.data
-	var vars = runtime.vars(state)
-	
-	if data.has("msg_enter") :
-		vars.set_var("msg_enter", data["msg_enter"])
-	elif data.has("msg") :
-		vars.set_var("msg_enter", data["msg"])
-	
-	if data.has("msg_process") :
-		vars.set_var("msg_process", data["msg_process"])
-	
-	if data.has("msg_exit") :
-		vars.set_var("msg_exit", data["msg_exit"])
+	pass
 
 ## 推進
 func process (runtime, state, _dt) :
-	var msg : String = runtime.vars(state).get_var("msg_process", "")
-	if msg.is_empty() : return
-	G.print(msg)
+	var data : Dictionary = state.data
+	var dict_util = UREQ.acc(&"Uzil:Util").dict
+	var msg = dict_util.get_with_fallbacks(data, ["print.msg_process", "msg_process"], null)
+	if msg != null:
+		G.print(msg)
 
 ## 當 狀態 進入
 func on_enter (runtime, state) :
-	var msg : String = runtime.vars(state).get_var("msg_enter", "")
-	if msg.is_empty() : return
-	G.print(msg)
+	var data : Dictionary = state.data
+	var dict_util = UREQ.acc(&"Uzil:Util").dict
+	var msg = dict_util.get_with_fallbacks(data, ["print.msg_enter", "msg_enter"], null)
+	if msg != null:
+		G.print(msg)
 
 ## 當 狀態 離開
 func on_exit (runtime, state) :
-	var msg : String = runtime.vars(state).get_var("msg_exit", "")
-	if msg.is_empty() : return
-	G.print(msg)
+	var data : Dictionary = state.data
+	var dict_util = UREQ.acc(&"Uzil:Util").dict
+	var msg = dict_util.get_with_fallbacks(data, ["print.msg_exit", "msg_exit"], null)
+	if msg != null:
+		G.print(msg)
 
 # Public =====================
 
