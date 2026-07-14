@@ -228,7 +228,7 @@ func query (query_str: String, query_mode: int = -1, with_base := true) :
 ## 準備 查詢相關
 func prepare_query () :
 	# 清空
-	self._utq_inst.clear_data()
+	self._utq_inst.clear_datas()
 	
 	# 每張 該頁面中的卡片
 	var card_list : Array = self.get_cards()
