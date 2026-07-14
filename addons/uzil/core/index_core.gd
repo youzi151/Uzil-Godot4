@@ -27,10 +27,10 @@ var Times
 var ObjPool
 ## 變數庫
 var Vars
-## 多重數值
-var Vals
+## 競標數值
+var BidVal
 ## 總結數值
-var SumVals
+var SumVal
 
 # inst ==========
 
@@ -43,11 +43,11 @@ func index (Uzil, _parent_index) :
 	self.PATH = _parent_index.PATH.path_join("core")
 	
 	# class
-	self.Vals = Uzil.load_script(self.PATH.path_join("vals/vals.gd"))
+	self.BidVal = Uzil.load_script(self.PATH.path_join("bid_val/bid_val.gd"))
 		
-	# 綁定 索引 多重變數
-	UREQ.bind(&"Uzil", &"Core.Vals", self.Vals, {
-		"alias" : ["Vals"]
+	# 綁定 索引 競標變數
+	UREQ.bind(&"Uzil", &"Core.BidVal", self.BidVal, {
+		"alias" : ["BidVal"]
 	})
 	
 	# sub index
@@ -69,8 +69,8 @@ func index (Uzil, _parent_index) :
 	self.Vars = Uzil.load_script(self.PATH.path_join("vars/index_vars.gd")).new()
 	self.sub_indexes.push_back(self.Vars)
 	
-	self.SumVals = Uzil.load_script(self.PATH.path_join("sum_vals/index_sum_vals.gd")).new()
-	self.sub_indexes.push_back(self.SumVals)
+	self.SumVal = Uzil.load_script(self.PATH.path_join("sum_val/index_sum_val.gd")).new()
+	self.sub_indexes.push_back(self.SumVal)
 	
 	# 建立索引
 	for each in self.sub_indexes :

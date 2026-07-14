@@ -19,8 +19,8 @@ var _cards : Array = []
 ## 快取 ID:卡片表
 var _id_to_card : Dictionary = {}
 
-## 卡片:(多重數值)啟用狀態
-var _card_to_active_vals : Dictionary = {}
+## 卡片:(競標數值)啟用狀態
+var _card_to_active_bidval : Dictionary = {}
 
 ## 當前頁面
 var _current_page = null
@@ -80,9 +80,9 @@ func reg_card (card) :
 	if not card.id.is_empty() :
 		self._id_to_card[card.id] = card
 	
-	# 添加 啟用狀態(多重數值)
-	var is_active_vals = UREQ.acc(&"Uzil:Core.Vals").new().set_default(false)
-	self._card_to_active_vals[card] = is_active_vals
+	# 添加 啟用狀態(競標數值)
+	var is_active_bidval = UREQ.acc(&"Uzil:Core.BidVal").new().set_default(false)
+	self._card_to_active_bidval[card] = is_active_bidval
 	
 	self._root_page.add_card(card)
 	self._root_page.prepare_query()
@@ -184,10 +184,10 @@ func restart () :
 	self._page_stack.clear()
 	self._page_stack.push_back(self._root_page)
 	
-	# 清空 啟用狀態 多重數值
-	for card in self._card_to_active_vals :
-		var vals = self._card_to_active_vals[card]
-		vals.clear()
+	# 清空 啟用狀態 競標數值
+	for card in self._card_to_active_bidval :
+		var bidval = self._card_to_active_bidval[card]
+		bidval.clear()
 	
 	# 刷新
 	self.calculate_page_tree()
@@ -419,31 +419,31 @@ func refresh (transition_fn = null, transition_data := {}) :
 	if transition_fn == null :
 		transition_fn = self.default_transition_fn
 	
-	# 清空 所有 卡片與啟用狀態多重數值
-	for each in self._card_to_active_vals :
-		self._card_to_active_vals[each].clear()
+	# 清空 所有 卡片與啟用狀態競標數值
+	for each in self._card_to_active_bidval :
+		self._card_to_active_bidval[each].clear()
 	
-	# 設置 所有 卡片與啟用狀態多重數值 為 預設關閉
+	# 設置 所有 卡片與啟用狀態競標數值 為 預設關閉
 	for card in self._cards :
-		self._card_to_active_vals[card].set_default(false)
+		self._card_to_active_bidval[card].set_default(false)
 	
 	# 每個頁面
 	for page in self._page_stack :
 		# 取得 頁面的卡片與啟用狀態
 		var card_to_state : Dictionary = page.get_card_to_state()
 		#G.print("page[%s] %s" % [page.id, card_to_state.keys().map(func(a): return "%s : %s" % [a.id, card_to_state[a]])])
-		# 每個 卡片:啟用狀態 設置到 多重數值
+		# 每個 卡片:啟用狀態 設置到 競標數值
 		for card in card_to_state :
 			if not self._cards.has(card) :
 				G.error("[PageCard.Inst] inst not include card %s" % [card])
 				continue
-			self._card_to_active_vals[card].set_data(page, card_to_state[card])
+			self._card_to_active_bidval[card].set_data(page, card_to_state[card])
 	
-	# 所有 卡片與啟用狀態多重數值
-	for card in self._card_to_active_vals :
-		var vals = self._card_to_active_vals[card]
-		var is_active = vals.current()
-		var user = vals.current_user()
+	# 所有 卡片與啟用狀態競標數值
+	for card in self._card_to_active_bidval :
+		var bidval = self._card_to_active_bidval[card]
+		var is_active = bidval.current()
+		var user = bidval.current_user()
 		
 		# 依照數值 排到 待啟用 或 待關閉
 		if is_active : to_active.push_back(card)

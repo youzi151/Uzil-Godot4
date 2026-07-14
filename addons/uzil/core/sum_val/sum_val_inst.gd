@@ -1,5 +1,5 @@
 
-## SumVals.Inst 總結數值
+## SumVal.Inst 總結數值
 ##
 ## 每筆資料持有多個子資料, 可依照自身的值 與 子資料 的 總結算值 進行 總結算.[br]
 ## 透過不同的路由, 可建立與取得不同階層的資料. [br]
@@ -25,7 +25,7 @@ var _result_modifier_fn : Callable
 
 func _init () :
 	self._root_data = self._new_data("", null)
-	self._summary_val_fn = func(val, _sub_vals): return val
+	self._summary_val_fn = func(val, _sub_val): return val
 	self._result_modifier_fn = func(val): return val
 	
 # Public =====================
@@ -226,8 +226,8 @@ func _get_data (route_or_data, is_new_if_not_exist = true) :
 
 ## 建立 資料
 func _new_data (route, parent) :
-	var SumVals = UREQ.acc(&"Uzil:SumVals")
-	var data = SumVals.Data.new()
+	var SumVal = UREQ.acc(&"Uzil:SumVal")
+	var data = SumVal.Data.new()
 	
 	data.route = route
 	data.parent_data = parent

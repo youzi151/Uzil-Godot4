@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://djoxwlrttiqk4"]
+[gd_scene format=3 uid="uid://djoxwlrttiqk4"]
 
-[ext_resource type="Script" uid="uid://dl01c76g7r6w" path="res://addons/uzil/core/vals/_test/test_vals.gd" id="1_dp4qx"]
+[ext_resource type="Script" uid="uid://dl01c76g7r6w" path="res://addons/uzil/core/bid_val/_test/test_bid_val.gd" id="1_dp4qx"]
 [ext_resource type="Script" uid="uid://b7fmh2t3s6awb" path="res://addons/uzil/test/misc/test_debug_log.gd" id="2_mvt15"]
 
-[node name="root" type="Control" node_paths=PackedStringArray("debug_log", "user_item_prefab", "user_item_container", "modifier_message_edit", "filter_tags_edit", "current_val_label")]
+[node name="root" type="Control" unique_id=387187152 node_paths=PackedStringArray("debug_log", "user_item_prefab", "user_item_container", "modifier_message_edit", "filter_tags_edit", "current_val_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,7 +18,7 @@ modifier_message_edit = NodePath("VBoxContainer2/HBoxContainer/VBoxContainer/Opt
 filter_tags_edit = NodePath("VBoxContainer2/HBoxContainer/VBoxContainer/Option1/HBoxContainer/TagEdit")
 current_val_label = NodePath("VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer/BoxContainer/RichTextLabel")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="."]
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=153041198]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,11 +27,11 @@ offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Control" type="Control" parent="VBoxContainer2"]
+[node name="Control" type="Control" parent="VBoxContainer2" unique_id=1986795803]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="debug_text_edit" type="TextEdit" parent="VBoxContainer2/Control"]
+[node name="debug_text_edit" type="TextEdit" parent="VBoxContainer2/Control" unique_id=1812680433]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,31 +40,31 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_mvt15")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2" unique_id=285876777]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/HBoxContainer" unique_id=50262040]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.8
 
-[node name="CurrentVal" type="Panel" parent="VBoxContainer2/HBoxContainer/VBoxContainer"]
+[node name="CurrentVal" type="Panel" parent="VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=810848983]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal" unique_id=731956830]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -0.0900269
 
-[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer"]
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer" unique_id=1588936241]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer/CenterContainer2"]
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer/CenterContainer2" unique_id=798535284]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -73,17 +73,17 @@ text = "[b]Current  Value[/b]"
 fit_content = true
 autowrap_mode = 0
 
-[node name="BoxContainer" type="BoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer"]
+[node name="BoxContainer" type="BoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer" unique_id=1378598525]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
 
-[node name="Control" type="Control" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer/BoxContainer"]
+[node name="Control" type="Control" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer/BoxContainer" unique_id=1650075593]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.01
 
-[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer/BoxContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer/BoxContainer" unique_id=825436917]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -93,18 +93,18 @@ text = "Current  Value"
 fit_content = true
 autowrap_mode = 0
 
-[node name="Option1" type="Panel" parent="VBoxContainer2/HBoxContainer/VBoxContainer"]
+[node name="Option1" type="Panel" parent="VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1093396226]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/Option1"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/Option1" unique_id=1561185159]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -0.0900269
 
-[node name="ModifyMsgTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/Option1/HBoxContainer"]
+[node name="ModifyMsgTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/Option1/HBoxContainer" unique_id=1883892392]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 size_flags_horizontal = 6
@@ -115,13 +115,13 @@ text = "[b]Modify Message[/b]"
 fit_content = true
 autowrap_mode = 0
 
-[node name="ModifyMsgEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/Option1/HBoxContainer"]
+[node name="ModifyMsgEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/Option1/HBoxContainer" unique_id=134493050]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
 placeholder_text = "string, int, float ..."
 
-[node name="TagTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/Option1/HBoxContainer"]
+[node name="TagTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/Option1/HBoxContainer" unique_id=25650831]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 size_flags_horizontal = 6
@@ -132,25 +132,25 @@ text = "[b]Tag Filters[/b]"
 fit_content = true
 autowrap_mode = 0
 
-[node name="TagEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/Option1/HBoxContainer"]
+[node name="TagEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/Option1/HBoxContainer" unique_id=1995879719]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
 placeholder_text = "postive, -negtive"
 
-[node name="UserPrefab" type="Panel" parent="VBoxContainer2/HBoxContainer/VBoxContainer"]
+[node name="UserPrefab" type="Panel" parent="VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=264954622]
 visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab" unique_id=1090518651]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.002
 anchor_bottom = 1.0
 offset_right = -0.0900269
 
-[node name="User" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer"]
+[node name="User" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer" unique_id=654312506]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
@@ -160,12 +160,12 @@ text = "[b]User[/b]"
 fit_content = true
 autowrap_mode = 0
 
-[node name="ColorRect" type="ColorRect" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer"]
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer" unique_id=2106034218]
 custom_minimum_size = Vector2(2, 0)
 layout_mode = 2
 color = Color(0.380392, 0.380392, 0.380392, 1)
 
-[node name="ValueTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer"]
+[node name="ValueTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer" unique_id=2030762849]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
@@ -174,13 +174,13 @@ text = "Value"
 fit_content = true
 autowrap_mode = 0
 
-[node name="ValueEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer"]
+[node name="ValueEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer" unique_id=1105453939]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
 placeholder_text = "string, int, float ..."
 
-[node name="TagTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer"]
+[node name="TagTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer" unique_id=133750055]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
@@ -189,13 +189,13 @@ text = "Tags"
 fit_content = true
 autowrap_mode = 0
 
-[node name="TagEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer"]
+[node name="TagEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer" unique_id=65281196]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 placeholder_text = "string"
 
-[node name="PriorityTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer"]
+[node name="PriorityTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer" unique_id=579714611]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
@@ -204,18 +204,18 @@ text = "Priority"
 fit_content = true
 autowrap_mode = 0
 
-[node name="PriorityEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer"]
+[node name="PriorityEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/UserPrefab/HBoxContainer" unique_id=2052788982]
 layout_direction = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.1
 placeholder_text = "int"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer2/HBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer2/HBoxContainer" unique_id=113022741]
 layout_mode = 2
 size_flags_stretch_ratio = 0.2
 
-[node name="simple" type="Button" parent="VBoxContainer2/HBoxContainer/VBoxContainer2"]
+[node name="simple" type="Button" parent="VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=805616223]
 custom_minimum_size = Vector2(132, 68)
 layout_mode = 2
 text = "test_simple()"

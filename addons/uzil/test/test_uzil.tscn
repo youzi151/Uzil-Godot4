@@ -9,11 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://q0oqeycbaq42" path="res://addons/uzil/basic/i18n/_test/test_i18n.tscn" id="4_eob11"]
 [ext_resource type="PackedScene" uid="uid://cd713gsxua2ru" path="res://addons/uzil/core/evt/_test/test_evt.tscn" id="4_umw4o"]
 [ext_resource type="PackedScene" uid="uid://bouka2j7rfq1n" path="res://addons/uzil/basic/user_save/_test/test_user_save.tscn" id="5_01i0l"]
-[ext_resource type="PackedScene" uid="uid://c7ee7kw0ftt0p" path="res://addons/uzil/core/sum_vals/_test/test_sum_vals.tscn" id="5_8c3gy"]
+[ext_resource type="PackedScene" uid="uid://c7ee7kw0ftt0p" path="res://addons/uzil/core/sum_val/_test/test_sum_val.tscn" id="5_8c3gy"]
 [ext_resource type="PackedScene" uid="uid://bt5bordmhgvn2" path="res://addons/uzil/basic/input_pipe/_test/test_input_pipe.tscn" id="5_qujxa"]
 [ext_resource type="PackedScene" uid="uid://8ht5kb7sav4q" path="res://addons/uzil/core/times/_test/test_times.tscn" id="5_w60v7"]
 [ext_resource type="PackedScene" uid="uid://cdnfj3kh5hfe6" path="res://addons/uzil/advance/page_card/_test/test_page_card.tscn" id="6_fo4cy"]
-[ext_resource type="PackedScene" uid="uid://djoxwlrttiqk4" path="res://addons/uzil/core/vals/_test/test_vals.tscn" id="6_netom"]
+[ext_resource type="PackedScene" uid="uid://djoxwlrttiqk4" path="res://addons/uzil/core/bid_val/_test/test_bid_val.tscn" id="6_netom"]
 [ext_resource type="PackedScene" uid="uid://dxffevoyf0xv" path="res://addons/uzil/core/vars/_test/test_vars.tscn" id="7_kq6kg"]
 [ext_resource type="PackedScene" uid="uid://bxe6jknufa3fq" path="res://addons/uzil/advance/options/_test/test_options_display.tscn" id="7_s7o2e"]
 [ext_resource type="PackedScene" uid="uid://b3rxanb1v50yy" path="res://addons/uzil/core/obj_pool/_test/test_obj_pool.tscn" id="9_ihyfe"]
@@ -183,7 +183,7 @@ scene = ExtResource("3_ys2r3")
 script = ExtResource("2_35jgj")
 scene = ExtResource("9_ihyfe")
 
-[node name="SumVals" type="Node" parent="scene/scenes/Core" unique_id=1534046080]
+[node name="SumVal" type="Node" parent="scene/scenes/Core" unique_id=1534046080]
 script = ExtResource("2_35jgj")
 scene = ExtResource("5_8c3gy")
 
@@ -191,7 +191,7 @@ scene = ExtResource("5_8c3gy")
 script = ExtResource("2_35jgj")
 scene = ExtResource("5_w60v7")
 
-[node name="Vals" type="Node" parent="scene/scenes/Core" unique_id=392904785]
+[node name="BidVal" type="Node" parent="scene/scenes/Core" unique_id=392904785]
 script = ExtResource("2_35jgj")
 scene = ExtResource("6_netom")
 

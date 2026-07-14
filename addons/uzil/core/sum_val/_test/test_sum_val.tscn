@@ -1,0 +1,331 @@
+[gd_scene format=3 uid="uid://c7ee7kw0ftt0p"]
+
+[ext_resource type="Script" uid="uid://dfwgb1rg0vn6c" path="res://addons/uzil/core/sum_val/_test/test_sum_val.gd" id="1_31kfj"]
+[ext_resource type="Script" uid="uid://b7fmh2t3s6awb" path="res://addons/uzil/test/misc/test_debug_log.gd" id="2_pde5q"]
+
+[node name="root" type="Control" unique_id=806240590 node_paths=PackedStringArray("debug_log", "opt_root", "opt_1", "opt_1_1", "opt_1_2", "opt_2", "opt_2_1", "opt_2_2")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_31kfj")
+debug_log = NodePath("VBoxContainer/Control/debug_text_edit")
+opt_root = NodePath("VBoxContainer/HBoxContainer/VBoxContainer/root")
+opt_1 = NodePath("VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer5/opt_1")
+opt_1_1 = NodePath("VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer6/opt_1_1")
+opt_1_2 = NodePath("VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer6/opt_1_2")
+opt_2 = NodePath("VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer5/opt_2")
+opt_2_1 = NodePath("VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer6/opt_2_1")
+opt_2_2 = NodePath("VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer6/opt_2_2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=522654580]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=811677546]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="debug_text_edit" type="TextEdit" parent="VBoxContainer/Control" unique_id=369662296]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_pde5q")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=492031795]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=860282081]
+layout_mode = 2
+size_flags_stretch_ratio = 0.2
+
+[node name="simple" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1824322032]
+custom_minimum_size = Vector2(132, 68)
+layout_mode = 2
+text = "test_simple()"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=709826091]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.38
+alignment = 1
+
+[node name="root" type="Panel" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=483589310]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer/root" unique_id=1169841243]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.002
+anchor_bottom = 1.0
+offset_right = -0.0900269
+
+[node name="Root" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer/root/HBoxContainer" unique_id=1097479569]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.2
+bbcode_enabled = true
+text = "Root"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="SumTxt" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer/root/HBoxContainer" unique_id=801359386]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+bbcode_enabled = true
+text = "[b]Sum(0)[/b]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=2061993803]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1224168750]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer5" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer" unique_id=806077516]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.61
+alignment = 1
+
+[node name="opt_1" type="Panel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer5" unique_id=1529904514]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer5/opt_1" unique_id=80997648]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.002
+anchor_bottom = 1.0
+offset_right = -0.0900269
+
+[node name="SumTxt" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer5/opt_1/HBoxContainer" unique_id=2068127933]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+bbcode_enabled = true
+text = "[b]Sum(0)[/b]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="SelfValTitle" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer5/opt_1/HBoxContainer" unique_id=1049471885]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.2
+bbcode_enabled = true
+text = "Val"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="SelfVal" type="LineEdit" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer5/opt_1/HBoxContainer" unique_id=1973219033]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+placeholder_text = "number"
+
+[node name="VBoxContainer6" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer" unique_id=1761367812]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.52
+
+[node name="opt_1_1" type="Panel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer6" unique_id=54958278]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer6/opt_1_1" unique_id=2027227245]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.002
+anchor_bottom = 1.0
+offset_right = -0.0900269
+
+[node name="SelfValTitle" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer6/opt_1_1/HBoxContainer" unique_id=374269539]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.2
+bbcode_enabled = true
+text = "Val"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="SelfVal" type="LineEdit" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer6/opt_1_1/HBoxContainer" unique_id=2100063361]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+placeholder_text = "number"
+
+[node name="opt_1_2" type="Panel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer6" unique_id=2043518421]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer6/opt_1_2" unique_id=1120801182]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.002
+anchor_bottom = 1.0
+offset_right = -0.0900269
+
+[node name="SelfValTitle" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer6/opt_1_2/HBoxContainer" unique_id=47773710]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.2
+bbcode_enabled = true
+text = "Val"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="SelfVal" type="LineEdit" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer/VBoxContainer6/opt_1_2/HBoxContainer" unique_id=1169060090]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+placeholder_text = "number"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1000163023]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer5" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=691549641]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.61
+alignment = 1
+
+[node name="opt_2" type="Panel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer5" unique_id=225916073]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer5/opt_2" unique_id=1813163243]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.002
+anchor_bottom = 1.0
+offset_right = -0.0900269
+
+[node name="SumTxt" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer5/opt_2/HBoxContainer" unique_id=698292556]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.4
+bbcode_enabled = true
+text = "[b]Sum(0)[/b]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="SelfValTitle" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer5/opt_2/HBoxContainer" unique_id=1844066113]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.2
+bbcode_enabled = true
+text = "Val"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="SelfVal" type="LineEdit" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer5/opt_2/HBoxContainer" unique_id=1101343380]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+placeholder_text = "number"
+
+[node name="VBoxContainer6" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2" unique_id=1657202170]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.52
+alignment = 1
+
+[node name="opt_2_1" type="Panel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer6" unique_id=870381323]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer6/opt_2_1" unique_id=279789851]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.002
+anchor_bottom = 1.0
+offset_right = -0.0900269
+
+[node name="SelfValTitle" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer6/opt_2_1/HBoxContainer" unique_id=1785257254]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.2
+bbcode_enabled = true
+text = "Val"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="SelfVal" type="LineEdit" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer6/opt_2_1/HBoxContainer" unique_id=575872056]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+placeholder_text = "number"
+
+[node name="opt_2_2" type="Panel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer6" unique_id=1208211923]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer6/opt_2_2" unique_id=1659209658]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.002
+anchor_bottom = 1.0
+offset_right = -0.0900269
+
+[node name="SelfValTitle" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer6/opt_2_2/HBoxContainer" unique_id=666584387]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.2
+bbcode_enabled = true
+text = "Val"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="SelfVal" type="LineEdit" parent="VBoxContainer/HBoxContainer/VBoxContainer3/HBoxContainer2/VBoxContainer6/opt_2_2/HBoxContainer" unique_id=562071713]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+placeholder_text = "number"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer2/simple" to="." method="test_simple"]

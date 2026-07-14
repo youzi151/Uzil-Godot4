@@ -147,7 +147,7 @@ func update (fn) :
 	self.sort()
 	return task
 
-## 該影格僅執行一次 (以tag取代而不重複，若有排序需求建議使用Vals替代)
+## 該影格僅執行一次 (以tag取代而不重複，若有排序需求建議使用BidVal替代)
 func frame (fn, _tag: String = "", _priority: int = 0) :
 	
 	var is_cancel = false

@@ -7,14 +7,14 @@ extends Node
 
 # Variable ===================
 
-## 是否 在背景執行時暫停 (失去焦點時不計時) 多重數值
-var _is_pause_in_background_vals = null
+## 是否 在背景執行時暫停 (失去焦點時不計時) 競標數值
+var _is_pause_in_background_bidval = null
 
-## 是否暫停 多重數值
-var _is_pause_vals = null
+## 是否暫停 競標數值
+var _is_pause_bidval = null
 
-## 時間比例 多重數值
-var _time_scale_vals = null
+## 時間比例 競標數值
+var _time_scale_bidval = null
 
 ## 當前時間 (毫秒)
 var _time := 0
@@ -45,26 +45,26 @@ var on_pause_change : RefCounted
 # GDScript ===================
 
 func _init (_dont_set_in_scene) :
-	var Vals = UREQ.acc(&"Uzil:Core.Vals")
+	var BidVal = UREQ.acc(&"Uzil:Core.BidVal")
 	var Times = UREQ.acc(&"Uzil:Core.Times")
 	
 	self.on_pause_change = UREQ.acc(&"Uzil:Core.Evt").Inst.new()
 	
-	self._time_scale_vals = Vals.new()
-	self._is_pause_in_background_vals = Vals.new()
-	self._is_pause_vals = Vals.new()
+	self._time_scale_bidval = BidVal.new()
+	self._is_pause_in_background_bidval = BidVal.new()
+	self._is_pause_bidval = BidVal.new()
 	
 	self._start_time = self._get_sys_time()
 	self._last_time = self._start_time
 	
-	self._time_scale_vals.set_default(1.0)
-	self._is_pause_in_background_vals.set_default(true)
-	self._is_pause_vals.set_default(false)
-	self._is_pause_vals.on_update.on(self._on_pause_update)
+	self._time_scale_bidval.set_default(1.0)
+	self._is_pause_in_background_bidval.set_default(true)
+	self._is_pause_bidval.set_default(false)
+	self._is_pause_bidval.on_update.on(self._on_pause_update)
 	
 	self._last_is_paused = self.is_paused()
 	
-	self._is_pause_in_background_vals.set_data(
+	self._is_pause_in_background_bidval.set_data(
 		"CONFIG",
 		func(): return Times.is_pause_in_background_config,
 		Times.Priority.CONFIG
@@ -74,18 +74,18 @@ func _notification (msg) :
 	match msg :
 		# 進入焦點
 		MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN : 
-			self._is_pause_vals.del_data("_system")
+			self._is_pause_bidval.del_data("_system")
 		# 離開焦點
 		MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT : 
 			# 若在 背景中不暫停 則 忽略
-			if not self._is_pause_in_background_vals.current() : return
-			self._is_pause_vals.set_data("_system", true, INF)
+			if not self._is_pause_in_background_bidval.current() : return
+			self._is_pause_bidval.set_data("_system", true, INF)
 		
 # Public =====================
 
 ## 推進
 func process (_dt = 0.0) :
-	if self._is_pause_vals.current() : return
+	if self._is_pause_bidval.current() : return
 	
 	var sys_time = self._get_sys_time()
 	
@@ -94,7 +94,7 @@ func process (_dt = 0.0) :
 		self._delta_time_sec = _dt
 		self._last_time = self._time
 	else :
-		self._delta_time = (sys_time - self._last_time) * self._time_scale_vals.current()
+		self._delta_time = (sys_time - self._last_time) * self._time_scale_bidval.current()
 		self._delta_time_sec = float(self._delta_time) * 0.001
 		self._last_time = sys_time
 	
@@ -102,7 +102,7 @@ func process (_dt = 0.0) :
 
 ## 是否暫停中
 func is_paused () :
-	return self._is_pause_vals.current()
+	return self._is_pause_bidval.current()
 
 ## 取得 當前時間 (豪秒)
 func now () -> int :
@@ -120,31 +120,31 @@ func dt_sec () -> float :
 func set_scale (time_scale, _user = null, _priority := 0) :
 	if time_scale == null :
 		if _user == null :
-			self._time_scale_vals.set_default(1.0)
+			self._time_scale_bidval.set_default(1.0)
 		else : 
-			self._time_scale_vals.del_data(_user)
+			self._time_scale_bidval.del_data(_user)
 	else :
 		if _user == null :
-			self._time_scale_vals.set_default(time_scale)
+			self._time_scale_bidval.set_default(time_scale)
 		else : 
-			self._time_scale_vals.set_data(_user, time_scale, _priority)
+			self._time_scale_bidval.set_data(_user, time_scale, _priority)
 
 ## 設置 是否暫停
 func set_pause (is_pause, _user = null, _priority := 0) :
 	if is_pause == null :
 		if _user == null :
-			self._is_pause_vals.set_default(false)
+			self._is_pause_bidval.set_default(false)
 		else : 
-			self._is_pause_vals.del_data(_user)
+			self._is_pause_bidval.del_data(_user)
 	else :
 		if _user == null :
-			self._is_pause_vals.set_default(is_pause)
+			self._is_pause_bidval.set_default(is_pause)
 		else : 
-			self._is_pause_vals.set_data(_user, is_pause, _priority)
+			self._is_pause_bidval.set_data(_user, is_pause, _priority)
 
 ## 設置 是否在背景暫停
 func set_pause_in_background (is_pause_in_background, _user, _priority = 0) :
-	self._is_pause_in_background_vals.set_data(_user, is_pause_in_background, _priority)
+	self._is_pause_in_background_bidval.set_data(_user, is_pause_in_background, _priority)
 
 
 # Private ====================

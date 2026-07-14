@@ -24,8 +24,8 @@ var filter_tags_edit : Node
 @export
 var current_val_label : Node
 
-## 多重數值
-var vals
+## 競標數值
+var bidval
 
 ## 修改訊息
 var modify_msg : String
@@ -35,13 +35,13 @@ var modify_msg : String
 func _ready () :
 	G.on_print(func(msg):
 		self.debug_log.add_text(msg + "\n")
-	, "test_vals")
+	, "test_bid_val")
 	
 	# 引用 類腳本
-	var Vals = UREQ.acc(&"Uzil:Core.Vals")
+	var BidVal = UREQ.acc(&"Uzil:Core.BidVal")
 	
-	# 建立 多重數值
-	self.vals = Vals.new()
+	# 建立 競標數值
+	self.bidval = BidVal.new()
 	
 	# 建立 使用者 與 測試用面板
 	for idx in range(3) :
@@ -56,20 +56,20 @@ func _ready () :
 		var priority_text_edit : LineEdit = new_one.get_node("HBoxContainer/PriorityEdit")
 		var tag_text_edit : LineEdit = new_one.get_node("HBoxContainer/TagEdit")
 		
-		var vals_user : String = "user_%s" % idx
+		var bidval_user : String = "user_%s" % idx
 		
-		# 設置 多重數值 使用者
+		# 設置 競標數值 使用者
 		# 初始數值 與 優先度
 		var init_val : String = "State_%s" % idx
 		var init_pri : int = idx
-		self.vals.set_data(vals_user, init_val, init_pri) 
+		self.bidval.set_data(bidval_user, init_val, init_pri) 
 		
 		# 數值 面板
 		value_text_edit.text = init_val
 		# 當 數值面板 更動 時
 		value_text_edit.text_changed.connect(func(txt):
-			# 設置 該多重數值使用者 數值
-			self.vals.set_val(vals_user, value_text_edit.text)
+			# 設置 該競標數值使用者 數值
+			self.bidval.set_val(bidval_user, value_text_edit.text)
 		)
 		
 		# 標籤 面板
@@ -81,7 +81,7 @@ func _ready () :
 			for each in splited :
 				tags.push_back(each.replace(" ", ""))
 			# 設置 標籤
-			self.vals.set_tags(vals_user, tags)
+			self.bidval.set_tags(bidval_user, tags)
 		)
 		
 		# 優先度 面板
@@ -89,16 +89,16 @@ func _ready () :
 		# 當 優先度面板 更動 時
 		priority_text_edit.text_changed.connect(func(txt):
 			if not priority_text_edit.text.is_valid_int() : return
-			# 設置 該多重數值使用者 優先度
-			self.vals.set_pri(vals_user, priority_text_edit.text.to_int())
+			# 設置 該競標數值使用者 優先度
+			self.bidval.set_pri(bidval_user, priority_text_edit.text.to_int())
 		)
 	
 	# 設置 當前數值標籤 為 當前數值
-	self.current_val_label.text = self.vals.current()
+	self.current_val_label.text = self.bidval.current()
 	
 	# 註冊 當 更新
-	self.vals.on_update.on(func(ctrlr):
-		var txt : String = str(self.vals.current())
+	self.bidval.on_update.on(func(ctrlr):
+		var txt : String = str(self.bidval.current())
 		G.print("on update to : %s " % txt)
 		self.current_val_label.text = txt
 	)
@@ -108,7 +108,7 @@ func _ready () :
 		self.modify_msg = txt
 		
 		# 設置 修改內容 行為
-		self.vals.set_current_modifier_fn(func(data):
+		self.bidval.set_current_modifier_fn(func(data):
 			var str = str(data.val)
 			if not self.modify_msg.is_empty() :
 				str += "_%s" % self.modify_msg
@@ -126,17 +126,17 @@ func _ready () :
 			var aa = each.replace(" ", "")
 			filters.push_back(aa)
 		# 設置 過濾標籤
-		self.vals.set_filters(filters)
+		self.bidval.set_filters(filters)
 	)
 	
 	
-	G.print("vals current : %s " % self.vals.current())
+	G.print("bidval current : %s " % self.bidval.current())
 
 func _process (_delta) :
 	pass
 	
 func _exit_tree () :
-	G.off_print("test_vals")
+	G.off_print("test_bid_val")
 
 
 # Public =====================
@@ -144,38 +144,38 @@ func _exit_tree () :
 func test_simple () :
 	G.print("== test_simple ===========")
 	
-	var Vals = UREQ.acc(&"Uzil:Core.Vals")
+	var BidVal = UREQ.acc(&"Uzil:Core.BidVal")
 	
-	var vals = Vals.new()
+	var bidval = BidVal.new()
 	
 	# 設置 預設值
-	vals.set_default("null (default)")
+	bidval.set_default("null (default)")
 	
 	# 設置 修改器
-	vals.set_current_modifier_fn(func(data):
+	bidval.set_current_modifier_fn(func(data):
 		return "%s + overwrite" % data.val
 	)
 	
 	# 當 數值更新
-	vals.on_update.on(func(ctrlr):
-		G.print("on update to : %s " % vals.current())
+	bidval.on_update.on(func(ctrlr):
+		G.print("on update to : %s " % bidval.current())
 	)
 	
 	# 設置 基本
 	G.print("set_data usr_system : sys : 2 ")
-	vals.set_data("usr_system", "sys", 2)
+	bidval.set_data("usr_system", "sys", 2)
 	G.print("set_data usr_functional : func : 3")
-	vals.set_data("usr_functional", "func", 3)
+	bidval.set_data("usr_functional", "func", 3)
 	
 	# 改寫 值
 	G.print("set_val usr_system : sys2")
-	vals.set_val("usr_system", "sys2")
+	bidval.set_val("usr_system", "sys2")
 	G.print("set_val usr_system : func2")
-	vals.set_val("usr_functional", "func2")
+	bidval.set_val("usr_functional", "func2")
 	
 	# 改寫 優先度
 	G.print("set_pri usr_system : 5")
-	vals.set_pri("usr_system", 5)
+	bidval.set_pri("usr_system", 5)
 	
 	# 取得 當前值
-	G.print("final : %s " % vals.current())
+	G.print("final : %s " % bidval.current())
