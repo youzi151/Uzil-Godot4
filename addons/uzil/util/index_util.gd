@@ -70,6 +70,8 @@ var config
 var screenshot
 ## 點陣圖
 var bmp
+## 作業系統行程
+var process
 
 # other =========
 
@@ -103,6 +105,7 @@ func index (Uzil, _parent_index) :
 			self._class._Config = Uzil.load_script(self.PATH.path_join("config.gd"))
 			self._class._Screenshot = Uzil.load_script(self.PATH.path_join("screenshot.gd"))
 			self._class._BMP = Uzil.load_script(self.PATH.path_join("bmp.gd"))
+			self._class._Process = Uzil.load_script(self.PATH.path_join("process.gd"))
 			
 			# class
 			self.Graph = Uzil.load_script(self.PATH.path_join("graph/graph.gd"))
@@ -143,6 +146,7 @@ func init (__parent_index) :
 	self.config = self._class._Config.new()
 	self.screenshot = self._class._Screenshot.new()
 	self.bmp = self._class._BMP.new()
+	self.process = self._class._Process.new()
 	
 	self.viewport_content = self._class._ViewportContent.new()
 	self.viewport_content.init(self)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://chy0dbw7xo7yc"]
+[gd_scene load_steps=27 format=3 uid="uid://chy0dbw7xo7yc"]
 
 [ext_resource type="Script" uid="uid://xy7c55jy53k6" path="res://addons/uzil/test/test_uzil.gd" id="1_5gjy7"]
 [ext_resource type="Script" uid="uid://bwaw5h4tlrfke" path="res://addons/uzil/test/misc/test_to_scene.gd" id="2_35jgj"]
@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://q0p3dnsjppo8" path="res://addons/uzil/util/_test/test_input.tscn" id="20_42p7f"]
 [ext_resource type="PackedScene" uid="uid://bq8x7v2k3nan4" path="res://addons/uzil/core/task_queue/_test/test_task_queue.tscn" id="20_m288k"]
 [ext_resource type="PackedScene" uid="uid://88r2sd3vaknj" path="res://addons/uzil/util/_test/test_signals.tscn" id="23_ksu2l"]
+[ext_resource type="PackedScene" uid="uid://cvgukp16btl1f" path="res://addons/uzil/util/_test/test_process.tscn" id="24_741my"]
 [ext_resource type="PackedScene" uid="uid://4suu3h8brcv4" path="res://addons/uzil/util/rng/_test/test_rng.tscn" id="24_q6pxo"]
 [ext_resource type="Script" uid="uid://ccsdqr7yt6scl" path="res://addons/uzil/kit/scripts/macro/print_orphan_node.gd" id="24_vcm24"]
 
@@ -220,6 +221,10 @@ scene = ExtResource("23_ksu2l")
 [node name="rng" type="Node" parent="scene/scenes/Util"]
 script = ExtResource("2_35jgj")
 scene = ExtResource("24_q6pxo")
+
+[node name="process" type="Node" parent="scene/scenes/Util"]
+script = ExtResource("2_35jgj")
+scene = ExtResource("24_741my")
 
 [node name="test_scene" type="Control" parent="."]
 visible = false
