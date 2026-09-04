@@ -12,6 +12,10 @@ var on_commit : Callable
 ## 組字已空仍退格
 var on_backspace : Callable
 
+## 語言包資料夾名 (langs/{lang_pack}/register.gd)
+@export
+var lang_pack : StringName = &""
+
 ## 目前語言
 var _lang = null
 
@@ -29,8 +33,11 @@ var _fn_host : Control = null
 func _ready () :
 	self._setup_ui()
 	self._rebuild_fn_keys()
-	if self._lang == null :
-		self.set_lang(&"zhuyin")
+	if self._lang == null and self.lang_pack != &"" :
+		var lang_id : StringName = UZKeyboard.load_lang_pack(self.lang_pack)
+		if lang_id == &"" :
+			lang_id = self.lang_pack
+		self.set_lang(lang_id)
 
 # Public =====================
 

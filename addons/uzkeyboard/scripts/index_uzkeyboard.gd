@@ -4,8 +4,8 @@ extends Node
 
 ## 索引 UzKeyboard 虛擬鍵盤
 ##
-## 集中載入類別腳本. 語言實作以名稱註冊.
-## 經 Autoload 存取自身, 其他腳本不需知道索引腳本路徑.
+## 集中載入核心類別腳本. 語言實作由 langs/{name}/register.gd 註冊.
+## 經 Autoload 存取自身, 其他腳本不需知道索引檔路徑.
 
 # Variable ===================
 
@@ -18,25 +18,15 @@ var ROOT_PATH : String = "res://addons/uzkeyboard"
 ## 版本
 const VERSION := "0.1.0"
 
-## 預設注音字典
-var DEFAULT_ZHUYIN_DICT : String = "res://addons/uzkeyboard/data/bpmf.json"
-
 ## 鍵盤
 var Keyboard
 ## 語言介面
 var Lang
 ## 候選列
 var Candidates
-## 注音字典
-var DictZhuyin
 
 ## 語言 名稱:腳本
 var name_to_lang_script := {}
-
-## 自帶 語言 腳本 (名稱:腳本路徑)
-var default_lang_scripts := {
-	"zhuyin": "langs/uzkeyboard_lang_zhuyin.gd",
-}
 
 ## 是否已經初始化
 var _is_indexed := false
@@ -70,6 +60,16 @@ func index () :
 	self._is_indexed = true
 	
 	return self
+
+## 載入語言包 langs/{pack_name}/register.gd, 回傳語言 id
+func load_lang_pack (pack_name) -> StringName :
+	if not self._is_indexed : self.index()
+	var path := self.ROOT_PATH.path_join("langs").path_join(str(pack_name)).path_join("register.gd")
+	var script = G.load_script(path)
+	if script == null :
+		push_warning("uzkeyboard lang pack not found: " + path)
+		return &""
+	return script.new().register(self)
 
 ## 匯入 語言 腳本
 func import_lang_script (import_name, path_or_script) :
@@ -108,8 +108,3 @@ func _uzkeyboard_init () :
 	self.Keyboard = G.load_script(self.SCRIPT_PATH.path_join("uzkeyboard.gd"))
 	self.Lang = G.load_script(self.SCRIPT_PATH.path_join("uzkeyboard_lang.gd"))
 	self.Candidates = G.load_script(self.SCRIPT_PATH.path_join("uzkeyboard_candidates.gd"))
-	self.DictZhuyin = G.load_script(self.SCRIPT_PATH.path_join("langs/uzkeyboard_dict_zhuyin.gd"))
-	
-	for key in self.default_lang_scripts :
-		var script = G.load_script(self.SCRIPT_PATH.path_join(self.default_lang_scripts[key]))
-		self.import_lang_script(key, script)

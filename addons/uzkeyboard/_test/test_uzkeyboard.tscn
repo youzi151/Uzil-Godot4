@@ -29,3 +29,4 @@ autowrap_mode = 3
 [node name="UzKeyboard" parent="." instance=ExtResource("2_kb")]
 layout_mode = 1
 anchors_preset = -1
+lang_pack = &"zhuyin"

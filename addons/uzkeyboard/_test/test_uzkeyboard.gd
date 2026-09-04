@@ -15,7 +15,6 @@ var keyboard : Control = null
 func _ready () :
 	self.keyboard.set_commit_handler(self._on_commit)
 	self.keyboard.on_backspace = self._on_backspace
-	self.keyboard.set_lang(&"zhuyin")
 	self.keyboard.show_keyboard()
 
 func _on_commit (text : String) -> void :

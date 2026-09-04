@@ -34,8 +34,11 @@ const TONES := {
 	&"tone_2": "ˊ", &"tone_3": "ˇ", &"tone_4": "ˋ", &"tone_5": "˙",
 }
 
-## 索引
-var _index = null
+## 本包路徑
+const PACK_PATH := "res://addons/uzkeyboard/langs/zhuyin"
+
+## 字典腳本
+var _dict_script = null
 
 ## 字典
 var _dict = null
@@ -51,11 +54,9 @@ var _candidates : Array = []
 
 # GDScript ===================
 
-func _init (index = null) :
-	self._index = index
-	if self._index != null and self._index.DictZhuyin != null :
-		self._dict = self._index.DictZhuyin.new()
-		self.load_dict(self._index.DEFAULT_ZHUYIN_DICT)
+func _init (_index = null) :
+	self._ensure_dict()
+	self.load_dict(PACK_PATH.path_join("data/bpmf.json"))
 
 # Interface ==================
 
@@ -157,14 +158,22 @@ func clear () -> void :
 	self._candidates = []
 
 func load_dict (path : String) -> void :
+	self._ensure_dict()
 	if self._dict == null :
-		if self._index == null or self._index.DictZhuyin == null :
-			return
-		self._dict = self._index.DictZhuyin.new()
+		return
 	self._dict.load_from_path(path)
 	self._refresh_candidates()
 
 # Private ====================
+
+func _ensure_dict () -> void :
+	if self._dict != null :
+		return
+	if self._dict_script == null :
+		self._dict_script = G.load_script(PACK_PATH.path_join("uzkeyboard_dict_zhuyin.gd"))
+	if self._dict_script == null :
+		return
+	self._dict = self._dict_script.new()
 
 func _key (id : StringName, label : String, kind : String = "char") -> Dictionary :
 	return {"id": id, "label": label, "kind": kind}
