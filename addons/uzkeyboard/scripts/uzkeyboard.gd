@@ -65,17 +65,13 @@ func set_lang (id : StringName) -> void :
 		return
 	self._lang = lang
 	self._rebuild_keys()
-	self._apply_state(self._lang.get_composition(), self._lang.get_candidates())
+	self._apply_lang_view()
 
 ## 選候選
 func select_candidate (index : int) -> void :
-	if self._lang == null :
-		return
-	if not self._lang.has_method("select") :
-		return
-	var text : String = self._lang.select(index)
-	self._apply_state(self._lang.get_composition(), self._lang.get_candidates())
-	self._emit_commit(text)
+	var text = self._lang_call("select", [index], "")
+	self._apply_lang_view()
+	self._emit_commit(str(text))
 
 # Private ====================
 
@@ -130,9 +126,9 @@ func _rebuild_keys () -> void :
 	if self._keys_host == null or self._lang == null :
 		return
 	self._clear_children(self._keys_host)
-	if not self._lang.has_method("get_layout") :
+	var layout = self._lang_call("get_layout", [], [])
+	if typeof(layout) != TYPE_ARRAY :
 		return
-	var layout : Array = self._lang.get_layout()
 	for row_data in layout :
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 4)
@@ -151,33 +147,22 @@ func _rebuild_keys () -> void :
 		self._keys_host.add_child(row)
 
 func _on_lang_key_pressed (key_id : StringName) -> void :
-	if self._lang == null or not self._lang.has_method("handle_key") :
-		return
-	var state : Dictionary = self._lang.handle_key(key_id)
-	self._apply_state(
-		str(state.get("composition", "")),
-		state.get("candidates", [])
-	)
-	if state.has("commit") :
-		self._emit_commit(str(state["commit"]))
+	var state = self._lang_call("handle_key", [key_id], null)
+	self._apply_handle_state(state)
 
 func _on_backspace_pressed () -> void :
-	if self._lang == null :
-		self._emit_backspace_empty()
-		return
-	var before : String = self._lang.get_composition() if self._lang.has_method("get_composition") else ""
+	var before : String = str(self._lang_call("get_composition", [], ""))
 	if before == "" :
 		self._emit_backspace_empty()
 		return
-	var state : Dictionary = self._lang.backspace()
-	self._apply_state(
-		str(state.get("composition", "")),
-		state.get("candidates", [])
-	)
+	var state = self._lang_call("backspace", [], null)
+	if state == null :
+		self._apply_lang_view()
+		return
+	self._apply_handle_state(state)
 
 func _on_clear_pressed () -> void :
-	if self._lang != null and self._lang.has_method("clear") :
-		self._lang.clear()
+	self._lang_call("clear", [], null)
 	self._apply_state("", [])
 
 func _apply_state (composition : String, candidates) -> void :
@@ -211,3 +196,29 @@ func _clear_children (node : Node) -> void :
 	for child in children :
 		node.remove_child(child)
 		child.free()
+
+## 語言 duck-typed 呼叫. 無方法則略過; 無方法時可讀同名屬性
+func _lang_call (method_name : String, args : Array = [], default_val = null) :
+	if self._lang == null :
+		return default_val
+	if self._lang.has_method(method_name) :
+		return self._lang.callv(method_name, args)
+	if args.is_empty() and method_name in self._lang :
+		return self._lang.get(method_name)
+	return default_val
+
+func _apply_lang_view () -> void :
+	self._apply_state(
+		str(self._lang_call("get_composition", [], "")),
+		self._lang_call("get_candidates", [], [])
+	)
+
+func _apply_handle_state (state) -> void :
+	if typeof(state) != TYPE_DICTIONARY :
+		self._apply_lang_view()
+		return
+	var composition = state.get("composition", self._lang_call("get_composition", [], ""))
+	var candidates = state.get("candidates", self._lang_call("get_candidates", [], []))
+	self._apply_state(str(composition), candidates)
+	if state.has("commit") :
+		self._emit_commit(str(state["commit"]))

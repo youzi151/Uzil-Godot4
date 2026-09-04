@@ -2,8 +2,9 @@
 ##
 ## 大千式 26 鍵排列 (QWERTY 位置對應注音). 組字順序: 聲母 → 介音 → 韻母 → 聲調.
 ## 非法順序忽略該鍵. 空白: 有候選則選第一個; 組字空則送出空白.
+## 不繼承核心 Lang; 鍵盤以 duck-typed (has_method) 呼叫.
 
-extends "res://addons/uzkeyboard/scripts/uzkeyboard_lang.gd"
+extends RefCounted
 
 # Variable ===================
 
@@ -199,3 +200,9 @@ func _on_space () -> Dictionary :
 		state["commit"] = " "
 		return state
 	return self._state_dict()
+
+func _state_dict () -> Dictionary :
+	return {
+		"composition": self.get_composition(),
+		"candidates": self.get_candidates(),
+	}

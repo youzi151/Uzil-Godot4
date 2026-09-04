@@ -59,9 +59,9 @@ flowchart LR
 
 功能鍵（退格 / 隱藏）由鍵盤殼產生，不進語言 layout。語言 layout 可另含 `kind: fn`（例如注音包的「空白」）。
 
-### 語言介面（`uzkeyboard_lang.gd`）
+### 語言介面（duck-typed）
 
-Duck-typed，實作覆寫即可：
+語言包**不必** `extends` `uzkeyboard_lang.gd`。該檔只是方法清單參考。鍵盤以 `has_method` 呼叫，缺方法則略過：
 
 - `get_id()` / `get_layout()` — layout 為列的陣列，每鍵 `{ id, label, kind }`，`kind` 為 `char` | `tone` | `fn`。
 - `handle_key(key_id)` → `{ composition, candidates, commit? }`
@@ -122,7 +122,7 @@ addons/uzkeyboard/
   scripts/
     index_uzkeyboard.gd        # Autoload 索引（核心類別 + 語言表）
     uzkeyboard.gd              # 鍵盤 Control：@export lang_pack + 動態 UI
-    uzkeyboard_lang.gd         # 語言介面
+    uzkeyboard_lang.gd         # 語言方法清單參考 (不必繼承)
     uzkeyboard_candidates.gd   # 候選按鈕重建（無 Control 子類）
   langs/
     zhuyin/

@@ -1,6 +1,6 @@
-## UzKeyboard.Lang 語言介面
+## UzKeyboard.Lang 語言介面 (參考, 非必繼承)
 ##
-## 鍵盤主體不內建注音/拼音規則. 實作腳本覆寫下列方法 (duck-typed).
+## 語言包不必 extends 本腳本. 鍵盤以 has_method 呼叫, 缺方法則略過.
 ## handle_key 回傳 Dictionary:
 ##   composition: String
 ##   candidates: Array
