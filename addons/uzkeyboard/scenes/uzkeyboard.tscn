@@ -1,13 +1,25 @@
-[gd_scene load_steps=2 format=3 uid="uid://5vr33fpqy24r"]
+[gd_scene load_steps=3 format=3 uid="uid://5vr33fpqy24r"]
 
-[ext_resource type="Script" path="res://addons/uzkeyboard/scripts/uzkeyboard.gd" id="1_kb"]
+[ext_resource type="Script" uid="uid://cyav80vwlor2r" path="res://addons/uzkeyboard/scripts/uzkeyboard.gd" id="1_kb"]
+[ext_resource type="Script" uid="uid://dqnut6mibom70" path="res://addons/uzkeyboard/scripts/uzkeyboard_view_default.gd" id="2_662j4"]
 
-[node name="UzKeyboard" type="Control"]
+[node name="UzKeyboard" type="Control" node_paths=PackedStringArray("composition_view", "candidates_view", "keys_view")]
 layout_mode = 3
-anchors_preset = 12
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 script = ExtResource("1_kb")
+composition_view = NodePath("default")
+candidates_view = NodePath("default")
+keys_view = NodePath("default")
+
+[node name="default" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_662j4")

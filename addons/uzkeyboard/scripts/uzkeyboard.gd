@@ -1,11 +1,18 @@
 ## UzKeyboard 虛擬鍵盤
 ##
-## 精簡場景宿主 + 依語言介面動態產生按鍵與候選.
-## 類別腳本經 Autoload UzKeyboard 索引.
+## 轉發語言介面與 View. 預設畫面由 ViewDefault 動態產生.
+## 類別腳本經 Autoload UZKeyboard 索引.
 
 extends Control
 
 # Variable ===================
+
+## 殼層鍵: 退格
+const KEY_BACKSPACE : StringName = &"backspace"
+## 殼層鍵: 清除組字
+const KEY_CLEAR : StringName = &"clear"
+## 殼層鍵: 隱藏鍵盤
+const KEY_HIDE : StringName = &"hide"
 
 ## 送出字串
 var on_commit : Callable
@@ -16,23 +23,32 @@ var on_backspace : Callable
 @export
 var lang_pack : StringName = &""
 
+## 組字 View (有 set_text 才用; 否則 ViewDefault)
+@export
+var composition_view : Node = null
+## 候選 View (有 set_candidates 才用; 否則 ViewDefault)
+@export
+var candidates_view : Node = null
+## 按鍵 View (有 bind_keys 才用; 否則 ViewDefault)
+@export
+var keys_view : Node = null
+
 ## 目前語言
 var _lang = null
 
-## 組字顯示
-var _composition_label : Label = null
-## 候選宿主
-var _candidates_host : Control = null
-## 按鍵宿主
-var _keys_host : Control = null
-## 功能鍵宿主
-var _fn_host : Control = null
+## 實際呼叫的組字 View
+var _composition_view : Node = null
+## 實際呼叫的候選 View
+var _candidates_view : Node = null
+## 實際呼叫的按鍵 View
+var _keys_view : Node = null
+## 共用預設 View (僅在有槽缺方法時建立)
+var _default_view : Node = null
 
 # GDScript ===================
 
 func _ready () :
-	self._setup_ui()
-	self._rebuild_fn_keys()
+	self._ensure_views()
 	if self._lang == null and self.lang_pack != &"" :
 		var lang_id : StringName = UZKeyboard.load_lang_pack(self.lang_pack)
 		if lang_id == &"" :
@@ -59,12 +75,13 @@ func register_lang (id : StringName, script) -> void :
 
 ## 切換語言 (重建鍵盤)
 func set_lang (id : StringName) -> void :
+	self._ensure_views()
 	var lang = UZKeyboard.new_lang(id)
 	if lang == null :
 		push_warning("uzkeyboard unknown lang: " + str(id))
 		return
 	self._lang = lang
-	self._rebuild_keys()
+	self._bind_keys()
 	self._apply_lang_view()
 
 ## 選候選
@@ -75,78 +92,53 @@ func select_candidate (index : int) -> void :
 
 # Private ====================
 
-func _idx () :
-	return self.get_tree().root.get_node("UzKeyboard")
-
-func _setup_ui () -> void :
-	if self._keys_host != null :
+func _ensure_views () -> void :
+	self._composition_view = self.composition_view if self._node_has(self.composition_view, "set_text") else null
+	self._candidates_view = self.candidates_view if self._node_has(self.candidates_view, "set_candidates") else null
+	self._keys_view = self.keys_view if self._node_has(self.keys_view, "bind_keys") else null
+	if self._composition_view != null and self._candidates_view != null and self._keys_view != null :
 		return
-	
-	self.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	self.anchor_top = 0.5
-	
-	var vbox := VBoxContainer.new()
-	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
-	vbox.add_theme_constant_override("separation", 6)
-	self.add_child(vbox)
-	
-	var spacing := Control.new()
-	spacing.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	spacing.size_flags_stretch_ratio = 1.0
-	vbox.add_child(spacing)
-	
-	self._composition_label = Label.new()
-	self._composition_label.add_theme_font_size_override("font_size", 20)
-	vbox.add_child(self._composition_label)
-	
-	var candidates := ScrollContainer.new()
-	candidates.custom_minimum_size = Vector2(0, 48)
-	candidates.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	vbox.add_child(candidates)
-	self._candidates_host = candidates
-	
-	self._keys_host = VBoxContainer.new()
-	self._keys_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	self._keys_host.add_theme_constant_override("separation", 4)
-	vbox.add_child(self._keys_host)
-	
-	self._fn_host = HBoxContainer.new()
-	self._fn_host.add_theme_constant_override("separation", 8)
-	vbox.add_child(self._fn_host)
+	var def : Node = self._make_default_view()
+	if self._composition_view == null :
+		self._composition_view = def
+	if self._candidates_view == null :
+		self._candidates_view = def
+	if self._keys_view == null :
+		self._keys_view = def
 
-func _rebuild_fn_keys () -> void :
-	if self._fn_host == null :
-		return
-	self._clear_children(self._fn_host)
-	self._fn_host.add_child(self._make_fn_btn("退格", self._on_backspace_pressed))
-	self._fn_host.add_child(self._make_fn_btn("清除", self._on_clear_pressed))
-	self._fn_host.add_child(self._make_fn_btn("隱藏", self.hide_keyboard))
+func _make_default_view () -> Node :
+	if self._default_view != null :
+		return self._default_view
+	self._default_view = UZKeyboard.ViewDefault.new()
+	self.add_child(self._default_view)
+	return self._default_view
 
-func _rebuild_keys () -> void :
-	if self._keys_host == null or self._lang == null :
-		return
-	self._clear_children(self._keys_host)
+func _bind_keys () -> void :
+	self._view_call(self._keys_view, "bind_keys", [self._full_layout(), self._on_key])
+
+func _full_layout () -> Array :
 	var layout = self._lang_call("get_layout", [], [])
-	if typeof(layout) != TYPE_ARRAY :
-		return
-	for row_data in layout :
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 4)
-		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		for key_data in row_data :
-			if typeof(key_data) != TYPE_DICTIONARY :
-				continue
-			var btn := Button.new()
-			btn.text = str(key_data.get("label", ""))
-			btn.focus_mode = Control.FOCUS_NONE
-			btn.custom_minimum_size = Vector2(40, 44)
-			btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			var key_id : StringName = StringName(str(key_data.get("id", "")))
-			btn.pressed.connect(self._on_lang_key_pressed.bind(key_id))
-			row.add_child(btn)
-		self._keys_host.add_child(row)
+	var rows : Array = []
+	if typeof(layout) == TYPE_ARRAY :
+		for row_data in layout :
+			rows.append(row_data)
+	rows.append([
+		{"id": KEY_BACKSPACE, "label": "退格", "kind": "fn"},
+		{"id": KEY_CLEAR, "label": "清除", "kind": "fn"},
+		{"id": KEY_HIDE, "label": "隱藏", "kind": "fn"},
+	])
+	return rows
 
-func _on_lang_key_pressed (key_id : StringName) -> void :
+func _on_key (key_id : StringName) -> void :
+	if key_id == KEY_BACKSPACE :
+		self._on_backspace_pressed()
+		return
+	if key_id == KEY_CLEAR :
+		self._on_clear_pressed()
+		return
+	if key_id == KEY_HIDE :
+		self.hide_keyboard()
+		return
 	var state = self._lang_call("handle_key", [key_id], null)
 	self._apply_handle_state(state)
 
@@ -166,11 +158,9 @@ func _on_clear_pressed () -> void :
 	self._apply_state("", [])
 
 func _apply_state (composition : String, candidates) -> void :
-	if self._composition_label != null :
-		self._composition_label.text = composition
+	self._view_call(self._composition_view, "set_text", [composition])
 	var list : Array = candidates if typeof(candidates) == TYPE_ARRAY else []
-	if self._candidates_host != null :
-		UZKeyboard.Candidates.rebuild(self._candidates_host, list, self.select_candidate)
+	self._view_call(self._candidates_view, "set_candidates", [list, self.select_candidate])
 
 func _emit_commit (text : String) -> void :
 	if text == "" :
@@ -182,20 +172,13 @@ func _emit_backspace_empty () -> void :
 	if self.on_backspace.is_valid() :
 		self.on_backspace.call()
 
-func _make_fn_btn (label : String, cb : Callable) -> Button :
-	var btn := Button.new()
-	btn.text = label
-	btn.focus_mode = Control.FOCUS_NONE
-	btn.custom_minimum_size = Vector2(64, 40)
-	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.pressed.connect(cb)
-	return btn
+func _node_has (node : Node, method_name : String) -> bool :
+	return node != null and node.has_method(method_name)
 
-func _clear_children (node : Node) -> void :
-	var children := node.get_children()
-	for child in children :
-		node.remove_child(child)
-		child.free()
+func _view_call (node : Node, method_name : String, args : Array = []) -> void :
+	if not self._node_has(node, method_name) :
+		return
+	node.callv(method_name, args)
 
 ## 語言 duck-typed 呼叫. 無方法則略過; 無方法時可讀同名屬性
 func _lang_call (method_name : String, args : Array = [], default_val = null) :
