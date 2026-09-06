@@ -20,11 +20,6 @@ extends RefCounted
 func get_id () -> StringName :
 	return &""
 
-## 按鍵列. 每列為 Array, 每鍵為 {id, label, kind}
-## kind: "char" | "tone" | "fn"
-func get_layout () -> Array :
-	return []
-
 ## 處理一顆鍵
 func handle_key (_key_id : StringName) -> Dictionary :
 	return self._state_dict()

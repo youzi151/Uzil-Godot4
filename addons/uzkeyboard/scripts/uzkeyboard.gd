@@ -1,6 +1,6 @@
 ## UzKeyboard 虛擬鍵盤
 ##
-## 轉發語言介面與 View. 預設畫面由 ViewDefault 動態產生.
+## 轉發語言介面與 View. 畫面由場景 @export 指定, 不動態建立預設 View.
 ## 類別腳本經 Autoload UZKeyboard 索引.
 
 extends Control
@@ -23,13 +23,13 @@ var on_backspace : Callable
 @export
 var lang_pack : StringName = &""
 
-## 組字 View (有 set_text 才用; 否則 ViewDefault)
+## 組字 View (有 set_text 才用)
 @export
 var composition_view : Node = null
-## 候選 View (有 set_candidates 才用; 否則 ViewDefault)
+## 候選 View (有 set_candidates 才用)
 @export
 var candidates_view : Node = null
-## 按鍵 View (有 bind_keys 才用; 否則 ViewDefault)
+## 按鍵 View (有 bind_keys 才用)
 @export
 var keys_view : Node = null
 
@@ -42,8 +42,6 @@ var _composition_view : Node = null
 var _candidates_view : Node = null
 ## 實際呼叫的按鍵 View
 var _keys_view : Node = null
-## 共用預設 View (僅在有槽缺方法時建立)
-var _default_view : Node = null
 
 # GDScript ===================
 
@@ -96,38 +94,9 @@ func _ensure_views () -> void :
 	self._composition_view = self.composition_view if self._node_has(self.composition_view, "set_text") else null
 	self._candidates_view = self.candidates_view if self._node_has(self.candidates_view, "set_candidates") else null
 	self._keys_view = self.keys_view if self._node_has(self.keys_view, "bind_keys") else null
-	if self._composition_view != null and self._candidates_view != null and self._keys_view != null :
-		return
-	var def : Node = self._make_default_view()
-	if self._composition_view == null :
-		self._composition_view = def
-	if self._candidates_view == null :
-		self._candidates_view = def
-	if self._keys_view == null :
-		self._keys_view = def
-
-func _make_default_view () -> Node :
-	if self._default_view != null :
-		return self._default_view
-	self._default_view = UZKeyboard.ViewDefault.new()
-	self.add_child(self._default_view)
-	return self._default_view
 
 func _bind_keys () -> void :
-	self._view_call(self._keys_view, "bind_keys", [self._full_layout(), self._on_key])
-
-func _full_layout () -> Array :
-	var layout = self._lang_call("get_layout", [], [])
-	var rows : Array = []
-	if typeof(layout) == TYPE_ARRAY :
-		for row_data in layout :
-			rows.append(row_data)
-	rows.append([
-		{"id": KEY_BACKSPACE, "label": "退格", "kind": "fn"},
-		{"id": KEY_CLEAR, "label": "清除", "kind": "fn"},
-		{"id": KEY_HIDE, "label": "隱藏", "kind": "fn"},
-	])
-	return rows
+	self._view_call(self._keys_view, "bind_keys", [self._on_key])
 
 func _on_key (key_id : StringName) -> void :
 	if key_id == KEY_BACKSPACE :

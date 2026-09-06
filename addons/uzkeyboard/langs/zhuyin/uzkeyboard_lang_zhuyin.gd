@@ -2,6 +2,7 @@
 ##
 ## 大千式 26 鍵排列 (QWERTY 位置對應注音). 組字順序: 聲母 → 介音 → 韻母 → 聲調.
 ## 非法順序忽略該鍵. 空白: 有候選則選第一個; 組字空則送出空白.
+## View 英文/符號鍵以 chr_x 或單一字元 id 直接送出.
 ## 不繼承核心 Lang; 鍵盤以 duck-typed (has_method) 呼叫.
 
 extends RefCounted
@@ -64,65 +65,36 @@ func _init (_index = null) :
 func get_id () -> StringName :
 	return &"zhuyin"
 
-func get_layout () -> Array :
-	# 大千: 數字列 / Q / A / Z 列對應位置, 標籤為注音
-	return [
-		[
-			self._key(&"b", "ㄅ"), self._key(&"d", "ㄉ"), self._key(&"tone_3", "ˇ", "tone"),
-			self._key(&"zh", "ㄓ"), self._key(&"tone_4", "ˋ", "tone"), self._key(&"tone_2", "ˊ", "tone"),
-			self._key(&"tone_5", "˙", "tone"), self._key(&"i", "ㄧ"), self._key(&"ai", "ㄞ"),
-			self._key(&"an", "ㄢ"), self._key(&"er", "ㄦ"),
-		],
-		[
-			self._key(&"p", "ㄆ"), self._key(&"t", "ㄊ"), self._key(&"g", "ㄍ"),
-			self._key(&"j", "ㄐ"), self._key(&"ch", "ㄔ"), self._key(&"z", "ㄗ"),
-			self._key(&"a", "ㄚ"), self._key(&"u", "ㄨ"), self._key(&"ei", "ㄟ"),
-			self._key(&"en", "ㄣ"),
-		],
-		[
-			self._key(&"m", "ㄇ"), self._key(&"n", "ㄋ"), self._key(&"k", "ㄎ"),
-			self._key(&"q", "ㄑ"), self._key(&"sh", "ㄕ"), self._key(&"c", "ㄘ"),
-			self._key(&"o", "ㄛ"), self._key(&"iu", "ㄩ"), self._key(&"au", "ㄠ"),
-			self._key(&"ang", "ㄤ"),
-		],
-		[
-			self._key(&"f", "ㄈ"), self._key(&"l", "ㄌ"), self._key(&"h", "ㄏ"),
-			self._key(&"x", "ㄒ"), self._key(&"r", "ㄖ"), self._key(&"s", "ㄙ"),
-			self._key(&"e", "ㄜ"), self._key(&"eh", "ㄝ"), self._key(&"ou", "ㄡ"),
-			self._key(&"eng", "ㄥ"),
-		],
-		[
-			self._key(&"space", "空白", "fn"),
-		],
-	]
-
 func handle_key (key_id : StringName) -> Dictionary :
 	if key_id == &"space" :
 		return self._on_space()
 	
 	if TONES.has(key_id) :
-		if self._tone == "" and self._has_body() :
+		if self._has_body() :
 			self._tone = TONES[key_id]
 			self._refresh_candidates()
 		return self._state_dict()
 	
 	if INITIALS.has(key_id) :
-		if self._initial == "" and self._medial == "" and self._final == "" and self._tone == "" :
-			self._initial = INITIALS[key_id]
-			self._refresh_candidates()
+		self._initial = INITIALS[key_id]
+		self._refresh_candidates()
 		return self._state_dict()
 	
 	if MEDIALS.has(key_id) :
-		if self._medial == "" and self._final == "" and self._tone == "" :
-			self._medial = MEDIALS[key_id]
-			self._refresh_candidates()
+		self._medial = MEDIALS[key_id]
+		self._refresh_candidates()
 		return self._state_dict()
 	
 	if FINALS.has(key_id) :
-		if self._final == "" and self._tone == "" :
-			self._final = FINALS[key_id]
-			self._refresh_candidates()
+		self._final = FINALS[key_id]
+		self._refresh_candidates()
 		return self._state_dict()
+	
+	var direct : String = self._direct_char(key_id)
+	if direct != "" :
+		var state := self._state_dict()
+		state["commit"] = direct
+		return state
 	
 	return self._state_dict()
 
@@ -176,8 +148,14 @@ func _ensure_dict () -> void :
 		return
 	self._dict = self._dict_script.new()
 
-func _key (id : StringName, label : String, kind : String = "char") -> Dictionary :
-	return {"id": id, "label": label, "kind": kind}
+## View 自備鍵: chr_x 送出 x; 單一字元且非注音 id 則直接送出
+func _direct_char (key_id : StringName) -> String :
+	var s : String = String(key_id)
+	if s.begins_with("chr_") and s.length() > 4 :
+		return s.substr(4)
+	if s.length() == 1 :
+		return s
+	return ""
 
 func _has_body () -> bool :
 	return self._initial != "" or self._medial != "" or self._final != ""

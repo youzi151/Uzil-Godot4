@@ -22,10 +22,8 @@ const VERSION := "0.1.0"
 var Keyboard
 ## 語言介面
 var Lang
-## 畫面介面
+## 畫面介面 (方法清單參考)
 var View
-## 預設畫面
-var ViewDefault
 ## 候選列
 var Candidates
 
@@ -112,5 +110,4 @@ func _uzkeyboard_init () :
 	self.Keyboard = G.load_script(self.SCRIPT_PATH.path_join("uzkeyboard.gd"))
 	self.Lang = G.load_script(self.SCRIPT_PATH.path_join("uzkeyboard_lang.gd"))
 	self.View = G.load_script(self.SCRIPT_PATH.path_join("uzkeyboard_view.gd"))
-	self.ViewDefault = G.load_script(self.SCRIPT_PATH.path_join("uzkeyboard_view_default.gd"))
 	self.Candidates = G.load_script(self.SCRIPT_PATH.path_join("uzkeyboard_candidates.gd"))
