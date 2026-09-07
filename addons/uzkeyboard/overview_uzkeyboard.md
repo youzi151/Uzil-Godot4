@@ -49,7 +49,7 @@ flowchart LR
 
 ### 一次按鍵
 
-1. View 對可輸入鍵與殼層鍵呼叫 `on_key(key_id)`。面板切換鈕只改 View 的 `visible`，不進 `on_key`。
+1. View 對可輸入鍵與殼層鍵呼叫 `on_key(key_id)`。面板切換、`shift`、`ea_width` 只改 View，不進 `on_key`。
 2. 殼層 id（`backspace` / `clear` / `hide`）由鍵盤處理，不進語言。其餘 → `lang.handle_key(key_id)` → `{ composition, candidates, commit? }`。
 3. 鍵盤 `set_text`、`set_candidates`（有方法的 View 才呼叫）。
 4. 若有 `commit`，呼叫 `on_commit`。
@@ -106,7 +106,7 @@ func register (index) -> StringName :
 - 字典 JSON：`大千 keycode → 字串陣列`（例如 `2j6` → `毒`）。組字列仍顯示注音；查詢前把注音轉成 keycode。有聲調則精確查；無聲調則合併該音節各調（keycode 後綴 `6/3/4/7`）。
 - 空白：有候選則選第一個；組字空則 `commit` 一個空白字元。
 - 預設表：`langs/zhuyin/data/bpmf.json`（由同目錄 `bpmf.cin` 以 `langs/zhuyin/tools/cin_to_json.py` 轉出，可 `load_dict` 換成其他 keycode 表）。
-- 皮膚 `uzkeyboard_view_zhuyin.tscn` + `.gd`：場景排版。`@export` 組字 / 候選容器 / 三個面板 / 殼層列；按鍵用節點名（如 `b`、`to_en`、`chr` 經英文層 `q`）。面板 `visible` 切換，`to_en` / `to_sym` / `to_bpmf` 不進 `on_key`。英文鍵 id 為 `chr_x`。掛在 `scenes/uzkeyboard.tscn`。
+- 皮膚 `uzkeyboard_view_zhuyin.tscn` + `.gd`：底對齊 Control。`@export` 組字 / 候選容器 / 三個面板 / `bar_candi`（組字+候選列；僅注音層且有組字或候選時顯示）。按鍵用節點名（如 `b`、`to_en`、英文層 `q`）。面板切換、`shift`、`ea_width` 不進 `on_key`。英文鍵 id 為 `chr_x`。符號 `ea_width` 切 ASCII／全形。`space` / `backspace` 在各層鍵列，走 `on_key`。掛在 `scenes/uzkeyboard.tscn`。
 
 ### 送出 API
 

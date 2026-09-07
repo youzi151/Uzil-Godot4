@@ -36,14 +36,16 @@ var layer_en : Control = null
 ## 符號面板
 @export
 var layer_sym : Control = null
-## 殼層列
+## 候選列
 @export
-var keys_func : Control = null
+var bar_candi : Control = null
 
 ## 目前面板
 var _layer_id : StringName = LAYER_BPMF
 ## 英文大寫
 var _en_shift : bool = false
+## 符號全形 (East Asian Width)
+var _sym_ea_width : bool = false
 ## 送出鍵
 var _on_key : Callable
 ## 是否已綁按鍵
@@ -58,6 +60,7 @@ func set_text (txt : String) -> void :
 	if self.composition_label == null :
 		return
 	self.composition_label.text = txt
+	self._refresh_candidates()
 
 ## 候選
 func set_candidates (candi_arr : Array, on_select : Callable) -> void :
@@ -71,7 +74,9 @@ func set_candidates (candi_arr : Array, on_select : Callable) -> void :
 		btn.text = str(candi_arr[idx])
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.pressed.connect(on_select.bind(idx))
+		btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		self.candidates.add_child(btn)
+	self._refresh_candidates()
 
 ## 綁定 on_key. 鍵面已在場景裡
 func bind_keys (on_key : Callable) -> void :
@@ -80,6 +85,7 @@ func bind_keys (on_key : Callable) -> void :
 		self._wire_all()
 		self._wired = true
 	self._apply_en_shift_labels()
+	self._apply_sym_ea_width_labels()
 	self._show_layer(self._layer_id)
 
 # Private ====================
@@ -88,7 +94,6 @@ func _wire_all () -> void :
 	self._wire_layer_btns(self.layer_bpmf, self._on_bpmf_btn)
 	self._wire_layer_btns(self.layer_en, self._on_en_btn)
 	self._wire_layer_btns(self.layer_sym, self._on_sym_btn)
-	self._wire_layer_btns(self.keys_func, self._on_func_btn)
 
 func _wire_layer_btns (root : Node, handler : Callable) -> void :
 	if root == null :
@@ -121,12 +126,12 @@ func _on_en_btn (btn : BaseButton) -> void :
 		"shift" :
 			self._en_shift = not self._en_shift
 			self._apply_en_shift_labels()
-		"space" :
-			self._emit(&"space")
 		_ :
 			if n.length() == 1 :
 				var ch : String = n.to_upper() if self._en_shift else n.to_lower()
 				self._emit(StringName("chr_" + ch))
+			else :
+				self._emit(StringName(n))
 
 func _on_sym_btn (btn : BaseButton) -> void :
 	var n : String = str(btn.name)
@@ -135,21 +140,21 @@ func _on_sym_btn (btn : BaseButton) -> void :
 			self._show_layer(LAYER_BPMF)
 		"to_en" :
 			self._show_layer(LAYER_EN)
-		"space" :
-			self._emit(&"space")
+		"ea_width" :
+			self._sym_ea_width = not self._sym_ea_width
+			self._apply_sym_ea_width_labels()
 		_ :
 			if SYM_EMIT.has(n) :
-				self._emit(StringName(str(SYM_EMIT[n])))
+				self._emit(StringName(self._to_ea_width(str(SYM_EMIT[n]))))
+			elif n.length() == 1 and n.is_valid_int() :
+				self._emit(StringName(self._to_ea_width(n)))
 			else :
 				self._emit(StringName(n))
 
-func _on_func_btn (btn : BaseButton) -> void :
-	var n : String = str(btn.name)
-	match n :
-		"backspace" :
-			self._emit(KEY_BACKSPACE)
-		"hide" :
-			self._emit(KEY_HIDE)
+func _refresh_candidates () -> void :
+	self.bar_candi.visible = self._layer_id == LAYER_BPMF \
+		and (self.candidates.get_child_count() > 0 \
+		or self.composition_label.text.length() > 0)
 
 func _apply_en_shift_labels () -> void :
 	if self.layer_en == null :
@@ -164,6 +169,31 @@ func _apply_en_shift_labels () -> void :
 				if n.length() == 1 and "abcdefghijklmnopqrstuvwxyz".contains(n.to_lower()) :
 					child.text = n.to_upper() if self._en_shift else n.to_lower()
 
+func _apply_sym_ea_width_labels () -> void :
+	if self.layer_sym == null :
+		return
+	var stack : Array = [self.layer_sym]
+	while stack.size() > 0 :
+		var node : Node = stack.pop_back()
+		for child in node.get_children() :
+			stack.append(child)
+			if child is Button :
+				var n : String = str(child.name)
+				if n == "ea_width" :
+					child.text = "全" if self._sym_ea_width else "半"
+				elif SYM_EMIT.has(n) :
+					child.text = self._to_ea_width(str(SYM_EMIT[n]))
+				elif n.length() == 1 and n.is_valid_int() :
+					child.text = self._to_ea_width(n)
+
+func _to_ea_width (ch : String) -> String :
+	if not self._sym_ea_width or ch.length() != 1 :
+		return ch
+	var c : int = ch.unicode_at(0)
+	if c >= 0x21 and c <= 0x7E :
+		return String.chr(c + 0xFEE0)
+	return ch
+
 func _show_layer (layer_id : StringName) -> void :
 	self._layer_id = layer_id
 	if self.layer_bpmf != null :
@@ -172,6 +202,7 @@ func _show_layer (layer_id : StringName) -> void :
 		self.layer_en.visible = (layer_id == LAYER_EN)
 	if self.layer_sym != null :
 		self.layer_sym.visible = (layer_id == LAYER_SYM)
+	self._refresh_candidates()
 
 func _emit (key_id : StringName) -> void :
 	if self._on_key.is_valid() :
