@@ -1,6 +1,6 @@
 # UzKeyboard 概觀
 
-Godot 4 螢幕虛擬鍵盤：以 `Control` + GDScript 實作。鍵盤轉發按鍵與組字狀態；**畫面**在可抽換的 View 裡；**組字、候選、字典**都在可抽換的語言包裡。v0.1 附台灣注音包（繁體候選）與注音皮膚 View。
+Godot 4 螢幕虛擬鍵盤：以 `Control` + GDScript 實作。鍵盤轉發按鍵與組字狀態；**畫面**在可抽換的 View 裡；**組字、候選、字典**都在可抽換的語言包裡。v0.1 附台灣注音包（繁體候選）與注音皮膚 View，以及拼音包（正體候選、QWERTY 皮膚）。
 
 遊戲不綁 `LineEdit`：選字後透過 `on_commit(text)` 交給專案自行附加。
 
@@ -17,7 +17,7 @@ Godot 4 螢幕虛擬鍵盤：以 `Control` + GDScript 實作。鍵盤轉發按�
 | **語言包 Lang pack**            | `langs/{name}/register.gd` 向索引註冊。實作組字緩衝、查字典、`handle_key`、composition / candidates。不提供鍵排。 |
 
 
-語言不知道按鈕怎麼排、幾個面板；鍵盤與索引不知道「聲母／介音／韻母」。View 負責怎麼顯示，不必做成萬用鍵盤。加拼音時不必改 Control 或索引；皮膚可另做一個 View 掛在場景上。
+語言不知道按鈕怎麼排、幾個面板；鍵盤與索引不知道「聲母／介音／韻母」或拼音字母緩衝。View 負責怎麼顯示，不必做成萬用鍵盤。加拼音不必改 Control 或索引；皮膚另做 View 掛在場景上。
 
 ```mermaid
 flowchart LR
@@ -108,12 +108,22 @@ func register (index) -> StringName :
 - 預設表：`langs/zhuyin/data/bpmf.json`（由同目錄 `bpmf.cin` 以 `langs/zhuyin/tools/cin_to_json.py` 轉出，可 `load_dict` 換成其他 keycode 表）。
 - 皮膚 `uzkeyboard_view_zhuyin.tscn` + `.gd`：底對齊 Control。`@export` 組字 / 候選容器 / 三個面板 / `bar_candi`（組字+候選列；僅注音層且有組字或候選時顯示）。按鍵用節點名（如 `b`、`to_en`、英文層 `q`）。面板切換、`shift`、`ea_width` 不進 `on_key`。英文鍵 id 為 `chr_x`。符號 `ea_width` 切 ASCII／全形。`space` / `backspace` 在各層鍵列，走 `on_key`。掛在 `scenes/uzkeyboard.tscn`。
 
+### 拼音包（v0.1）
+
+`langs/pinyin/`：
+
+- View 排 QWERTY 字母 + 聲調 `1`–`5`（`5` 畫面為 `˙`）。語言組字為羅馬拼音字串；`v` 對表裡的 ü（如 `lv4`）。
+- 字典 JSON：`pinyin → 字串陣列`（正體 CNS 表）。有聲調則精確查；無聲調則合併該音節 `1`–`5` 與無調鍵。其餘前綴鍵依 cin 首次出現序補滿，候選前綴封頂 40。
+- 空白：有候選則選第一個；組字空則 `commit` 一個空白字元。字母後已有聲調則忽略再按的字母。
+- 預設表：`langs/pinyin/data/pinyin.json`（由 `pinyin.cin` 以 `langs/pinyin/tools/cin_to_json.py` 轉出；該 cin 的 `%chardef begin` 為單空白，不可套用注音轉換器的雙空白比對）。可 `load_dict` 換表。
+- 皮膚 `uzkeyboard_view_pinyin.tscn` + `.gd`：與注音相同底對齊與英／符號面板。`to_py` 回拼音層。`bar_candi` 僅拼音層且有組字或候選時顯示。英文鍵仍為 `chr_x`。不掛預設 `scenes/uzkeyboard.tscn`；見 `langs/pinyin/test_uzkeyboard_pinyin.tscn`。
+
 ### 送出 API
 
 鍵盤 Control：
 
 ```gdscript
-keyboard.lang_pack = &"zhuyin"           # 或 Inspector；_ready 時載入包
+keyboard.lang_pack = &"zhuyin"           # 或 &"pinyin"；Inspector / _ready 時載入包
 keyboard.set_commit_handler(func (text : String) : ...)
 keyboard.on_backspace = func () : ...   # 組字已空仍退格
 keyboard.set_lang(&"zhuyin")             # 包已註冊後可再切
@@ -162,6 +172,19 @@ addons/uzkeyboard/
         bpmf.json              # 執行期字典 (keycode → 字)
       tools/
         cin_to_json.py         # cin → json
+    pinyin/
+      register.gd
+      uzkeyboard_lang_pinyin.gd
+      uzkeyboard_dict_pinyin.gd
+      uzkeyboard_view_pinyin.gd
+      uzkeyboard_view_pinyin.tscn
+      test_uzkeyboard_pinyin.tscn
+      data/
+        pinyin.cin             # CNS 正體拼音來源（大檔, 勿整份讀進編輯器）
+        pinyin.json            # 執行期 { table, keys }
+      tools/
+        cin_to_json.py
+        build_view_tscn.py
   scenes/
     uzkeyboard.tscn            # Control + 注音 View 子節點
   _test/
@@ -174,6 +197,6 @@ addons/uzkeyboard/
 
 ## 範圍（v0.1）
 
-有：螢幕鍵盤、注音語言包、direct 直出包、注音皮膚（英/符號面板）、繁體候選、callback 送出、可換語言介面、場景指定 View、ViewExample。
+有：螢幕鍵盤、注音語言包、拼音語言包（正體、音節、無詞聯想）、direct 直出包、注音／拼音皮膚（英/符號面板）、繁體候選、callback 送出、可換語言介面、場景指定 View、ViewExample。
 
-沒有：拼音實作、實體鍵盤 IME、簡體、詞聯想、系統 IME 取代、內建 LineEdit 綁定。
+沒有：實體鍵盤 IME、簡體預設表、詞聯想、系統 IME 取代、內建 LineEdit 綁定。
