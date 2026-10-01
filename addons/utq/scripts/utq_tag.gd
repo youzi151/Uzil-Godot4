@@ -14,8 +14,8 @@ var val: String = ""
 ## 屬性字串
 var attr: String = ""
 
-## 搜尋類型
-var search_type: int = 0  # 使用 SearchType enum
+## 搜尋類型（預設 REQUIRED，與解析查詢字串相同）
+var search_type: int = 4 # REQUIRED
 
 ## wild例外列表
 var wild_excepts: Array = []
@@ -29,7 +29,7 @@ func _init (dict := {}) :
 	self.scope = dict.get("scope", "")
 	self.val = dict.get("val", "")
 	self.attr = dict.get("attr", "")
-	self.search_type = dict.get("search_type", 0)
+	self.search_type = dict.get("search_type", 4) #REQUIRED
 
 func _to_string () -> String :
 	if self._string_cache.is_empty():
@@ -48,15 +48,15 @@ func _build_string () -> String :
 	
 	# 添加搜尋類型符號
 	match self.search_type:
-		-2:
+		0 : # EXCLUDE
 			str += "--"
-		-1:
+		1 : # WITHOUT
 			str += "-"
-		0:
+		2 : # TOLERANT
 			str += "*"
-		1:
+		3 : # ANYONE
 			str += "+"
-		2:
+		4 : # REQUIRED
 			str += ""
 	
 	# 添加屬性字串

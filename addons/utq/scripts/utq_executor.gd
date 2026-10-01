@@ -23,14 +23,10 @@ func _init (_instan) :
 ## 返回:查詢結果陣列
 ##
 func search (search_str: String) -> Dictionary :
-	var results := {}
-	
 	# 步驟1:解析查詢字串, 將字串分解為token並建立語法樹
 	var parsed_tokens : Array = self.parse_search_str(search_str)
 	# 步驟2:執行查詢並處理運算子（順序已通過括號遞迴和左結合性確定）
-	results = self._execute_tokens(parsed_tokens)
-	
-	return results
+	return self._execute_tokens(parsed_tokens)
 
 
 
@@ -41,9 +37,24 @@ func search (search_str: String) -> Dictionary :
 func parse_search_str(search_str: String) -> Array :
 	# 步驟1:將字串分解為基本token（查詢詞、運算子、括號）
 	var tokens : Array = self._tokenize_str(search_str)
+	if not self._parens_balanced(tokens) :
+		return []
 	# 步驟2:將token解析為結構化的查詢項目
-	var parsed : Array = self._parse_tokens(tokens)
-	return parsed
+	return self._parse_tokens(tokens)
+
+
+func _parens_balanced (tokens: Array) -> bool :
+	var depth := 0
+	for token in tokens :
+		if token[0] != "o" :
+			continue
+		if token[1] == "(" :
+			depth += 1
+		elif token[1] == ")" :
+			depth -= 1
+			if depth < 0 :
+				return false
+	return depth == 0
 
 
 # Private ====================
@@ -112,6 +123,7 @@ func _parse_tokens (tokens: Array, start_idx: int = 0, is_bracket: bool = false)
 	var result := []
 	var idx : int = start_idx
 	var depth : int = 1 if is_bracket else 0
+	var closed := false # 是否已經閉合括號
 	
 	# 當 還未輪完所有token 且 括號內時
 	while idx < tokens.size() and (not is_bracket or depth > 0):
@@ -131,6 +143,9 @@ func _parse_tokens (tokens: Array, start_idx: int = 0, is_bracket: bool = false)
 						idx = nested_result[1] - 1
 					")":
 						depth -= 1
+						# 如果是在括號內, 且深度為0, 則設置已閉合
+						if is_bracket and depth == 0 :
+							closed = true
 					_:
 						if content in self._inst.cfg.operators:
 							result.push_back(token)
@@ -142,8 +157,9 @@ func _parse_tokens (tokens: Array, start_idx: int = 0, is_bracket: bool = false)
 	
 	# 如果在括號內, 返回 [括號內結果, 結束位置]
 	if is_bracket:
-		# 取消 常規推進
-		idx -= 1
+		# 有對應 ) 才取消常規推進；未閉合則停在 EOF，避免 idx 回到同一個 (
+		if closed :
+			idx -= 1
 		return [
 			["g", result], # 括號內結果
 			idx # 結束位置
@@ -159,6 +175,7 @@ func _parse_tokens (tokens: Array, start_idx: int = 0, is_bracket: bool = false)
 ##
 func _execute_tokens (tokens: Array) -> Dictionary :
 	var results := {}
+	var has_lhs := false # 是否已經有左邊結果
 	var current_operator := ""  # 當前運算子
 	
 	# 逐個處理查詢項目
@@ -178,16 +195,28 @@ func _execute_tokens (tokens: Array) -> Dictionary :
 				if self._inst.is_debug : G.print("括號組執行結果: %s" % [bracket_result])
 			
 				# 立即與前面的結果進行運算（左結合性）
-				if current_operator.is_empty() :
-					results = bracket_result
-				else :
+				if not has_lhs :
+					if current_operator.is_empty() :
+						results = bracket_result
+					else :
+						results = self._apply_operator({}, bracket_result, "", current_operator)
+					has_lhs = true
+				elif not current_operator.is_empty() :
 					results = self._apply_operator(results, bracket_result, "", current_operator)
+				else :
+					results = bracket_result
 			
 			"s":
-				# 執行查詢
-				# 立即與前面的結果進行運算（左結合性）
-				if results.size() == 0 :
-					results = self._inst.queryer.query(token[1])
+				# 左邊仍是空集合
+				if not has_lhs :
+					if current_operator == self._inst.cfg.operator_fallback :
+						results = self._apply_operator({}, {}, token[1], current_operator)
+					elif not current_operator.is_empty() :
+						results = self._apply_operator({}, self._inst.queryer.query(token[1]), "", current_operator)
+					else :
+						results = self._inst.queryer.query(token[1])
+					has_lhs = true
+				# 有左邊結果, 且有運算子, 則執行運算子
 				elif not current_operator.is_empty() :
 					if current_operator == self._inst.cfg.operator_fallback :
 						results = self._apply_operator(results, {}, token[1], current_operator)

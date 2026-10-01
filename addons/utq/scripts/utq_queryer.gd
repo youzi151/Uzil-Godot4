@@ -40,29 +40,42 @@ func get_clean_query_str (query_str: String) -> String :
 	# 正則相符結果 (重複使用)
 	var matches : Array[RegExMatch]
 	
-	# 尋找任意""內的內容 並 替換空白為自定義字元
+	# 尋找任意""內的內容 並 替換空白為自定義字元（依 match 區間，避免全域 replace 改到引號外）
 	matches = self._inst.cfg.any_in_quotes_regex.search_all(query_str)
 	if matches.size() > 0 :
+		var rebuilt := ""
+		var last := 0
 		for each in matches :
-			var raw = each.get_string(0)
-			var inner = each.get_string(1)
-			var to_replace = inner.replace(" ", self._inst.cfg.temp_space_char)
-			query_str = query_str.replace(inner, to_replace)
+			var inner_start : int = each.get_start(1)
+			var inner_end : int = each.get_end(1)
+			rebuilt += query_str.substr(last, inner_start - last)
+			rebuilt += each.get_string(1).replace(" ", self._inst.cfg.temp_space_char)
+			last = inner_end
+		rebuilt += query_str.substr(last)
+		query_str = rebuilt
 	
 	# 移除多餘空白
-	matches = [null]
-	while matches.size() > 0 :
+	while true :
 		matches = self._inst.cfg.redundant_space_regex.search_all(query_str)
+		var rebuilt := ""
+		var last := 0
 		var is_changed := false
-		
 		for each_match in matches :
 			var raw : String = each_match.get_string(0)
 			var trimed : String = each_match.get_string(1)
+			var start : int = each_match.get_start()
+			var end : int = each_match.get_end()
+			rebuilt += query_str.substr(last, start - last)
 			if raw != trimed :
-				query_str = query_str.replace(raw, trimed)
+				rebuilt += trimed
 				is_changed = true
-		
-		if not is_changed : break
+			else :
+				rebuilt += raw
+			last = end
+		rebuilt += query_str.substr(last)
+		if not is_changed :
+			break
+		query_str = rebuilt
 	
 	return query_str
 
