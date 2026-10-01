@@ -51,9 +51,12 @@ func get_pid_path (process_name: String) -> String :
 	return self.get_pid_dir().path_join("%s.pid" % [process_name])
 
 
-## 記憶體中的 pid, 無則 -1
+## 取得 pid, 從記憶體 或 檔案 無則 -1
 func get_pid (process_name: String) -> int :
-	return self._pids.get(process_name, -1)
+	var pid : int = self._pids.get(process_name, -1)
+	if pid < 0 :
+		pid = self._read_pid_file(process_name)
+	return pid
 
 
 ## 記憶體中的名稱, 無則空字串
@@ -70,7 +73,7 @@ func is_running (pid: int) -> bool :
 
 ## 建立並執行殼層指令字串
 ## is_sub_proc 為 true 時, 隨 Godot 結束關閉該行程
-func create (process_name: String, script: String, is_sub_proc := true) -> int :
+func create (process_name: String, script: String, is_sub_proc := true, is_open_console := true) -> int :
 	if not self._is_name_ok(process_name) :
 		return -1
 	if not self.is_supported() :
@@ -88,7 +91,7 @@ func create (process_name: String, script: String, is_sub_proc := true) -> int :
 		exe = "/bin/sh"
 		args = PackedStringArray(["-c", script])
 	
-	var pid : int = OS.create_process(exe, args)
+	var pid : int = OS.create_process(exe, args, is_open_console)
 	if pid < 0 :
 		return -1
 	

@@ -70,7 +70,7 @@ func _ready () :
 # Interface ==================
 
 ## 啟用卡片
-func card_active (_options: Dictionary) :
+func _card_active (_options: Dictionary) :
 	
 	# 是否顯示
 	var visible := true
@@ -92,7 +92,7 @@ func card_active (_options: Dictionary) :
 		self.container.visible = visible
 
 ## 關閉卡片
-func card_deactive (_options: Dictionary) :
+func _card_deactive (_options: Dictionary) :
 	match self.life_mode :
 		LifeMode.DYNAMIC :
 			self._release_existed()

@@ -42,7 +42,7 @@ func get_mouse_position_percent () :
 
 ## 轉換矩形
 func convert_rect (rect: Rect2) :
-	var temp : Vector2 = self.get_viewport().size * self.size
-	return Rect2(rect.position / temp, rect.size / temp)
+	var temp : Vector2 = self.size / Vector2(self.get_viewport().size)
+	return Rect2(rect.position * temp, rect.size * temp)
 
 # Private ====================

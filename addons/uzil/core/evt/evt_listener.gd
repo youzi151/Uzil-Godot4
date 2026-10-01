@@ -7,7 +7,7 @@
 # Variable ===================
 
 ## 標籤
-var _tags := []
+var tags := []
 
 ## 必需標籤
 var _require_tags := []
@@ -47,7 +47,10 @@ func emit (ctrlr) :
 	# 但應用在有capture區域變數的lambda時, 會因為capture的變數也會被包含其數量中, 導致非預期的結果.
 	# 故固定傳入單一變數ctrlr較佳.
 	if self.fnc != null :
-		await self.fnc.call(ctrlr)
+		if self.fnc.is_valid() :
+			if self.fnc.get_argument_count() != 1 :
+				G.print("fn wrong arg count : %s.%s" % [self.fnc.get_object(), self.fnc.get_method()])
+			await self.fnc.call(ctrlr)
 	
 	if is_ctrlr_exist :
 		await ctrlr.until_resume()
@@ -77,8 +80,8 @@ func srt (_srt: int) :
 
 ## 設置 標籤
 func tag (_tag: String) :
-	if self._tags.has(_tag) : return
-	self._tags.push_back(_tag)
+	if self.tags.has(_tag) : return
+	self.tags.push_back(_tag)
 	return self
 
 ## 必需
