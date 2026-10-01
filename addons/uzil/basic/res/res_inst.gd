@@ -20,6 +20,9 @@ var Util = null
 ## 內建 讀取器
 var built_in_loader = null
 
+## 檔案 讀取器
+var file_loader = null
+
 ## 預設 讀取器
 var default_loader = null
 
@@ -45,6 +48,9 @@ func _init () :
 	
 	self.built_in_loader = Uzil.load_script(Res.PATH.path_join("loaders/res_loader_built_in.gd")).new(self)
 	self.set_loader("_built_in", self.built_in_loader)
+	
+	self.file_loader = Uzil.load_script(Res.PATH.path_join("loaders/res_loader_file.gd")).new(self)
+	self.set_loader("_file", self.file_loader)
 	
 	self.default_loader = self.built_in_loader
 
