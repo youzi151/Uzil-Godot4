@@ -32,8 +32,8 @@ var _next_state = null
 
 ## 變數集
 var _vars = null 
-## 各狀態的變數集 (方便對應狀態使用)
-var _state_to_vars := {}
+## 各變數集 (方便對應狀態使用)
+var _id_to_vars := {}
 
 ## 是否 狀態轉換中
 var _is_state_in_trans := false
@@ -42,9 +42,6 @@ var _is_transition_busy := false
 
 ## 是否除錯
 var is_debug := false
-
-## 是否已經建置
-var _is_setup := false
 
 ## 是否已開始
 var _is_start := false
@@ -81,9 +78,6 @@ func start (root = null) :
 
 ## 建置
 func setup () :
-	if self._is_setup : return
-	self._is_setup = true
-	
 	# 每個狀態 呼叫 建置
 	var args := [self, null]
 	for each in self.states_inst.id_to_state.values() :
@@ -93,18 +87,39 @@ func setup () :
 ## 推進
 func process (_dt: float) :
 	if not self._is_process() : return
-	# 當前狀態 呼叫 推進
-	var args := [self, self.current_state, _dt]
-	await self.states_inst.handle_state(self.current_state.handlers, &"process", args)
+	
+	var actived_transitions := {}
+	if self.current_state != null : 
+		for each in self.current_state.transitions :
+			var trans = self.states_inst.get_transition(each)
+			if trans == null : continue
+			actived_transitions[trans] = true
+	for each in self.states_inst.id_to_transition :
+		var trans = self.states_inst.id_to_transition[each]
+		if not trans.is_entry_from_any : continue
+		actived_transitions[trans] = true
+	
+	for each in actived_transitions :
+		var args := [self, each, _dt]
+		await self.states_inst.handle_transition(each.handlers, &"process", args)
+	
+	for each in self.states_inst.id_to_condition :
+		var condition = self.states_inst.id_to_condition[each]
+		var args := [self, condition, _dt]
+		await self.states_inst.handle_condition(condition.handlers, &"process", args)
+	
+	if self.current_state != null : 
+		# 當前狀態 呼叫 推進
+		var args := [self, self.current_state, _dt]
+		await self.states_inst.handle_state(self.current_state.handlers, &"process", args)
+	
 	# 檢查 並 轉場
-	self.check_transitions()
+	self.check_transitions(actived_transitions)
 
 ## 前往 狀態
 func go_state (id_or_state, is_force := false) :
 	# 若 狀態轉換中 則 返回 (關係較大, 不得強制)
-	if self._is_state_in_trans : 
-		G.error("[states_runtime] inst[%s] go_state state[%s] failed, still in trans" % [self, id_or_state])
-		return false
+	if self._is_state_in_trans : return false
 	
 	# 若 當前轉場 存在 則
 	if self.current_transition != null :
@@ -116,12 +131,11 @@ func go_state (id_or_state, is_force := false) :
 	
 	var next_state_id := ""
 	var next_state = null
-	match typeof(id_or_state) :
-		TYPE_STRING, TYPE_STRING_NAME :
-			next_state_id = str(id_or_state)
-			next_state = self.states_inst.get_state(id_or_state)
-		_ :
-			next_state = id_or_state
+	if typeof(id_or_state) == TYPE_STRING :
+		next_state_id = id_or_state
+		next_state = self.states_inst.get_state(id_or_state)
+	else :
+		next_state = id_or_state
 	
 	# 若 缺少 指定狀態 則 返回
 	if next_state == null and not next_state_id.is_empty() : 
@@ -170,7 +184,7 @@ func go_state (id_or_state, is_force := false) :
 	return true
 
 ## 檢查並轉場
-func check_transitions () :
+func check_transitions (actived_transitions : Dictionary) :
 	# 若 鎖住 則 返回
 	if self._is_locked : return
 	# 若 轉場忙碌中 則 返回
@@ -187,10 +201,7 @@ func check_transitions () :
 	var nxt_state = null
 	
 	# 每個轉場
-	for trans_id in self.current_state.transitions :
-		var trans = self.states_inst.get_transition(trans_id)
-		if trans == null : continue
-		
+	for trans in actived_transitions :
 		# 預設 通過
 		var is_pass := true
 		
@@ -205,7 +216,7 @@ func check_transitions () :
 		for cond_id in trans.conditions :
 			var cond = self.states_inst.get_condition(cond_id)
 			if cond == null : 
-				G.print("[states_runtime] check transition[%s] but condition[%s] not exist" % [trans_id, cond_id])
+				G.print("[states_runtime] check transition[%s] but condition[%s] not exist" % [trans.id, cond_id])
 				break
 			
 			# 呼叫 條件 是否通過
@@ -244,23 +255,33 @@ func check_transitions () :
 		self.go_state(nxt_state)
 
 ## 取得 變數集
-func vars (id_or_state = "") :
-	var state_id := ""
-	if typeof(id_or_state) == TYPE_STRING :
-		state_id = id_or_state
-	else :
-		state_id = id_or_state.id
+func vars (id_or_some = "") :
+	var id := ""
+	if typeof(id_or_some) == TYPE_STRING :
+		id = id_or_some
+	elif "id" in id_or_some :
+		id = id_or_some.id
 	
-	if state_id == "" : return self._vars
-	if self._state_to_vars.has(state_id) : return self._state_to_vars[state_id]
-	
-	if self.states_inst.get_state(state_id) == null : 
-		G.error("[states_runtime] get runtime vars with non-exist state[%s]" % [state_id])
+	if id == "" : return self._vars
+	if self._id_to_vars.has(id) : return self._id_to_vars[id]
 	
 	var vars = UREQ.acc(&"Uzil:Core.Vars").Inst.new()
-	self._state_to_vars[state_id] = vars
+	self._id_to_vars[id] = vars
 	return vars
+
+func remove_vars (id_or_some) :
+	var id := ""
+	if typeof(id_or_some) == TYPE_STRING :
+		id = id_or_some
+	elif "id" in id_or_some :
+		id = id_or_some.id
 	
+	if id == "" :
+		self._vars.del_vars()
+	if not self._id_to_vars.has(id) : return
+	self._id_to_vars[id].del_vars()
+	self._id_to_vars.erase(id)
+
 ## 鎖住
 func lock () :
 	self._is_locked = true

@@ -42,6 +42,10 @@ var handler_ids : Array[String] = []
 @export
 var handler_scripts : Array[GDScript] = []
 
+## 是否任意進入
+@export
+var is_entry_from_any : bool = false
+
 ## 是否自動轉換NodePath
 @export
 var is_auto_convert_node_path : bool = true
@@ -86,6 +90,8 @@ func request_transition () :
 	
 	var Transition = UREQ.acc(&"Uzil:Advance.States").Transition
 	self.transition = Transition.new()
+	
+	self.transition.is_entry_from_any = self.is_entry_from_any
 	
 	var handlers = null
 	match self.handler_set_type :

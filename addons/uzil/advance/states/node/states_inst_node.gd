@@ -25,8 +25,13 @@ extends Node
 ## 面板設置 條件列表
 @export var condition_nodes : Array[Node] = []
 
+@export var states_root : Node = null
+
 ## 自啟動
 @export var is_start_self := false
+
+## 推進
+@export var is_process := false
 
 ## 實體
 var inst = null
@@ -36,9 +41,25 @@ var inst = null
 func _ready () :
 	if Engine.is_editor_hint() : return
 	self.request_inst()
+	if self.is_start_self :
+		var _runtime = self.inst.new_runtime()
+		_runtime.start(self.states_root)
 
-func _process (_dt: float) :
-	pass
+func _process (_dt) :
+	if Engine.is_editor_hint() : return
+	if self.is_process and not self.inst == null :
+		self.inst.process(_dt)
+
+func _exit_tree () :
+	if Engine.is_editor_hint() : return
+	if self.inst == null : return
+	for each in self.inst.runtimes :
+		each.go_state("")
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		if self.is_reg_to_mgr and self.inst != null :
+			UREQ.acc(&"Uzil:states_mgr").del(self.inst_key)
 
 func _validate_property (property: Dictionary) :
 	match property.name : 
@@ -79,5 +100,10 @@ func request_inst () :
 			self.inst.add_condition(each.request_condition())
 	
 	return self.inst
+
+func new_run () :
+	var runtime = self.request_inst().new_runtime()
+	runtime.start(self.states_root)
+	return runtime
 
 # Private ====================
