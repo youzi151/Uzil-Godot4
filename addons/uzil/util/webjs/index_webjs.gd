@@ -20,6 +20,9 @@ var JS
 ## 檔案
 var FS
 
+## 網路攝影機
+var Webcam
+
 # other =========
 
 # func ==========
@@ -34,6 +37,7 @@ func index (Uzil, _parent_index) :
 		func():
 			self.JS = Uzil.load_script(self.PATH.path_join("webjs.gd"))
 			self.FS = Uzil.load_script(self.PATH.path_join("webjs_fs.gd"))
+			self.Webcam = Uzil.load_script(self.PATH.path_join("webjs_webcam.gd"))
 			return self, 
 		{
 			"alias" : ["WebJS"],

@@ -1,0 +1,27 @@
+// Web file storage is not decided yet. These handlers only complete the call.
+(function () {
+	if (window.gdbridge_fs_inited) return;
+	window.gdbridge_fs_inited = true;
+
+	function fs_exist (_path, ret_cb) {
+		ret_cb(null, null);
+	}
+
+	// Success value is an ArrayBuffer or Uint8Array. GDScript copies it with js_buffer_to_packed_byte_array.
+	function fs_read (_path, ret_cb) {
+		ret_cb(null, null);
+	}
+
+	function fs_write (_path, _base64, ret_cb) {
+		ret_cb(null, null);
+	}
+
+	function fs_remove (_path, ret_cb) {
+		ret_cb(null, null);
+	}
+
+	gdbridge.fn("fsExist", fs_exist);
+	gdbridge.fn("fsRead", fs_read);
+	gdbridge.fn("fsWrite", fs_write);
+	gdbridge.fn("fsRemove", fs_remove);
+})();

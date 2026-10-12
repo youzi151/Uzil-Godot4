@@ -1,26 +1,4 @@
 
-if (window.gdbridge_preset == undefined) {
-	window.gdbridge_preset = {}
-}
-if (window.gdbridge_preset.invoke == undefined) {
-	window.gdbridge_preset.invoke = function (msg, args, ret_cb) {
-		console.log(`invoke msg[${msg}]`)
-		ret_cb(null)
-	}
-}
-if (window.gdbridge_preset.on == undefined) {
-	window.gdbridge_preset.on = function (msg, id, on_cb, ret_cb) {
-		console.log(`on msg[${msg}] id[${id}]`)
-		ret_cb(null)
-	}
-}
-if (window.gdbridge_preset.off == undefined) {
-	window.gdbridge_preset.off = function (msg, id, ret_cb) {
-		console.log(`off msg[${msg}] id[${id}]`)
-		ret_cb(null)
-	}
-}
-
 window.gdbridge = (function(){
 	let self = {}
 	
@@ -28,37 +6,64 @@ window.gdbridge = (function(){
 		console.log(msg)
 	}
 	
-	self._id2cb = {}
-	self.setCB = function (id, cb) {
-		self._id2cb[id] = cb
+	/*== provide function for Godot to call ==*/
+
+	self.id_to_fn = {}
+
+	/** [for WebJS] register function from WebJS to Godot */
+	self.fn = function (id, fn) {
+		console.log(`[GDBridge] on id[${id}]`)
+		self.id_to_fn[id] = fn
 	}
-	self.getCB = function (id) {
-		let cb = self._id2cb[id]
-		if (!cb) return null
-		return cb
+
+	/** [for WebJS] unregister function from WebJS to Godot */
+	self.unfn = function (id) {
+		console.log(`[GDBridge] unfn id[${id}]`)
+		delete self.id_to_fn[id]
 	}
-	self.callCB = function (id, ...args) {
-		let cb = self.getCB(id)
-		if (cb != null) {
-			cb(...args)
+
+	/** 
+	 * [for Godot] invoke from Godot to WebJS
+	 * @param {string} id - the id of the function to invoke
+	 * @param {any[]} args - the arguments to pass to the function
+	 * @param {function} ret_cb - the callback to return the result, first argument is the error message
+	 */
+	self.invoke = function (id, args, ret_cb) {
+		console.log(`[GDBridge] invoke id[${id}]`)
+		let func = self.id_to_fn[id]
+		if (func != null) {
+			func(...args, ret_cb)
+		} else {
+			ret_cb("not found function", null)
 		}
 	}
+
+	/*== provide function for WebJS to call ==*/
 	
-	self.invoke = function (msg, args, ret_cb) {
-		if (window.gdbridge_preset.invoke != null) {
-			window.gdbridge_preset.invoke(msg, args, ret_cb)
+	self.msg_to_listener = {}
+
+	/** [for Godot] reg event from WebJS to Godot */
+	self.on = function (msg, on_cb, ret_cb) {
+		console.log(`[GDBridge] on msg[${msg}]`)
+		if (self.msg_to_listener[msg] == null) {
+			self.msg_to_listener[msg] = on_cb
 		}
+		ret_cb()
 	}
 	
-	self.on = function (msg, id, on_cb, ret_cb) {
-		if (window.gdbridge_preset.on != null) {
-			window.gdbridge_preset.on(msg, id, on_cb, ret_cb)
-		}
+	/** [for Godot] unreg event from WebJS to Godot */
+	self.off = function (msg, ret_cb) {
+		console.log(`[GDBridge] off msg[${msg}]`)
+		delete self.msg_to_listener[msg]
+		ret_cb()
 	}
-	
-	self.off = function (msg, id, ret_cb) {
-		if (window.gdbridge_preset.off != null) {
-			window.gdbridge_preset.off(msg, id, ret_cb)
+
+	/** [for WebJS] emit event from WebJS to Godot */
+	self.emit = function (msg, args) {
+		console.log(`[GDBridge] emit msg[${msg}]`)
+		let on_cb = self.msg_to_listener[msg]
+		if (on_cb != null) {
+			on_cb(...args)
 		}
 	}
 	

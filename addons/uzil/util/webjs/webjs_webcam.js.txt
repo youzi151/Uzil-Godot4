@@ -1,0 +1,116 @@
+// GDScript pulls one RGBA frame per webcamGrab. No frame queue.
+(function () {
+	if (window.gdbridge_webcam_inited) return;
+	window.gdbridge_webcam_inited = true;
+
+	let start_gen = 0;
+	let stream = null;
+	let video = null;
+	let canvas = null;
+	let facing = "user";
+
+	function release () {
+		if (stream) {
+			stream.getTracks().forEach(function (track) {
+				track.stop();
+			});
+			stream = null;
+		}
+		if (video) {
+			video.pause();
+			video.srcObject = null;
+		}
+		canvas = null;
+	}
+
+	function ensure_video () {
+		if (video) return video;
+		video = document.createElement("video");
+		video.muted = true;
+		video.defaultMuted = true;
+		video.autoplay = true;
+		video.playsInline = true;
+		video.setAttribute("playsinline", "");
+		video.style.position = "fixed";
+		video.style.left = "-9999px";
+		video.style.width = "1px";
+		video.style.height = "1px";
+		document.body.appendChild(video);
+		return video;
+	}
+
+	async function webcam_start (width, height, facing_mode, ret_cb) {
+		const gen = ++start_gen;
+		try {
+			release();
+			if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+				throw new Error("getUserMedia is not available");
+			}
+			width = Number(width) || 1920;
+			height = Number(height) || 1080;
+			facing = facing_mode || "user";
+			const next = await navigator.mediaDevices.getUserMedia({
+				video: {
+					facingMode: facing,
+					width: { ideal: width },
+					height: { ideal: height },
+				},
+				audio: false,
+			});
+			if (gen !== start_gen) {
+				next.getTracks().forEach(function (track) {
+					track.stop();
+				});
+				ret_cb(null, null);
+				return;
+			}
+			stream = next;
+			const el = ensure_video();
+			el.srcObject = stream;
+			await el.play();
+			if (gen !== start_gen) {
+				ret_cb(null, null);
+				return;
+			}
+			ret_cb(null, [el.videoWidth, el.videoHeight]);
+		} catch (err) {
+			console.error(err);
+			if (gen === start_gen) release();
+			ret_cb(err && err.message ? err.message : String(err), null);
+		}
+	}
+
+	function webcam_stop (ret_cb) {
+		start_gen++;
+		release();
+		ret_cb(null, true);
+	}
+
+	function webcam_grab (ret_cb) {
+		if (!video || !video.videoWidth || !video.videoHeight) {
+			ret_cb(null, null);
+			return;
+		}
+		const w = video.videoWidth;
+		const h = video.videoHeight;
+		if (!canvas) canvas = document.createElement("canvas");
+		if (canvas.width !== w || canvas.height !== h) {
+			canvas.width = w;
+			canvas.height = h;
+		}
+		const ctx = canvas.getContext("2d", { willReadFrequently: true });
+		ctx.save();
+		if (facing === "user") {
+			ctx.translate(w, 0);
+			ctx.scale(-1, 1);
+		}
+		ctx.drawImage(video, 0, 0, w, h);
+		ctx.restore();
+		const pixels = ctx.getImageData(0, 0, w, h).data;
+		ret_cb(null, [w, h, new Uint8Array(pixels)]);
+	}
+
+	gdbridge.fn("webcamStart", webcam_start);
+	gdbridge.fn("webcamStop", webcam_stop);
+	gdbridge.fn("webcamGrab", webcam_grab);
+})();
