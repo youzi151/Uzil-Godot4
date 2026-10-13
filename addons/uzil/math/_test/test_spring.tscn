@@ -1,12 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://b0gvkjfklbikg"]
+[gd_scene format=3 uid="uid://b0gvkjfklbikg"]
 
 [ext_resource type="Script" uid="uid://5xl2rp6svvh" path="res://addons/uzil/math/_test/test_spring.gd" id="1_tcv3x"]
 
-[node name="test_spring" type="Node" node_paths=PackedStringArray("target")]
+[node name="test_spring" type="Node" unique_id=200257977 node_paths=PackedStringArray("target")]
 script = ExtResource("1_tcv3x")
 target = NodePath("root/target")
 
-[node name="root" type="Control" parent="."]
+[node name="root" type="Control" parent="." unique_id=1997501022]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -16,7 +16,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="target" type="Control" parent="root"]
+[node name="target" type="Control" parent="root" unique_id=1484748463]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -26,7 +26,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="color" type="ColorRect" parent="root/target"]
+[node name="color" type="ColorRect" parent="root/target" unique_id=1533607214]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

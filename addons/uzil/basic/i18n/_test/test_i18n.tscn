@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://q0oqeycbaq42"]
+[gd_scene format=3 uid="uid://q0oqeycbaq42"]
 
 [ext_resource type="Script" uid="uid://e53aresj4no8" path="res://addons/uzil/basic/i18n/_test/test_i18n.gd" id="1_ni0eg"]
 [ext_resource type="Script" uid="uid://b3vnkn4n2a12q" path="res://addons/uzil/basic/i18n/i18n_label_trans.gd" id="2_5sq2v"]
 [ext_resource type="Script" uid="uid://b7fmh2t3s6awb" path="res://addons/uzil/test/misc/test_debug_log.gd" id="2_264un"]
 
-[node name="root" type="Control" node_paths=PackedStringArray("input_edit", "test_word_edit", "test_vars_edit", "debug_log")]
+[node name="root" type="Control" unique_id=1266960597 node_paths=PackedStringArray("input_edit", "test_word_edit", "test_vars_edit", "debug_log")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +17,7 @@ test_word_edit = NodePath("HBoxContainer/VBoxContainer2/HBoxContainer/LineEdit")
 test_vars_edit = NodePath("HBoxContainer/VBoxContainer2/HBoxContainer2/LineEdit")
 debug_log = NodePath("HBoxContainer/VBoxContainer2/debug_text_edit")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1582900321]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,29 +25,29 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=486506911]
 layout_mode = 2
 
-[node name="test_normal" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="test_normal" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=394474865]
 custom_minimum_size = Vector2(132, 68)
 layout_mode = 2
 text = "test_normal()"
 
-[node name="test_simple" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="test_simple" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=174984816]
 custom_minimum_size = Vector2(132, 68)
 layout_mode = 2
 text = "test_simple()"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=119016022]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2"]
+[node name="RichTextLabel2" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2" unique_id=1297423870]
 layout_mode = 2
 text = "input"
 fit_content = true
 
-[node name="text_edit" type="TextEdit" parent="HBoxContainer/VBoxContainer2"]
+[node name="text_edit" type="TextEdit" parent="HBoxContainer/VBoxContainer2" unique_id=1094615655]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.3
@@ -59,50 +59,50 @@ dict[<#dict#>]
 <#label_word#> <$label_vars$> 
 %s <- test format sign issue"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2"]
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2" unique_id=1695931443]
 layout_mode = 2
 text = "Log"
 fit_content = true
 
-[node name="debug_text_edit" type="TextEdit" parent="HBoxContainer/VBoxContainer2"]
+[node name="debug_text_edit" type="TextEdit" parent="HBoxContainer/VBoxContainer2" unique_id=1128451155]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.3
 script = ExtResource("2_264un")
 
-[node name="RichTextLabel3" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2"]
+[node name="RichTextLabel3" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2" unique_id=236682306]
 layout_mode = 2
 text = "label"
 fit_content = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=1642996775]
 layout_mode = 2
 size_flags_stretch_ratio = 0.1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=926353048]
 layout_mode = 2
 bbcode_enabled = true
 text = "<#label_word#> : "
 fit_content = true
 autowrap_mode = 0
 
-[node name="LineEdit" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer"]
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=544581223]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.7
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/HBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=867764834]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer/HBoxContainer"]
+[node name="RichTextLabel2" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer/HBoxContainer" unique_id=1367133896]
 layout_mode = 2
 bbcode_enabled = true
 text = "Updating Label : "
 fit_content = true
 autowrap_mode = 0
 
-[node name="RichTextLabel3" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer/HBoxContainer"]
+[node name="RichTextLabel3" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer/HBoxContainer" unique_id=2133764130]
 layout_mode = 2
 size_flags_horizontal = 3
 bbcode_enabled = true
@@ -113,34 +113,34 @@ script = ExtResource("2_5sq2v")
 raw_text = "[i]<#label_word#>[/i]"
 label_nodes = Array[NodePath]([NodePath(".")])
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2" unique_id=1945144498]
 layout_mode = 2
 size_flags_stretch_ratio = 0.1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer2"]
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=455553822]
 layout_mode = 2
 bbcode_enabled = true
 text = "<$label_vars$> : "
 fit_content = true
 autowrap_mode = 0
 
-[node name="LineEdit" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer2"]
+[node name="LineEdit" type="LineEdit" parent="HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=75249699]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.7
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/HBoxContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/HBoxContainer2" unique_id=224387814]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer"]
+[node name="RichTextLabel2" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer" unique_id=249434015]
 layout_mode = 2
 bbcode_enabled = true
 text = "Updating Label : "
 fit_content = true
 autowrap_mode = 0
 
-[node name="RichTextLabel3" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer"]
+[node name="RichTextLabel3" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/HBoxContainer2/HBoxContainer" unique_id=1099619562]
 layout_mode = 2
 size_flags_horizontal = 3
 bbcode_enabled = true
@@ -151,7 +151,7 @@ script = ExtResource("2_5sq2v")
 raw_text = "[i]<$label_vars$>[/i]"
 label_nodes = Array[NodePath]([NodePath(".")])
 
-[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer2"]
+[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer2" unique_id=1231342484]
 custom_minimum_size = Vector2(0, 6.775)
 layout_mode = 2
 

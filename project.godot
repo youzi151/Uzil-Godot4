@@ -8,22 +8,27 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="uzil-godot4"
 run/main_scene="res://addons/Uzil/Test/test_uzil.tscn"
-config/features=PackedStringArray("4.5")
+config/features=PackedStringArray("4.6")
 
 [autoload]
 
-G="*res://addons/global_util/scripts/global_util.gd"
-UREQ="*res://addons/ureq/scripts/ureq.gd"
-UTQ="*res://addons/utq/scripts/utq.gd"
-UzilInit="*res://addons/uzil/uzil_init.gd"
+G="*uid://bh26smndeuu2a"
+UREQ="*uid://b0yr2iw1v6nv4"
+UTQ="*uid://djgenb4gn38yc"
+UzilInit="*uid://opvk5dliyt51"
+UZKeyboard="*uid://jagw1x64f78q"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/global_util/plugin.cfg", "res://addons/ureq/plugin.cfg", "res://addons/utq/plugin.cfg", "res://addons/uzil/plugin.cfg")
+enabled=PackedStringArray("res://addons/global_util/plugin.cfg", "res://addons/ureq/plugin.cfg", "res://addons/utq/plugin.cfg", "res://addons/uzil/plugin.cfg", "res://addons/uzkeyboard/plugin.cfg")
 
 [input]
 

@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://cd713gsxua2ru"]
+[gd_scene format=3 uid="uid://cd713gsxua2ru"]
 
 [ext_resource type="Script" uid="uid://ddsglg8rsmucs" path="res://addons/uzil/core/evt/_test/test_evt.gd" id="1_p1may"]
 [ext_resource type="Script" uid="uid://khj0q0yronh8" path="res://addons/uzil/core/evt/node/evt_bus_node.gd" id="2_kjafj"]
 [ext_resource type="Script" uid="uid://dwhcss6shd77j" path="res://addons/uzil/core/evt/node/evt_bus_emitter_node.gd" id="2_lx1ne"]
 [ext_resource type="Script" uid="uid://b7fmh2t3s6awb" path="res://addons/uzil/test/misc/test_debug_log.gd" id="2_ymgrw"]
 
-[node name="root" type="Control" node_paths=PackedStringArray("debug_log", "evt_bus_node")]
+[node name="root" type="Control" unique_id=890038369 node_paths=PackedStringArray("debug_log", "evt_bus_node")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,10 +16,10 @@ script = ExtResource("1_p1may")
 debug_log = NodePath("HBoxContainer/VBoxContainer2/debug_text_edit")
 evt_bus_node = NodePath("evt_bus_local")
 
-[node name="evt_bus_local" type="Node" parent="."]
+[node name="evt_bus_local" type="Node" parent="." unique_id=1270925597]
 script = ExtResource("2_kjafj")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1564495576]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,35 +27,35 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=490113167]
 layout_mode = 2
 
-[node name="normal" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="normal" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=199384709]
 custom_minimum_size = Vector2(132, 68)
 layout_mode = 2
 text = "test_normal()"
 
-[node name="event_bus" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="event_bus" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1445332770]
 custom_minimum_size = Vector2(132, 68)
 layout_mode = 2
 text = "test_evtbus()"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=245871776]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1246610327]
 auto_translate_mode = 1
 layout_mode = 2
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/HBoxContainer2"]
+[node name="HBoxContainer3" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/HBoxContainer2" unique_id=617879713]
 auto_translate_mode = 1
 layout_mode = 2
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/HBoxContainer2/HBoxContainer3"]
+[node name="HBoxContainer4" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/HBoxContainer2/HBoxContainer3" unique_id=601677416]
 auto_translate_mode = 1
 layout_mode = 2
 
-[node name="event_bus_node" type="Button" parent="HBoxContainer/VBoxContainer/HBoxContainer/HBoxContainer2/HBoxContainer3/HBoxContainer4"]
+[node name="event_bus_node" type="Button" parent="HBoxContainer/VBoxContainer/HBoxContainer/HBoxContainer2/HBoxContainer3/HBoxContainer4" unique_id=1484076741]
 auto_translate_mode = 1
 custom_minimum_size = Vector2(132, 68)
 layout_mode = 2
@@ -63,18 +63,18 @@ text = "test_evtbus
 trigger()"
 autowrap_mode = 1
 
-[node name="evt_bus_emitter" type="Node" parent="HBoxContainer/VBoxContainer/HBoxContainer/HBoxContainer2/HBoxContainer3/HBoxContainer4/event_bus_node"]
+[node name="evt_bus_emitter" type="Node" parent="HBoxContainer/VBoxContainer/HBoxContainer/HBoxContainer2/HBoxContainer3/HBoxContainer4/event_bus_node" unique_id=1734157696]
 script = ExtResource("2_lx1ne")
 evt_key = "on_test"
 evt_data = {
 "arg1": 999.0
 }
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=529975689]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="debug_text_edit" type="TextEdit" parent="HBoxContainer/VBoxContainer2"]
+[node name="debug_text_edit" type="TextEdit" parent="HBoxContainer/VBoxContainer2" unique_id=1439089730]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3

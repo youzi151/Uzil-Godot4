@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://ctr2qbwljfpge"]
+[gd_scene format=3 uid="uid://ctr2qbwljfpge"]
 
 [ext_resource type="Script" uid="uid://bbxv3u6xvmm37" path="res://addons/uzil/core/invoker/_test/test_invoker.gd" id="1_gaqge"]
 [ext_resource type="Script" uid="uid://b7fmh2t3s6awb" path="res://addons/uzil/test/misc/test_debug_log.gd" id="2_6bfvi"]
 
-[node name="root" type="Control" node_paths=PackedStringArray("debug_log")]
+[node name="root" type="Control" unique_id=837740407 node_paths=PackedStringArray("debug_log")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_vertical = 2
 script = ExtResource("1_gaqge")
 debug_log = NodePath("HBoxContainer/VBoxContainer2/debug_text_edit")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=32589863]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,34 +21,34 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=444976762]
 layout_mode = 2
 
-[node name="once" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="once" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=729257384]
 custom_minimum_size = Vector2(132, 68)
 layout_mode = 2
 text = "test_once()"
 
-[node name="interval" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="interval" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=2058010481]
 custom_minimum_size = Vector2(132, 68)
 layout_mode = 2
 text = "test_interval()"
 
-[node name="update" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="update" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=348389562]
 custom_minimum_size = Vector2(132, 68)
 layout_mode = 2
 text = "test_update()"
 
-[node name="frame" type="Button" parent="HBoxContainer/VBoxContainer"]
+[node name="frame" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1060682337]
 custom_minimum_size = Vector2(132, 68)
 layout_mode = 2
 text = "test_frame()"
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=1385419423]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="debug_text_edit" type="TextEdit" parent="HBoxContainer/VBoxContainer2"]
+[node name="debug_text_edit" type="TextEdit" parent="HBoxContainer/VBoxContainer2" unique_id=438374192]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3

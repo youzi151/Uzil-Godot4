@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dkt84lc5iutf8"]
+[gd_scene format=3 uid="uid://dkt84lc5iutf8"]
 
 [ext_resource type="Script" uid="uid://dxhj2nu424nkc" path="res://addons/uzil/kit/ui/control_aspect_ratio_scaler.gd" id="2_n341v"]
 [ext_resource type="Script" uid="uid://4c4rcod4l6rf" path="res://addons/uzil/kit/ui/control_pivot_percenter.gd" id="3_kftwy"]
 
-[node name="example_sclaer" type="Control"]
+[node name="example_sclaer" type="Control" unique_id=760646989]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="scaler" type="Control" parent="." node_paths=PackedStringArray("src_target", "dst_scaler", "dst_content")]
+[node name="scaler" type="Control" parent="." unique_id=1046025489 node_paths=PackedStringArray("src_target", "dst_scaler", "dst_content")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -27,7 +27,7 @@ src_target = NodePath("..")
 dst_scaler = NodePath(".")
 dst_content = NodePath("content")
 
-[node name="content" type="Control" parent="scaler"]
+[node name="content" type="Control" parent="scaler" unique_id=949930183]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -42,11 +42,11 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(50, 50)
 
-[node name="pivot" type="Node" parent="scaler/content" node_paths=PackedStringArray("target")]
+[node name="pivot" type="Node" parent="scaler/content" unique_id=530515148 node_paths=PackedStringArray("target")]
 script = ExtResource("3_kftwy")
 target = NodePath("..")
 
-[node name="ColorRect" type="ColorRect" parent="scaler/content"]
+[node name="ColorRect" type="ColorRect" parent="scaler/content" unique_id=1215386097]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

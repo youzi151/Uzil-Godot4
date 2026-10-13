@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://b76j7xcdoaw8n"]
+[gd_scene format=3 uid="uid://b76j7xcdoaw8n"]
 
 [ext_resource type="Script" uid="uid://ds01iwk0xh2r5" path="res://addons/uzkeyboard/langs/pinyin/uzkeyboard_view_pinyin.gd" id="1_view"]
 
-[node name="uzkeyboard_view_pinyin" type="Control" node_paths=PackedStringArray("composition_label", "candidates", "layer_py", "layer_en", "layer_sym", "bar_candi")]
+[node name="uzkeyboard_view_pinyin" type="Control" unique_id=807751842 node_paths=PackedStringArray("composition_label", "candidates", "layer_py", "layer_en", "layer_sym", "bar_candi")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +17,7 @@ layer_en = NodePath("margin/layout/keys/layers/layer_en")
 layer_sym = NodePath("margin/layout/keys/layers/layer_sym")
 bar_candi = NodePath("margin/layout/keys/func")
 
-[node name="margin" type="MarginContainer" parent="."]
+[node name="margin" type="MarginContainer" parent="." unique_id=1488690013]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -27,42 +27,42 @@ offset_top = -64.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="bg" type="ColorRect" parent="margin"]
+[node name="bg" type="ColorRect" parent="margin" unique_id=2008188321]
 layout_mode = 2
 color = Color(0, 0, 0, 0.18039216)
 
-[node name="layout" type="VBoxContainer" parent="margin"]
+[node name="layout" type="VBoxContainer" parent="margin" unique_id=1898719073]
 layout_mode = 2
 size_flags_vertical = 8
 
-[node name="keys" type="VBoxContainer" parent="margin/layout"]
+[node name="keys" type="VBoxContainer" parent="margin/layout" unique_id=666738468]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="func" type="HBoxContainer" parent="margin/layout/keys"]
+[node name="func" type="HBoxContainer" parent="margin/layout/keys" unique_id=805096552]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="composition_label" type="Label" parent="margin/layout/keys/func"]
+[node name="composition_label" type="Label" parent="margin/layout/keys/func" unique_id=410792814]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 
-[node name="candidate_scroll" type="ScrollContainer" parent="margin/layout/keys/func"]
+[node name="candidate_scroll" type="ScrollContainer" parent="margin/layout/keys/func" unique_id=1515976033]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 9.33
 vertical_scroll_mode = 0
 
-[node name="candidates" type="HBoxContainer" parent="margin/layout/keys/func/candidate_scroll"]
+[node name="candidates" type="HBoxContainer" parent="margin/layout/keys/func/candidate_scroll" unique_id=1570255639]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 6
 
-[node name="hide" type="Button" parent="margin/layout/keys/func"]
+[node name="hide" type="Button" parent="margin/layout/keys/func" unique_id=1377233191]
 visible = false
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
@@ -70,276 +70,276 @@ size_flags_horizontal = 3
 focus_mode = 0
 text = "▼"
 
-[node name="layers" type="VBoxContainer" parent="margin/layout/keys"]
+[node name="layers" type="VBoxContainer" parent="margin/layout/keys" unique_id=557916800]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 alignment = 2
 
-[node name="layer_py" type="VBoxContainer" parent="margin/layout/keys/layers"]
+[node name="layer_py" type="VBoxContainer" parent="margin/layout/keys/layers" unique_id=527605610]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 alignment = 2
 
-[node name="row_1" type="HBoxContainer" parent="margin/layout/keys/layers/layer_py"]
+[node name="row_1" type="HBoxContainer" parent="margin/layout/keys/layers/layer_py" unique_id=1647139074]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="1" type="Button" parent="margin/layout/keys/layers/layer_py/row_1"]
+[node name="1" type="Button" parent="margin/layout/keys/layers/layer_py/row_1" unique_id=358378737]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "1"
 
-[node name="2" type="Button" parent="margin/layout/keys/layers/layer_py/row_1"]
+[node name="2" type="Button" parent="margin/layout/keys/layers/layer_py/row_1" unique_id=1839560199]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "2"
 
-[node name="3" type="Button" parent="margin/layout/keys/layers/layer_py/row_1"]
+[node name="3" type="Button" parent="margin/layout/keys/layers/layer_py/row_1" unique_id=666374505]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "3"
 
-[node name="4" type="Button" parent="margin/layout/keys/layers/layer_py/row_1"]
+[node name="4" type="Button" parent="margin/layout/keys/layers/layer_py/row_1" unique_id=1430566655]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "4"
 
-[node name="5" type="Button" parent="margin/layout/keys/layers/layer_py/row_1"]
+[node name="5" type="Button" parent="margin/layout/keys/layers/layer_py/row_1" unique_id=1953048464]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "˙"
 
-[node name="row_2" type="HBoxContainer" parent="margin/layout/keys/layers/layer_py"]
+[node name="row_2" type="HBoxContainer" parent="margin/layout/keys/layers/layer_py" unique_id=1427746094]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="q" type="Button" parent="margin/layout/keys/layers/layer_py/row_2"]
+[node name="q" type="Button" parent="margin/layout/keys/layers/layer_py/row_2" unique_id=1981417492]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "q"
 
-[node name="w" type="Button" parent="margin/layout/keys/layers/layer_py/row_2"]
+[node name="w" type="Button" parent="margin/layout/keys/layers/layer_py/row_2" unique_id=1132802596]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "w"
 
-[node name="e" type="Button" parent="margin/layout/keys/layers/layer_py/row_2"]
+[node name="e" type="Button" parent="margin/layout/keys/layers/layer_py/row_2" unique_id=1741100965]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "e"
 
-[node name="r" type="Button" parent="margin/layout/keys/layers/layer_py/row_2"]
+[node name="r" type="Button" parent="margin/layout/keys/layers/layer_py/row_2" unique_id=1788063612]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "r"
 
-[node name="t" type="Button" parent="margin/layout/keys/layers/layer_py/row_2"]
+[node name="t" type="Button" parent="margin/layout/keys/layers/layer_py/row_2" unique_id=1809275951]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "t"
 
-[node name="y" type="Button" parent="margin/layout/keys/layers/layer_py/row_2"]
+[node name="y" type="Button" parent="margin/layout/keys/layers/layer_py/row_2" unique_id=1053344138]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "y"
 
-[node name="u" type="Button" parent="margin/layout/keys/layers/layer_py/row_2"]
+[node name="u" type="Button" parent="margin/layout/keys/layers/layer_py/row_2" unique_id=2146679550]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "u"
 
-[node name="i" type="Button" parent="margin/layout/keys/layers/layer_py/row_2"]
+[node name="i" type="Button" parent="margin/layout/keys/layers/layer_py/row_2" unique_id=342791096]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "i"
 
-[node name="o" type="Button" parent="margin/layout/keys/layers/layer_py/row_2"]
+[node name="o" type="Button" parent="margin/layout/keys/layers/layer_py/row_2" unique_id=136019297]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "o"
 
-[node name="p" type="Button" parent="margin/layout/keys/layers/layer_py/row_2"]
+[node name="p" type="Button" parent="margin/layout/keys/layers/layer_py/row_2" unique_id=470189696]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "p"
 
-[node name="row_3" type="HBoxContainer" parent="margin/layout/keys/layers/layer_py"]
+[node name="row_3" type="HBoxContainer" parent="margin/layout/keys/layers/layer_py" unique_id=1374484227]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="a" type="Button" parent="margin/layout/keys/layers/layer_py/row_3"]
+[node name="a" type="Button" parent="margin/layout/keys/layers/layer_py/row_3" unique_id=398204012]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "a"
 
-[node name="s" type="Button" parent="margin/layout/keys/layers/layer_py/row_3"]
+[node name="s" type="Button" parent="margin/layout/keys/layers/layer_py/row_3" unique_id=1461488840]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "s"
 
-[node name="d" type="Button" parent="margin/layout/keys/layers/layer_py/row_3"]
+[node name="d" type="Button" parent="margin/layout/keys/layers/layer_py/row_3" unique_id=1218860677]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "d"
 
-[node name="f" type="Button" parent="margin/layout/keys/layers/layer_py/row_3"]
+[node name="f" type="Button" parent="margin/layout/keys/layers/layer_py/row_3" unique_id=384596322]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "f"
 
-[node name="g" type="Button" parent="margin/layout/keys/layers/layer_py/row_3"]
+[node name="g" type="Button" parent="margin/layout/keys/layers/layer_py/row_3" unique_id=959002045]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "g"
 
-[node name="h" type="Button" parent="margin/layout/keys/layers/layer_py/row_3"]
+[node name="h" type="Button" parent="margin/layout/keys/layers/layer_py/row_3" unique_id=293493371]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "h"
 
-[node name="j" type="Button" parent="margin/layout/keys/layers/layer_py/row_3"]
+[node name="j" type="Button" parent="margin/layout/keys/layers/layer_py/row_3" unique_id=994600588]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "j"
 
-[node name="k" type="Button" parent="margin/layout/keys/layers/layer_py/row_3"]
+[node name="k" type="Button" parent="margin/layout/keys/layers/layer_py/row_3" unique_id=648061961]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "k"
 
-[node name="l" type="Button" parent="margin/layout/keys/layers/layer_py/row_3"]
+[node name="l" type="Button" parent="margin/layout/keys/layers/layer_py/row_3" unique_id=354207036]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "l"
 
-[node name="row_4" type="HBoxContainer" parent="margin/layout/keys/layers/layer_py"]
+[node name="row_4" type="HBoxContainer" parent="margin/layout/keys/layers/layer_py" unique_id=2006246576]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="z" type="Button" parent="margin/layout/keys/layers/layer_py/row_4"]
+[node name="z" type="Button" parent="margin/layout/keys/layers/layer_py/row_4" unique_id=2024487804]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "z"
 
-[node name="x" type="Button" parent="margin/layout/keys/layers/layer_py/row_4"]
+[node name="x" type="Button" parent="margin/layout/keys/layers/layer_py/row_4" unique_id=215447566]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "x"
 
-[node name="c" type="Button" parent="margin/layout/keys/layers/layer_py/row_4"]
+[node name="c" type="Button" parent="margin/layout/keys/layers/layer_py/row_4" unique_id=198643122]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "c"
 
-[node name="v" type="Button" parent="margin/layout/keys/layers/layer_py/row_4"]
+[node name="v" type="Button" parent="margin/layout/keys/layers/layer_py/row_4" unique_id=114482137]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "v/ü"
 
-[node name="b" type="Button" parent="margin/layout/keys/layers/layer_py/row_4"]
+[node name="b" type="Button" parent="margin/layout/keys/layers/layer_py/row_4" unique_id=1942769169]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "b"
 
-[node name="n" type="Button" parent="margin/layout/keys/layers/layer_py/row_4"]
+[node name="n" type="Button" parent="margin/layout/keys/layers/layer_py/row_4" unique_id=1462970374]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "n"
 
-[node name="m" type="Button" parent="margin/layout/keys/layers/layer_py/row_4"]
+[node name="m" type="Button" parent="margin/layout/keys/layers/layer_py/row_4" unique_id=1391266132]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "m"
 
-[node name="row_5" type="HBoxContainer" parent="margin/layout/keys/layers/layer_py"]
+[node name="row_5" type="HBoxContainer" parent="margin/layout/keys/layers/layer_py" unique_id=35594628]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="to_en" type="Button" parent="margin/layout/keys/layers/layer_py/row_5"]
+[node name="to_en" type="Button" parent="margin/layout/keys/layers/layer_py/row_5" unique_id=1183982842]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "En"
 
-[node name="to_sym" type="Button" parent="margin/layout/keys/layers/layer_py/row_5"]
+[node name="to_sym" type="Button" parent="margin/layout/keys/layers/layer_py/row_5" unique_id=1096871120]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "@#?"
 
-[node name="space" type="Button" parent="margin/layout/keys/layers/layer_py/row_5"]
+[node name="space" type="Button" parent="margin/layout/keys/layers/layer_py/row_5" unique_id=560057101]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -347,243 +347,243 @@ size_flags_stretch_ratio = 8.3
 focus_mode = 0
 text = "空白"
 
-[node name="backspace" type="Button" parent="margin/layout/keys/layers/layer_py/row_5"]
+[node name="backspace" type="Button" parent="margin/layout/keys/layers/layer_py/row_5" unique_id=1384510499]
 custom_minimum_size = Vector2(120, 44)
 layout_mode = 2
 focus_mode = 0
 text = "←"
 
-[node name="layer_en" type="VBoxContainer" parent="margin/layout/keys/layers"]
+[node name="layer_en" type="VBoxContainer" parent="margin/layout/keys/layers" unique_id=378860325]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 alignment = 2
 
-[node name="row_1" type="HBoxContainer" parent="margin/layout/keys/layers/layer_en"]
+[node name="row_1" type="HBoxContainer" parent="margin/layout/keys/layers/layer_en" unique_id=699085813]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="q" type="Button" parent="margin/layout/keys/layers/layer_en/row_1"]
+[node name="q" type="Button" parent="margin/layout/keys/layers/layer_en/row_1" unique_id=770916648]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "q"
 
-[node name="w" type="Button" parent="margin/layout/keys/layers/layer_en/row_1"]
+[node name="w" type="Button" parent="margin/layout/keys/layers/layer_en/row_1" unique_id=1493999784]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "w"
 
-[node name="e" type="Button" parent="margin/layout/keys/layers/layer_en/row_1"]
+[node name="e" type="Button" parent="margin/layout/keys/layers/layer_en/row_1" unique_id=140944244]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "e"
 
-[node name="r" type="Button" parent="margin/layout/keys/layers/layer_en/row_1"]
+[node name="r" type="Button" parent="margin/layout/keys/layers/layer_en/row_1" unique_id=498281067]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "r"
 
-[node name="t" type="Button" parent="margin/layout/keys/layers/layer_en/row_1"]
+[node name="t" type="Button" parent="margin/layout/keys/layers/layer_en/row_1" unique_id=1756772805]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "t"
 
-[node name="y" type="Button" parent="margin/layout/keys/layers/layer_en/row_1"]
+[node name="y" type="Button" parent="margin/layout/keys/layers/layer_en/row_1" unique_id=455386272]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "y"
 
-[node name="u" type="Button" parent="margin/layout/keys/layers/layer_en/row_1"]
+[node name="u" type="Button" parent="margin/layout/keys/layers/layer_en/row_1" unique_id=792547200]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "u"
 
-[node name="i" type="Button" parent="margin/layout/keys/layers/layer_en/row_1"]
+[node name="i" type="Button" parent="margin/layout/keys/layers/layer_en/row_1" unique_id=519886623]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "i"
 
-[node name="o" type="Button" parent="margin/layout/keys/layers/layer_en/row_1"]
+[node name="o" type="Button" parent="margin/layout/keys/layers/layer_en/row_1" unique_id=273483223]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "o"
 
-[node name="p" type="Button" parent="margin/layout/keys/layers/layer_en/row_1"]
+[node name="p" type="Button" parent="margin/layout/keys/layers/layer_en/row_1" unique_id=963684403]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "p"
 
-[node name="row_2" type="HBoxContainer" parent="margin/layout/keys/layers/layer_en"]
+[node name="row_2" type="HBoxContainer" parent="margin/layout/keys/layers/layer_en" unique_id=704981094]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="a" type="Button" parent="margin/layout/keys/layers/layer_en/row_2"]
+[node name="a" type="Button" parent="margin/layout/keys/layers/layer_en/row_2" unique_id=1870970083]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "a"
 
-[node name="s" type="Button" parent="margin/layout/keys/layers/layer_en/row_2"]
+[node name="s" type="Button" parent="margin/layout/keys/layers/layer_en/row_2" unique_id=150774935]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "s"
 
-[node name="d" type="Button" parent="margin/layout/keys/layers/layer_en/row_2"]
+[node name="d" type="Button" parent="margin/layout/keys/layers/layer_en/row_2" unique_id=1737732976]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "d"
 
-[node name="f" type="Button" parent="margin/layout/keys/layers/layer_en/row_2"]
+[node name="f" type="Button" parent="margin/layout/keys/layers/layer_en/row_2" unique_id=1413966579]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "f"
 
-[node name="g" type="Button" parent="margin/layout/keys/layers/layer_en/row_2"]
+[node name="g" type="Button" parent="margin/layout/keys/layers/layer_en/row_2" unique_id=1203753195]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "g"
 
-[node name="h" type="Button" parent="margin/layout/keys/layers/layer_en/row_2"]
+[node name="h" type="Button" parent="margin/layout/keys/layers/layer_en/row_2" unique_id=1995588556]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "h"
 
-[node name="j" type="Button" parent="margin/layout/keys/layers/layer_en/row_2"]
+[node name="j" type="Button" parent="margin/layout/keys/layers/layer_en/row_2" unique_id=2093825519]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "j"
 
-[node name="k" type="Button" parent="margin/layout/keys/layers/layer_en/row_2"]
+[node name="k" type="Button" parent="margin/layout/keys/layers/layer_en/row_2" unique_id=429866626]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "k"
 
-[node name="l" type="Button" parent="margin/layout/keys/layers/layer_en/row_2"]
+[node name="l" type="Button" parent="margin/layout/keys/layers/layer_en/row_2" unique_id=693291188]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "l"
 
-[node name="row_3" type="HBoxContainer" parent="margin/layout/keys/layers/layer_en"]
+[node name="row_3" type="HBoxContainer" parent="margin/layout/keys/layers/layer_en" unique_id=232967296]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="z" type="Button" parent="margin/layout/keys/layers/layer_en/row_3"]
+[node name="z" type="Button" parent="margin/layout/keys/layers/layer_en/row_3" unique_id=369177782]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "z"
 
-[node name="x" type="Button" parent="margin/layout/keys/layers/layer_en/row_3"]
+[node name="x" type="Button" parent="margin/layout/keys/layers/layer_en/row_3" unique_id=1738761868]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "x"
 
-[node name="c" type="Button" parent="margin/layout/keys/layers/layer_en/row_3"]
+[node name="c" type="Button" parent="margin/layout/keys/layers/layer_en/row_3" unique_id=438741642]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "c"
 
-[node name="v" type="Button" parent="margin/layout/keys/layers/layer_en/row_3"]
+[node name="v" type="Button" parent="margin/layout/keys/layers/layer_en/row_3" unique_id=1812623941]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "v"
 
-[node name="b" type="Button" parent="margin/layout/keys/layers/layer_en/row_3"]
+[node name="b" type="Button" parent="margin/layout/keys/layers/layer_en/row_3" unique_id=698656621]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "b"
 
-[node name="n" type="Button" parent="margin/layout/keys/layers/layer_en/row_3"]
+[node name="n" type="Button" parent="margin/layout/keys/layers/layer_en/row_3" unique_id=1139989724]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "n"
 
-[node name="m" type="Button" parent="margin/layout/keys/layers/layer_en/row_3"]
+[node name="m" type="Button" parent="margin/layout/keys/layers/layer_en/row_3" unique_id=609863515]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "m"
 
-[node name="row_4" type="HBoxContainer" parent="margin/layout/keys/layers/layer_en"]
+[node name="row_4" type="HBoxContainer" parent="margin/layout/keys/layers/layer_en" unique_id=1520960453]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="to_py" type="Button" parent="margin/layout/keys/layers/layer_en/row_4"]
+[node name="to_py" type="Button" parent="margin/layout/keys/layers/layer_en/row_4" unique_id=274033271]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "中"
 
-[node name="to_sym" type="Button" parent="margin/layout/keys/layers/layer_en/row_4"]
+[node name="to_sym" type="Button" parent="margin/layout/keys/layers/layer_en/row_4" unique_id=1967198377]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "@#?"
 
-[node name="shift" type="Button" parent="margin/layout/keys/layers/layer_en/row_4"]
+[node name="shift" type="Button" parent="margin/layout/keys/layers/layer_en/row_4" unique_id=511315807]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "A/a"
 
-[node name="space" type="Button" parent="margin/layout/keys/layers/layer_en/row_4"]
+[node name="space" type="Button" parent="margin/layout/keys/layers/layer_en/row_4" unique_id=1026906401]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -591,271 +591,271 @@ size_flags_stretch_ratio = 8.3
 focus_mode = 0
 text = "空白"
 
-[node name="backspace" type="Button" parent="margin/layout/keys/layers/layer_en/row_4"]
+[node name="backspace" type="Button" parent="margin/layout/keys/layers/layer_en/row_4" unique_id=1420390297]
 custom_minimum_size = Vector2(120, 44)
 layout_mode = 2
 focus_mode = 0
 text = "←"
 
-[node name="layer_sym" type="VBoxContainer" parent="margin/layout/keys/layers"]
+[node name="layer_sym" type="VBoxContainer" parent="margin/layout/keys/layers" unique_id=309625342]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 4
 alignment = 2
 
-[node name="row_1" type="HBoxContainer" parent="margin/layout/keys/layers/layer_sym"]
+[node name="row_1" type="HBoxContainer" parent="margin/layout/keys/layers/layer_sym" unique_id=1811531026]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="1" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1"]
+[node name="1" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1" unique_id=989402236]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "1"
 
-[node name="2" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1"]
+[node name="2" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1" unique_id=1643899381]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "2"
 
-[node name="3" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1"]
+[node name="3" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1" unique_id=679882002]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "3"
 
-[node name="4" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1"]
+[node name="4" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1" unique_id=501145431]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "4"
 
-[node name="5" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1"]
+[node name="5" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1" unique_id=1107084389]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "5"
 
-[node name="6" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1"]
+[node name="6" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1" unique_id=541728465]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "6"
 
-[node name="7" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1"]
+[node name="7" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1" unique_id=1821104439]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "7"
 
-[node name="8" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1"]
+[node name="8" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1" unique_id=1377668798]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "8"
 
-[node name="9" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1"]
+[node name="9" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1" unique_id=2023922569]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "9"
 
-[node name="0" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1"]
+[node name="0" type="Button" parent="margin/layout/keys/layers/layer_sym/row_1" unique_id=1320503774]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "0"
 
-[node name="row_2" type="HBoxContainer" parent="margin/layout/keys/layers/layer_sym"]
+[node name="row_2" type="HBoxContainer" parent="margin/layout/keys/layers/layer_sym" unique_id=1657737864]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="at" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2"]
+[node name="at" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2" unique_id=509390232]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "@"
 
-[node name="hash" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2"]
+[node name="hash" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2" unique_id=1082850230]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "#"
 
-[node name="dollar" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2"]
+[node name="dollar" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2" unique_id=552107264]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "$"
 
-[node name="percent" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2"]
+[node name="percent" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2" unique_id=583282544]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "%"
 
-[node name="amp" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2"]
+[node name="amp" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2" unique_id=1490282701]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "&"
 
-[node name="star" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2"]
+[node name="star" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2" unique_id=307423560]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "*"
 
-[node name="minus" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2"]
+[node name="minus" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2" unique_id=278028045]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "-"
 
-[node name="plus" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2"]
+[node name="plus" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2" unique_id=691633113]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "+"
 
-[node name="lpar" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2"]
+[node name="lpar" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2" unique_id=1466834617]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "("
 
-[node name="rpar" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2"]
+[node name="rpar" type="Button" parent="margin/layout/keys/layers/layer_sym/row_2" unique_id=730063368]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = ")"
 
-[node name="row_3" type="HBoxContainer" parent="margin/layout/keys/layers/layer_sym"]
+[node name="row_3" type="HBoxContainer" parent="margin/layout/keys/layers/layer_sym" unique_id=2073897087]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="bang" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3"]
+[node name="bang" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3" unique_id=351520189]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "!"
 
-[node name="quest" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3"]
+[node name="quest" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3" unique_id=139887200]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "?"
 
-[node name="comma" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3"]
+[node name="comma" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3" unique_id=35617068]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = ","
 
-[node name="dot" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3"]
+[node name="dot" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3" unique_id=460246920]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "."
 
-[node name="apos" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3"]
+[node name="apos" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3" unique_id=2127309796]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "'"
 
-[node name="quot" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3"]
+[node name="quot" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3" unique_id=1799267831]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "\""
 
-[node name="colon" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3"]
+[node name="colon" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3" unique_id=729205671]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = ":"
 
-[node name="semi" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3"]
+[node name="semi" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3" unique_id=1522846490]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = ";"
 
-[node name="slash" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3"]
+[node name="slash" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3" unique_id=2003222184]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "/"
 
-[node name="bslash" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3"]
+[node name="bslash" type="Button" parent="margin/layout/keys/layers/layer_sym/row_3" unique_id=1283994625]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "\\"
 
-[node name="row_4" type="HBoxContainer" parent="margin/layout/keys/layers/layer_sym"]
+[node name="row_4" type="HBoxContainer" parent="margin/layout/keys/layers/layer_sym" unique_id=109827148]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="to_py" type="Button" parent="margin/layout/keys/layers/layer_sym/row_4"]
+[node name="to_py" type="Button" parent="margin/layout/keys/layers/layer_sym/row_4" unique_id=620323093]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "中"
 
-[node name="to_en" type="Button" parent="margin/layout/keys/layers/layer_sym/row_4"]
+[node name="to_en" type="Button" parent="margin/layout/keys/layers/layer_sym/row_4" unique_id=1806031874]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "En"
 
-[node name="ea_width" type="Button" parent="margin/layout/keys/layers/layer_sym/row_4"]
+[node name="ea_width" type="Button" parent="margin/layout/keys/layers/layer_sym/row_4" unique_id=576276994]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
 text = "半"
 
-[node name="space" type="Button" parent="margin/layout/keys/layers/layer_sym/row_4"]
+[node name="space" type="Button" parent="margin/layout/keys/layers/layer_sym/row_4" unique_id=1890235771]
 custom_minimum_size = Vector2(40, 44)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -863,7 +863,7 @@ size_flags_stretch_ratio = 8.3
 focus_mode = 0
 text = "空白"
 
-[node name="backspace" type="Button" parent="margin/layout/keys/layers/layer_sym/row_4"]
+[node name="backspace" type="Button" parent="margin/layout/keys/layers/layer_sym/row_4" unique_id=560981850]
 custom_minimum_size = Vector2(120, 44)
 layout_mode = 2
 focus_mode = 0

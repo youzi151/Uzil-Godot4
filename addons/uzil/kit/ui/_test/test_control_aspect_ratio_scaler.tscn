@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://ps6ig1518w20"]
+[gd_scene format=3 uid="uid://ps6ig1518w20"]
 
 [ext_resource type="Script" uid="uid://dxhj2nu424nkc" path="res://addons/uzil/kit/ui/control_aspect_ratio_scaler.gd" id="1_negcu"]
 
-[node name="container" type="Control"]
+[node name="container" type="Control" unique_id=6533656]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,7 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="panel_anchor_center" type="ColorRect" parent="."]
+[node name="panel_anchor_center" type="ColorRect" parent="." unique_id=1851521738]
 visible = false
 custom_minimum_size = Vector2(1280, 720)
 layout_mode = 1
@@ -28,7 +28,7 @@ grow_vertical = 2
 scale = Vector2(1.5, 1.5)
 pivot_offset = Vector2(640, 360)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="panel_anchor_center"]
+[node name="RichTextLabel" type="RichTextLabel" parent="panel_anchor_center" unique_id=810646368]
 modulate = Color(0, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -39,7 +39,7 @@ grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 331
 text = "Test"
 
-[node name="ColorRect" type="ColorRect" parent="panel_anchor_center"]
+[node name="ColorRect" type="ColorRect" parent="panel_anchor_center" unique_id=1120851871]
 layout_mode = 0
 offset_left = 276.0
 offset_top = 277.333
@@ -47,13 +47,11 @@ offset_right = 316.0
 offset_bottom = 317.333
 color = Color(1, 0, 1, 1)
 
-[node name="scaler" type="Node" parent="panel_anchor_center" node_paths=PackedStringArray("src_target", "dst_target")]
+[node name="scaler" type="Node" parent="panel_anchor_center" unique_id=1953297344 node_paths=PackedStringArray("src_target")]
 script = ExtResource("1_negcu")
-stretch_mode = 3
 src_target = NodePath("../..")
-dst_target = NodePath("..")
 
-[node name="panel_anchor_top" type="ColorRect" parent="."]
+[node name="panel_anchor_top" type="ColorRect" parent="." unique_id=87508615]
 auto_translate_mode = 1
 visible = false
 custom_minimum_size = Vector2(1280, 720)
@@ -69,7 +67,7 @@ grow_vertical = 2
 scale = Vector2(1.5, 1.5)
 pivot_offset = Vector2(640, 0)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="panel_anchor_top"]
+[node name="RichTextLabel" type="RichTextLabel" parent="panel_anchor_top" unique_id=2014437755]
 auto_translate_mode = 1
 modulate = Color(0, 0, 0, 1)
 layout_mode = 1
@@ -81,7 +79,7 @@ grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 331
 text = "Test"
 
-[node name="ColorRect" type="ColorRect" parent="panel_anchor_top"]
+[node name="ColorRect" type="ColorRect" parent="panel_anchor_top" unique_id=1184233704]
 auto_translate_mode = 1
 layout_mode = 0
 offset_left = 276.0
@@ -90,13 +88,11 @@ offset_right = 316.0
 offset_bottom = 317.333
 color = Color(1, 0, 1, 1)
 
-[node name="scaler" type="Node" parent="panel_anchor_top" node_paths=PackedStringArray("src_target", "dst_target")]
+[node name="scaler" type="Node" parent="panel_anchor_top" unique_id=1507641212 node_paths=PackedStringArray("src_target")]
 script = ExtResource("1_negcu")
-stretch_mode = 3
 src_target = NodePath("../..")
-dst_target = NodePath("..")
 
-[node name="panel_anchor_left_top" type="ColorRect" parent="."]
+[node name="panel_anchor_left_top" type="ColorRect" parent="." unique_id=2130447335]
 auto_translate_mode = 1
 custom_minimum_size = Vector2(1280, 720)
 layout_mode = 1
@@ -107,7 +103,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.5)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="panel_anchor_left_top"]
+[node name="RichTextLabel" type="RichTextLabel" parent="panel_anchor_left_top" unique_id=600848436]
 auto_translate_mode = 1
 modulate = Color(0, 0, 0, 1)
 layout_mode = 1
@@ -119,7 +115,7 @@ grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 331
 text = "Test"
 
-[node name="ColorRect" type="ColorRect" parent="panel_anchor_left_top"]
+[node name="ColorRect" type="ColorRect" parent="panel_anchor_left_top" unique_id=1531143690]
 auto_translate_mode = 1
 layout_mode = 0
 offset_left = 276.0
@@ -128,8 +124,6 @@ offset_right = 316.0
 offset_bottom = 317.333
 color = Color(1, 0, 1, 1)
 
-[node name="scaler" type="Node" parent="panel_anchor_left_top" node_paths=PackedStringArray("src_target", "dst_target")]
+[node name="scaler" type="Node" parent="panel_anchor_left_top" unique_id=1098374187 node_paths=PackedStringArray("src_target")]
 script = ExtResource("1_negcu")
-stretch_mode = 3
 src_target = NodePath("../..")
-dst_target = NodePath("..")

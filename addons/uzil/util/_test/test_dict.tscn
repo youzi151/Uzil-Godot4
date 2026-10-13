@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://ber37o1juvcth"]
+[gd_scene format=3 uid="uid://ber37o1juvcth"]
 
 [ext_resource type="Script" uid="uid://c15c6epthppwx" path="res://addons/uzil/util/_test/test_dict.gd" id="1_lx64m"]
 
-[node name="TestDict" type="Node"]
+[node name="TestDict" type="Node" unique_id=1383134506]
 script = ExtResource("1_lx64m")

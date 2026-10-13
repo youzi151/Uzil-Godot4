@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://chy0dbw7xo7yc"]
+[gd_scene format=3 uid="uid://chy0dbw7xo7yc"]
 
 [ext_resource type="Script" uid="uid://xy7c55jy53k6" path="res://addons/uzil/test/test_uzil.gd" id="1_5gjy7"]
 [ext_resource type="Script" uid="uid://bwaw5h4tlrfke" path="res://addons/uzil/test/misc/test_to_scene.gd" id="2_35jgj"]
@@ -28,7 +28,7 @@
 
 [sub_resource type="Theme" id="Theme_kt5kl"]
 
-[node name="Uzil_Test" type="Node" node_paths=PackedStringArray("scenes_config_root", "select_panel", "list_container", "scroll_container", "back_btn", "test_scene_panel", "test_scene_container", "test_scene_title")]
+[node name="Uzil_Test" type="Node" unique_id=760297332 node_paths=PackedStringArray("scenes_config_root", "select_panel", "list_container", "scroll_container", "back_btn", "test_scene_panel", "test_scene_container", "test_scene_title")]
 script = ExtResource("1_5gjy7")
 scenes_config_root = NodePath("scene/scenes")
 select_panel = NodePath("scene/UI/SelectPanel")
@@ -39,9 +39,9 @@ test_scene_panel = NodePath("test_scene")
 test_scene_container = NodePath("test_scene/container")
 test_scene_title = NodePath("test_scene/title")
 
-[node name="scene" type="Node" parent="."]
+[node name="scene" type="Node" parent="." unique_id=1588297863]
 
-[node name="UI" type="Control" parent="scene"]
+[node name="UI" type="Control" parent="scene" unique_id=1971815226]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,7 +49,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SelectPanel" type="Control" parent="scene/UI"]
+[node name="SelectPanel" type="Control" parent="scene/UI" unique_id=1498635419]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -57,7 +57,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="scene/UI/SelectPanel"]
+[node name="ColorRect" type="ColorRect" parent="scene/UI/SelectPanel" unique_id=1458973043]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -65,7 +65,7 @@ offset_right = 36.0
 grow_vertical = 2
 color = Color(0.239216, 0.239216, 0.239216, 1)
 
-[node name="back" type="Button" parent="scene/UI/SelectPanel/ColorRect"]
+[node name="back" type="Button" parent="scene/UI/SelectPanel/ColorRect" unique_id=745931896]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -74,7 +74,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 25
 
-[node name="Label" type="Label" parent="scene/UI/SelectPanel/ColorRect/back"]
+[node name="Label" type="Label" parent="scene/UI/SelectPanel/ColorRect/back" unique_id=1422815286]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -90,7 +90,7 @@ grow_vertical = 2
 text = "<"
 horizontal_alignment = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="scene/UI/SelectPanel"]
+[node name="RichTextLabel" type="RichTextLabel" parent="scene/UI/SelectPanel" unique_id=1591374997]
 layout_mode = 0
 offset_left = 54.0
 offset_top = 1.0
@@ -99,7 +99,7 @@ offset_bottom = 57.0
 theme_override_font_sizes/normal_font_size = 40
 text = "Uzil"
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="scene/UI/SelectPanel"]
+[node name="RichTextLabel2" type="RichTextLabel" parent="scene/UI/SelectPanel" unique_id=1136968315]
 layout_mode = 0
 offset_left = 56.0
 offset_top = 50.0
@@ -108,7 +108,7 @@ offset_bottom = 90.0
 theme_override_font_sizes/normal_font_size = 29
 text = "select a test scene"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="scene/UI/SelectPanel"]
+[node name="ScrollContainer" type="ScrollContainer" parent="scene/UI/SelectPanel" unique_id=472284240]
 layout_mode = 1
 anchors_preset = -1
 offset_left = 36.0
@@ -117,116 +117,116 @@ offset_right = 1146.0
 offset_bottom = 642.0
 horizontal_scroll_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="scene/UI/SelectPanel/ScrollContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="scene/UI/SelectPanel/ScrollContainer" unique_id=1913999155]
 layout_mode = 2
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="scene/UI/SelectPanel/ScrollContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="scene/UI/SelectPanel/ScrollContainer/MarginContainer" unique_id=1204666349]
 layout_mode = 2
 theme = SubResource("Theme_kt5kl")
 
-[node name="scenes" type="Node" parent="scene"]
+[node name="scenes" type="Node" parent="scene" unique_id=1402650993]
 
-[node name="Advance" type="Node" parent="scene/scenes"]
+[node name="Advance" type="Node" parent="scene/scenes" unique_id=1054530607]
 
-[node name="Audio" type="Node" parent="scene/scenes/Advance"]
+[node name="Audio" type="Node" parent="scene/scenes/Advance" unique_id=395382738]
 script = ExtResource("2_35jgj")
 scene = ExtResource("3_rpken")
 
-[node name="PageCard" type="Node" parent="scene/scenes/Advance"]
+[node name="PageCard" type="Node" parent="scene/scenes/Advance" unique_id=127801117]
 script = ExtResource("2_35jgj")
 scene = ExtResource("6_fo4cy")
 
-[node name="States" type="Node" parent="scene/scenes/Advance"]
+[node name="States" type="Node" parent="scene/scenes/Advance" unique_id=892085036]
 script = ExtResource("2_35jgj")
 scene = ExtResource("3_4lek2")
 
-[node name="UINav" type="Node" parent="scene/scenes/Advance"]
+[node name="UINav" type="Node" parent="scene/scenes/Advance" unique_id=331458524]
 script = ExtResource("2_35jgj")
 scene = ExtResource("3_mr1vc")
 
-[node name="Options" type="Node" parent="scene/scenes/Advance"]
+[node name="Options" type="Node" parent="scene/scenes/Advance" unique_id=1586062407]
 
-[node name="Display" type="Node" parent="scene/scenes/Advance/Options"]
+[node name="Display" type="Node" parent="scene/scenes/Advance/Options" unique_id=1788584890]
 script = ExtResource("2_35jgj")
 scene = ExtResource("7_s7o2e")
 
-[node name="Basic" type="Node" parent="scene/scenes"]
+[node name="Basic" type="Node" parent="scene/scenes" unique_id=1599798434]
 
-[node name="I18N" type="Node" parent="scene/scenes/Basic"]
+[node name="I18N" type="Node" parent="scene/scenes/Basic" unique_id=307974987]
 script = ExtResource("2_35jgj")
 scene = ExtResource("4_eob11")
 
-[node name="InputPipe" type="Node" parent="scene/scenes/Basic"]
+[node name="InputPipe" type="Node" parent="scene/scenes/Basic" unique_id=1801157135]
 script = ExtResource("2_35jgj")
 scene = ExtResource("5_qujxa")
 
-[node name="Res" type="Node" parent="scene/scenes/Basic"]
+[node name="Res" type="Node" parent="scene/scenes/Basic" unique_id=1035492904]
 script = ExtResource("2_35jgj")
 scene = ExtResource("9_u7sp0")
 
-[node name="UserSave" type="Node" parent="scene/scenes/Basic"]
+[node name="UserSave" type="Node" parent="scene/scenes/Basic" unique_id=2252510]
 script = ExtResource("2_35jgj")
 scene = ExtResource("5_01i0l")
 
-[node name="Core" type="Node" parent="scene/scenes"]
+[node name="Core" type="Node" parent="scene/scenes" unique_id=1524435012]
 
-[node name="Evt" type="Node" parent="scene/scenes/Core"]
+[node name="Evt" type="Node" parent="scene/scenes/Core" unique_id=1996692840]
 script = ExtResource("2_35jgj")
 scene = ExtResource("4_umw4o")
 
-[node name="Invoker" type="Node" parent="scene/scenes/Core"]
+[node name="Invoker" type="Node" parent="scene/scenes/Core" unique_id=1475745280]
 script = ExtResource("2_35jgj")
 scene = ExtResource("3_ys2r3")
 
-[node name="ObjPool" type="Node" parent="scene/scenes/Core"]
+[node name="ObjPool" type="Node" parent="scene/scenes/Core" unique_id=1429605520]
 script = ExtResource("2_35jgj")
 scene = ExtResource("9_ihyfe")
 
-[node name="SumVal" type="Node" parent="scene/scenes/Core"]
+[node name="SumVal" type="Node" parent="scene/scenes/Core" unique_id=1842073436]
 script = ExtResource("2_35jgj")
 scene = ExtResource("5_8c3gy")
 
-[node name="Times" type="Node" parent="scene/scenes/Core"]
+[node name="Times" type="Node" parent="scene/scenes/Core" unique_id=1794424819]
 script = ExtResource("2_35jgj")
 scene = ExtResource("5_w60v7")
 
-[node name="BidVal" type="Node" parent="scene/scenes/Core"]
+[node name="BidVal" type="Node" parent="scene/scenes/Core" unique_id=1341156981]
 script = ExtResource("2_35jgj")
 scene = ExtResource("6_netom")
 
-[node name="Vars" type="Node" parent="scene/scenes/Core"]
+[node name="Vars" type="Node" parent="scene/scenes/Core" unique_id=792759488]
 script = ExtResource("2_35jgj")
 scene = ExtResource("7_kq6kg")
 
-[node name="TaskQueue" type="Node" parent="scene/scenes/Core"]
+[node name="TaskQueue" type="Node" parent="scene/scenes/Core" unique_id=1656158179]
 script = ExtResource("2_35jgj")
 scene = ExtResource("20_m288k")
 
-[node name="Util" type="Node" parent="scene/scenes"]
+[node name="Util" type="Node" parent="scene/scenes" unique_id=2146590988]
 
-[node name="async" type="Node" parent="scene/scenes/Util"]
+[node name="async" type="Node" parent="scene/scenes/Util" unique_id=457581858]
 script = ExtResource("2_35jgj")
 scene = ExtResource("19_63et0")
 
-[node name="input" type="Node" parent="scene/scenes/Util"]
+[node name="input" type="Node" parent="scene/scenes/Util" unique_id=2086120475]
 script = ExtResource("2_35jgj")
 scene = ExtResource("20_42p7f")
 
-[node name="signals" type="Node" parent="scene/scenes/Util"]
+[node name="signals" type="Node" parent="scene/scenes/Util" unique_id=1799642123]
 script = ExtResource("2_35jgj")
 scene = ExtResource("23_ksu2l")
 
-[node name="rng" type="Node" parent="scene/scenes/Util"]
+[node name="rng" type="Node" parent="scene/scenes/Util" unique_id=199730982]
 script = ExtResource("2_35jgj")
 scene = ExtResource("24_q6pxo")
 
-[node name="process" type="Node" parent="scene/scenes/Util"]
+[node name="process" type="Node" parent="scene/scenes/Util" unique_id=756809978]
 script = ExtResource("2_35jgj")
 scene = ExtResource("24_741my")
 
-[node name="test_scene" type="Control" parent="."]
+[node name="test_scene" type="Control" parent="." unique_id=574668552]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -235,7 +235,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="home" type="Button" parent="test_scene"]
+[node name="home" type="Button" parent="test_scene" unique_id=1749250334]
 layout_mode = 0
 offset_left = 11.0
 offset_top = 13.0
@@ -243,7 +243,7 @@ offset_right = 37.0
 offset_bottom = 41.0
 theme_override_font_sizes/font_size = 25
 
-[node name="Label" type="Label" parent="test_scene/home"]
+[node name="Label" type="Label" parent="test_scene/home" unique_id=468914448]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -259,7 +259,7 @@ grow_vertical = 2
 text = "<"
 horizontal_alignment = 1
 
-[node name="title" type="RichTextLabel" parent="test_scene"]
+[node name="title" type="RichTextLabel" parent="test_scene" unique_id=357353129]
 layout_mode = 0
 offset_left = 54.0
 offset_right = 1154.0
@@ -267,7 +267,7 @@ offset_bottom = 56.0
 theme_override_font_sizes/normal_font_size = 40
 text = "TEST"
 
-[node name="container" type="Control" parent="test_scene"]
+[node name="container" type="Control" parent="test_scene" unique_id=1189581575]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -276,7 +276,7 @@ offset_top = 59.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="print_orphan_node" type="Node" parent="."]
+[node name="print_orphan_node" type="Node" parent="." unique_id=1484791701]
 script = ExtResource("24_vcm24")
 
 [connection signal="pressed" from="scene/UI/SelectPanel/ColorRect/back" to="." method="on_back_btn"]
