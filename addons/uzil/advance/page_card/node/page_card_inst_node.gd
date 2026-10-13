@@ -44,6 +44,11 @@ func _ready () :
 	if Engine.is_editor_hint() : return
 	self.request_inst()
 
+func _exit_tree () :
+	if Engine.is_editor_hint() : return
+	if self.inst == null : return
+	self.inst.exit()
+
 func _validate_property (property: Dictionary) :
 	match property.name : 
 		"inst_key" :

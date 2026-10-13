@@ -19,7 +19,14 @@ var is_preloaded : bool = false
 ## 當前影片
 var current : String = ""
 
+## 影片鍵 競標數值
+var _video_key_bidval = null
+
 # GDScript ===================
+
+func _init () :
+	self._video_key_bidval = UREQ.acc(&"Uzil:Core.BidVal").new()
+	self._video_key_bidval.set_default("")
 
 # Called when the node enters the scene tree for the first time.
 func _ready () :
@@ -40,6 +47,7 @@ func _ready () :
 			])
 	# 依照 設定檔 預載
 	self.preload_videos(self.video_config_path)
+	self._video_key_bidval.on_update.on(self._on_video_key_update)
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process (_dt) :
@@ -74,6 +82,14 @@ func preload_videos (config_file_path : String) :
 		self.id_to_video_data[key] = video_data
 	
 	self.is_preloaded = true
+
+## 註冊使用者的影片鍵
+func set_video (user, key, priority := 0) :
+	self._video_key_bidval.set_data(user, key, priority)
+
+## 移除使用者, 讓較低優先度的影片接手
+func clear_video (user) :
+	self._video_key_bidval.del_data(user)
 
 ## 播放
 func play (key : String) :
@@ -114,3 +130,17 @@ func pause () :
 	self.video_stream_player.paused = true
 
 # Private ====================
+
+func _on_video_key_update (_ctrlr) :
+	var key = self._video_key_bidval.current()
+	if key == null :
+		key = ""
+	else :
+		key = str(key)
+	
+	if key == self.current : return
+	
+	if key == "" :
+		self.stop()
+	else :
+		self.play(key)

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://c3fhg3ojcajx2"]
 
-[ext_resource type="Script" uid="uid://763ns7wej7i4" path="res://addons/videobg/videobg.gd" id="1_mobjs"]
+[ext_resource type="Script" uid="uid://763ns7wej7i4" path="res://addons/uzil/kit/videobg/videobg.gd" id="1_mobjs"]
 
 [node name="videobg" type="Control" node_paths=PackedStringArray("video_stream_player")]
 layout_mode = 3

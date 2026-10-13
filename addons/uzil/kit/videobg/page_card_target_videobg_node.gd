@@ -13,7 +13,11 @@ var video_bg_node : Node
 @export
 var video_name : String
 
-var _is_playing := false
+@export
+var biduser : String
+
+@export
+var priority : int = 0
 
 # GDScript ===================
 
@@ -24,17 +28,15 @@ func _ready () :
 
 ## 啟用卡片
 func _card_active (_options: Dictionary) :
-	if self._is_playing : return
-	self.video_bg_node.play(self.video_name)
-	self._is_playing = true
+	self.video_bg_node.set_video(self._get_bid_user(), self.video_name, self.priority)
 
 ## 關閉卡片
 func _card_deactive (_options: Dictionary) :
-	if not self._is_playing : return
-	if self.video_bg_node.current == self.video_name :
-		self.video_bg_node.stop()
-	self._is_playing = false
+	self.video_bg_node.clear_video(self._get_bid_user())
 
 # Public =====================
 
 # Private ====================
+
+func _get_bid_user () :
+	return self.biduser if not self.biduser.is_empty() else self

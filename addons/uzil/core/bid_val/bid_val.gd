@@ -163,7 +163,7 @@ func get_data (user) :
 ## 移除
 func del_data (user) :
 	var data = self.get_data(user)
-	if data == null : return
+	if data == null : return false
 	
 	# 移除的 是否為當前使用者
 	var is_current_user = (user == self._current_user)
@@ -175,6 +175,8 @@ func del_data (user) :
 	if is_current_user :
 		self.clear_current(false)
 		self.update()
+	
+	return true
 
 ## 清空
 func clear () :
@@ -249,7 +251,7 @@ func _update_users () :
 			
 			for each_user in users:
 				var each = user_to_data_filtered[each_user]
-				if each.pri > most_pri :
+				if each.pri >= most_pri :
 					most_pri = each.pri
 					most_user = each_user
 				

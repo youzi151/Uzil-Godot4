@@ -157,6 +157,15 @@ func query (query_str: String, query_mode: int = -1, with_base := true) :
 	self.get_page().query(query_str, query_mode, with_base)
 	return self
 
+## 離開
+func exit () :
+	var Util = UREQ.acc(&"Uzil:Util")
+	# 關閉 要關閉的
+	await Util.async.each(self._cards, func(idx, each, each_ctrlr) :
+		await each.deactive()
+		each_ctrlr.next()
+	)
+
 ## 重新開始
 func restart () :
 	var stack_size := self._page_stack.size()
