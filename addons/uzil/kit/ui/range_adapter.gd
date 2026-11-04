@@ -1,3 +1,4 @@
+@tool
 extends Node
 
 # Variable ===================
@@ -22,6 +23,9 @@ func _ready () :
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process (_dt) :
+	if Engine.is_editor_hint() :
+		if self.src_range == null or self.dst_range == null :
+			return
 	if self.enabled :
 		self.dst_range.value = self.dst_min + ((self.dst_max - self.dst_min) * self.src_range.ratio)
 
