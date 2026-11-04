@@ -33,6 +33,7 @@ func on_exit (runtime, state) :
 	var data : Dictionary = state.data
 	
 	var vars = runtime.vars(state)
+	if not vars.has_var("binded_on_clicked") : return
 	var binded_on_clicked : Callable = vars.get_var("binded_on_clicked")
 	vars.del_var("binded_on_clicked")
 	

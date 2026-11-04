@@ -119,7 +119,9 @@ func process (_dt: float) :
 ## 前往 狀態
 func go_state (id_or_state, is_force := false) :
 	# 若 狀態轉換中 則 返回 (關係較大, 不得強制)
-	if self._is_state_in_trans : return false
+	if self._is_state_in_trans : 
+		G.error("[states_runtime] inst[%s] go state[%s] is in transition, can not go state[%s]." % [self, self.current_state.id, id_or_state])
+		return false
 	
 	# 若 當前轉場 存在 則
 	if self.current_transition != null :

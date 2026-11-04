@@ -149,6 +149,9 @@ func set_volume (audio_id: String, volume: float) :
 ## 播放 (匿名, 直接指定資源)
 func emit (path_or_key: String, data := {}) :
 	var audio_obj = await self.request("", path_or_key, data)
+	if audio_obj == null :
+		G.error("AudioMgr: emit: Audio not found: %s" % path_or_key)
+		return null
 	audio_obj.is_release_on_end = true
 	if audio_obj :
 		audio_obj.play()
@@ -173,6 +176,12 @@ func stop (audio_id: String, is_force := true) :
 	var audio_obj = self.get_audio(audio_id)
 	
 	audio_obj.stop(is_force)
+
+## 停止 標籤
+func stop_by_tag (tag: String, is_force := true) :
+	for each in self._id_to_obj.values() :
+		if each.tags.has(tag) :
+			each.stop(is_force)
 
 ## 停止 所有
 func stop_all () :
@@ -291,8 +300,9 @@ func _create_obj (id: String, path_or_key: String, data := {}) :
 			data.merge(preset, false)
 	
 	var res_info = await res_mgr.hold(src_path)
-	if res_info == null : return
-	if res_info.res == null : return
+	if res_info == null or res_info.res == null : 
+		G.print("AudioMgr : res [%s] not exist" % [src_path])
+		return
 	
 	var audio_stream : AudioStream = res_info.res
 	

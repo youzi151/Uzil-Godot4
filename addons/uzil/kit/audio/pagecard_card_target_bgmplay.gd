@@ -47,11 +47,10 @@ func _get_bid_user () :
 	return self.biduser if not self.biduser.is_empty() else self
 
 func _get_bgmplay () :
-	if self.inst_key.is_empty() :
-		push_warning("[pagecard_card_target_bgmplay] inst_key is empty")
-		return null
+	var route := StringName("Uzil:bgmplay")
+	if not self.inst_key.is_empty() :
+		route = StringName("Uzil:bgmplay.%s" % self.inst_key)
 	
-	var route := StringName("Uzil:bgmplay.%s" % self.inst_key)
 	var bgmplay = UREQ.acc(route)
 	if bgmplay == null :
 		push_warning("[pagecard_card_target_bgmplay] %s not found" % route)

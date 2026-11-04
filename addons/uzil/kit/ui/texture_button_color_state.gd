@@ -64,7 +64,10 @@ func on_btn_down () :
 func on_btn_up () :
 	self._is_btn_down = false
 	self.update_color()
-	
+
+func on_visible_changed () :
+	self.update_color()
+
 func update_color () :
 	var to_color : Color = self.normal_color
 	if self.target.disabled :
@@ -98,6 +101,8 @@ func _target_setup (last_target, new_target) :
 			last_target.button_down.disconnect(self.on_btn_down)
 		if last_target.button_up.is_connected(self.on_btn_up) :
 			last_target.button_up.disconnect(self.on_btn_up)
+		if last_target.visibility_changed.is_connected(self.on_visible_changed) :
+			last_target.visibility_changed.disconnect(self.on_visible_changed)
 	
 	if new_target != null :
 		# 抓取 原始顏色
@@ -113,3 +118,5 @@ func _target_setup (last_target, new_target) :
 			new_target.button_down.connect(self.on_btn_down)
 		if not new_target.button_up.is_connected(self.on_btn_up) :
 			new_target.button_up.connect(self.on_btn_up)
+		if not new_target.visibility_changed.is_connected(self.on_visible_changed) :
+			new_target.visibility_changed.connect(self.on_visible_changed)

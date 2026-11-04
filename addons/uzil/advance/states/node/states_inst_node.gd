@@ -28,7 +28,7 @@ extends Node
 @export var states_root : Node = null
 
 ## 自啟動
-@export var is_start_self := false
+@export var start_self_delay_sec := -1.0
 
 ## 推進
 @export var is_process := false
@@ -41,9 +41,11 @@ var inst = null
 func _ready () :
 	if Engine.is_editor_hint() : return
 	self.request_inst()
-	if self.is_start_self :
-		var _runtime = self.inst.new_runtime()
-		_runtime.start(self.states_root)
+	if self.start_self_delay_sec >= 0 :
+		UREQ.acc(&"Uzil:invoker").once(func():
+			var _runtime = self.inst.new_runtime()
+			_runtime.start(self.states_root)
+		, self.start_self_delay_sec * 1000)
 
 func _process (_dt) :
 	if Engine.is_editor_hint() : return

@@ -16,6 +16,9 @@ var _id := "_default"
 ## 路徑 或 關鍵字
 var path_or_key : String
 
+## 標籤
+var tags : Array[String] = []
+
 ## 音效播放
 var audio_player : AudioStreamPlayer = null
 
@@ -23,7 +26,7 @@ var audio_player : AudioStreamPlayer = null
 @export var is_release_on_end := false
 
 ## 是否循環
-@export var is_loop := false
+var _is_loop := false
 
 ## 音量
 var target_volume := 1.0
@@ -158,6 +161,10 @@ func get_time () -> float :
 
 ## 設置 資料
 func set_data (data: Dictionary) :
+	
+	if data.has("tags") :
+		self.tags.assign(data["tags"])
+	
 	if data.has("time") :
 		self.set_time(data["time"])
 	
@@ -180,11 +187,17 @@ func set_data (data: Dictionary) :
 		self.audio_player.pitch_scale = data["pitch"]
 	
 	if data.has("loop") :
-		self.is_loop = data["loop"]
+		self.set_loop(data["loop"])
 	
 	if data.has("volume") :
 		self.target_volume = data["volume"]
 		self._process_volume()
+
+## 設置 循環
+func set_loop (is_loop := true) :
+	self._is_loop = is_loop
+	if self.audio_player.stream is AudioStreamOggVorbis :
+		(self.audio_player.stream as AudioStreamOggVorbis).loop = self.is_loop
 
 ## 設置 時間
 func set_time (time: float) :

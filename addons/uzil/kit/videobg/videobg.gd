@@ -46,7 +46,9 @@ func _ready () :
 				"\nmay cause performance slow on web.",
 			])
 	# 依照 設定檔 預載
-	self.preload_videos(self.video_config_path)
+	if not self.video_config_path.is_empty() :
+		self.preload_videos(self.video_config_path)
+	
 	self._video_key_bidval.on_update.on(self._on_video_key_update)
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -64,6 +66,7 @@ func preload_videos (config_file_path : String) :
 	var user_save = UREQ.acc(&"Uzil:user_save")
 	
 	var configs = user_save.config.read(config_file_path)
+	if configs == null : return
 	
 	var res_inst = UREQ.acc(&"Uzil:res")
 	for key in configs :

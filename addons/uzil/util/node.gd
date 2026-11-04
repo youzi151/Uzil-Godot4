@@ -58,7 +58,8 @@ func convert_node_path_to_node_in_dict (base_node: Node, data: Dictionary) :
 		var each = data[key]
 		match typeof(each) :
 			TYPE_NODE_PATH :
-				new_data[key] = base_node.get_node(each)
+				if not (each as NodePath).is_empty() : 
+					new_data[key] = base_node.get_node(each)
 			TYPE_ARRAY :
 				new_data[key] = self.convert_node_path_to_node_in_array(base_node, each)
 			TYPE_DICTIONARY :

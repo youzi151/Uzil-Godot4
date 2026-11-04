@@ -20,7 +20,7 @@ var _filter_ntags := []
 var _current_modifier_fn = null
 
 ## 當前值
-var _current_val = null
+var _last_val = null
 ## 當前使用者
 var _current_user = null
 ## 當前資料
@@ -50,11 +50,11 @@ func size () :
 func current () :
 	# 依照類型 取得 當前值
 	var curr = null
-	if self._current_val != null and typeof(self._current_val) == TYPE_CALLABLE  :
-		if self._current_val.is_valid() :
-			curr = self._current_val.call()
+	if self._last_val != null and typeof(self._last_val) == TYPE_CALLABLE  :
+		if self._last_val.is_valid() :
+			curr = self._last_val.call()
 	else :
-		curr = self._current_val
+		curr = self._last_val
 		
 	# 若 當前值覆寫函式 存在 則 覆寫
 	if self._current_modifier_fn != null :
@@ -82,9 +82,7 @@ func set_filters (filters: Array) :
 
 ## 設置 當前資料覆寫函式
 func set_current_modifier_fn (fn) :
-	
 	self._current_modifier_fn = fn
-	
 	self.on_update.emit()
 
 ## 設置	
@@ -187,8 +185,6 @@ func clear () :
 func clear_current (_is_need_update = true) :
 	self._current_user = null
 	self._current_data = null
-	self._current_val = null
-	
 	if _is_need_update :
 		self._update_current(null)
 
@@ -287,11 +283,10 @@ func _update_current (curr_user, _curr_data = null) :
 		val = self._current_data.val
 	
 	# 若 值 不同 則 變更
-	if typeof(self._current_val) != typeof(val) or self._current_val != val :
+	if typeof(self._last_val) != typeof(val) or self._last_val != val :
 		# 變更
-		self._current_val = val
+		self._last_val = val
 		# 設 有改變
 		is_changed = true
-	
 	if is_changed :
 		self.on_update.emit()

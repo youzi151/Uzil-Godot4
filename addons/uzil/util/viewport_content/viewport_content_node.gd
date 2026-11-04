@@ -11,7 +11,8 @@ var _mouse_pos_converted : Vector2 = Vector2.ZERO
 
 func _ready () :
 	# 設置 到 此節點所在視圖 的 對應實例
-	UREQ.acc(&"Uzil:Util").viewport_content.reg_inst(self.get_viewport(), self)
+	var util = UREQ.acc(&"Uzil:Util")
+	util.viewport_content.reg_inst(self.get_viewport(), self)
 
 ## 輸入 (蒐集資訊)
 func _input (event: InputEvent) :

@@ -295,8 +295,9 @@ func change (page_id: String, data := {}) :
 	# 是否在頁面堆中
 	var is_in_stack := self._page_stack.has(next_page)
 	
-	# 交換堆疊最上層頁面
-	self._page_stack.pop_back()
+	# 交換堆疊最上層頁面 (若除了root還有其他頁面的話)
+	if self._page_stack.size() > 1 :
+		self._page_stack.pop_back()
 	self._page_stack.push_back(next_page)
 	
 	# 啟用 目標頁面

@@ -52,6 +52,10 @@ func new_runtime () :
 	self.runtimes.push_back(runtime)
 	return runtime
 
+## 銷毀 狀態機
+func del_runtime (runtime) :
+	self.runtimes.erase(runtime)
+
 ## 取得 狀態
 func get_state (id: String) :
 	if not self.id_to_state.has(id) : return null

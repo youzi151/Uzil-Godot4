@@ -29,7 +29,10 @@ func _init () :
 	self.bid_val.on_update.on(self._on_bid_update)
 
 func _enter_tree () :
-	var access_id := StringName("bgmplay.%s" % self.inst_key)
+	var access_id : StringName = "bgmplay"
+	if not self.inst_key.is_empty() : 
+		access_id = "bgmplay.%s" % self.inst_key
+		
 	UREQ.bind(&"Uzil", access_id, self)
 	self._bound_route = StringName("Uzil:%s" % access_id)
 	

@@ -47,7 +47,7 @@ func test_simple () :
 	# 請求 並 設置 音效物件
 	var audio_test1 = await audio_mgr.request("obj1", "test_key", {"bus":"BGM"})
 	audio_test1.add_layers(["layer1", "layer2"])
-	audio_test1.is_loop = true
+	audio_test1.set_loop(true)
 	# 播放
 	audio_test1.play()
 	# 設置 bus音量
