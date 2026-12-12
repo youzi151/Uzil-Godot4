@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c3fhg3ojcajx2"]
+
+[ext_resource type="Script" uid="uid://763ns7wej7i4" path="res://addons/uzil/kit/videobg/videobg.gd" id="1_mobjs"]
+
+[node name="videobg" type="Control" unique_id=2060139958 node_paths=PackedStringArray("video_stream_player")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+script = ExtResource("1_mobjs")
+video_stream_player = NodePath("aspect_ratio_container/video")
+
+[node name="aspect_ratio_container" type="AspectRatioContainer" parent="." unique_id=68689647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 1.7777
+
+[node name="bg" type="ColorRect" parent="aspect_ratio_container" unique_id=1984887868]
+visible = false
+layout_mode = 2
+
+[node name="video" type="VideoStreamPlayer" parent="aspect_ratio_container" unique_id=641838257]
+light_mask = 0
+layout_mode = 2
+autoplay = true
+expand = true
+loop = true

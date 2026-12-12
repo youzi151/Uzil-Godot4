@@ -8,21 +8,27 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="uzil-godot4"
 run/main_scene="res://addons/Uzil/Test/test_uzil.tscn"
-config/features=PackedStringArray("4.3")
+config/features=PackedStringArray("4.6")
 
 [autoload]
 
-G="*res://addons/GlobalUtil/scripts/global_util.gd"
-UREQ="*res://addons/UREQ/scripts/ureq.gd"
-UzilInit="*res://addons/Uzil/uzil_init.gd"
+G="*uid://bh26smndeuu2a"
+UREQ="*uid://b0yr2iw1v6nv4"
+UTQ="*uid://djgenb4gn38yc"
+UzilInit="*uid://opvk5dliyt51"
+UZKeyboard="*uid://jagw1x64f78q"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GlobalUtil/plugin.cfg", "res://addons/UREQ/plugin.cfg", "res://addons/Uzil/plugin.cfg")
+enabled=PackedStringArray("res://addons/global_util/plugin.cfg", "res://addons/ureq/plugin.cfg", "res://addons/utq/plugin.cfg", "res://addons/uzil/plugin.cfg", "res://addons/uzkeyboard/plugin.cfg")
 
 [input]
 
@@ -38,3 +44,8 @@ pointing/emulate_touch_from_mouse=true
 [rendering]
 
 textures/vram_compression/import_etc2_astc=true
+enabled=PackedStringArray("res://addons/global_util/plugin.cfg", "res://addons/ureq/plugin.cfg", "res://addons/utq/plugin.cfg", "res://addons/uzil/plugin.cfg")
+
+[uzil]
+
+extensions/utq_ext_enabled=false

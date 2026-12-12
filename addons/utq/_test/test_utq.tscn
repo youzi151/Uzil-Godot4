@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://cl1apas1smffm"]
+
+[ext_resource type="Script" uid="uid://rw4b5rus0xbg" path="res://addons/utq/_test/test_utq.gd" id="1_gcvcj"]
+[ext_resource type="Script" uid="uid://b7fmh2t3s6awb" path="res://addons/uzil/test/misc/test_debug_log.gd" id="2_518o5"]
+
+[node name="root" type="Control" unique_id=2076307406 node_paths=PackedStringArray("debug_log", "search_edit", "member_container", "member_prefab")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gcvcj")
+debug_log = NodePath("VBoxContainer2/Control/debug_text_edit")
+search_edit = NodePath("VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer/BoxContainer/LineEdit")
+member_container = NodePath("VBoxContainer2/HBoxContainer/VBoxContainer")
+member_prefab = NodePath("VBoxContainer2/HBoxContainer/VBoxContainer/OptionPrefab")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=973613824]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="VBoxContainer2" unique_id=850492149]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="debug_text_edit" type="TextEdit" parent="VBoxContainer2/Control" unique_id=610881483]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_518o5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2" unique_id=1138571660]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/HBoxContainer" unique_id=444005249]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="CurrentVal" type="Panel" parent="VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=858437409]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal" unique_id=972649824]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.002
+anchor_bottom = 1.0
+offset_right = -0.0900269
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer" unique_id=1877349461]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.16
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer/CenterContainer2" unique_id=1757412325]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_vertical = 4
+bbcode_enabled = true
+text = "[b]Search For[/b]"
+fit_content = true
+autowrap_mode = 0
+
+[node name="BoxContainer" type="BoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer" unique_id=1709590370]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/CurrentVal/HBoxContainer/BoxContainer" unique_id=1995702473]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "tag1 tag2 -without_tag1 scope:scope_tag_a,scope_tag_b"
+
+[node name="OptionPrefab" type="Panel" parent="VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1268872926]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2/HBoxContainer/VBoxContainer/OptionPrefab" unique_id=1188109053]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.002
+anchor_bottom = 1.0
+offset_right = -0.0900269
+
+[node name="TargetTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/OptionPrefab/HBoxContainer" unique_id=1084172284]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.2
+bbcode_enabled = true
+text = "[b]Target Content[/b]"
+fit_content = true
+autowrap_mode = 0
+
+[node name="TargetEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/OptionPrefab/HBoxContainer" unique_id=1242609039]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+placeholder_text = "any"
+
+[node name="TagTitle" type="RichTextLabel" parent="VBoxContainer2/HBoxContainer/VBoxContainer/OptionPrefab/HBoxContainer" unique_id=723936194]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.15
+bbcode_enabled = true
+text = "[b]Tag Str[/b]"
+fit_content = true
+autowrap_mode = 0
+
+[node name="TagEdit" type="LineEdit" parent="VBoxContainer2/HBoxContainer/VBoxContainer/OptionPrefab/HBoxContainer" unique_id=154142327]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+placeholder_text = "tag1, tag2, scope:tag_a"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer2/HBoxContainer" unique_id=978165474]
+layout_mode = 2
+size_flags_stretch_ratio = 0.2
+
+[node name="search" type="Button" parent="VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=818079417]
+custom_minimum_size = Vector2(132, 68)
+layout_mode = 2
+text = "Search"
+
+[node name="simple" type="Button" parent="VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=1679390168]
+custom_minimum_size = Vector2(132, 68)
+layout_mode = 2
+text = "test_simple()"
+
+[node name="performance" type="Button" parent="VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=60149946]
+custom_minimum_size = Vector2(132, 68)
+layout_mode = 2
+text = "test_performance()"
+
+[node name="scenario" type="Button" parent="VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=139603540]
+custom_minimum_size = Vector2(132, 68)
+layout_mode = 2
+text = "test_scenario()"
+
+[connection signal="pressed" from="VBoxContainer2/HBoxContainer/VBoxContainer2/search" to="." method="test_search"]
+[connection signal="pressed" from="VBoxContainer2/HBoxContainer/VBoxContainer2/simple" to="." method="test_simple"]
+[connection signal="pressed" from="VBoxContainer2/HBoxContainer/VBoxContainer2/performance" to="." method="test_performance"]
+[connection signal="pressed" from="VBoxContainer2/HBoxContainer/VBoxContainer2/scenario" to="." method="test_scenario"]

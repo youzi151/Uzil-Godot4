@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://5vr33fpqy24r"]
+
+[ext_resource type="Script" uid="uid://cyav80vwlor2r" path="res://addons/uzkeyboard/scripts/uzkeyboard.gd" id="1_kb"]
+[ext_resource type="PackedScene" uid="uid://b2c7ahlqrwxnc" path="res://addons/uzkeyboard/langs/zhuyin/uzkeyboard_view_zhuyin.tscn" id="2_view"]
+
+[node name="UzKeyboard" type="Control" unique_id=1815447433 node_paths=PackedStringArray("composition_view", "candidates_view", "keys_view")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kb")
+composition_view = NodePath("zhuyin")
+candidates_view = NodePath("zhuyin")
+keys_view = NodePath("zhuyin")
+
+[node name="zhuyin" parent="." unique_id=141269030 instance=ExtResource("2_view")]
+layout_mode = 1

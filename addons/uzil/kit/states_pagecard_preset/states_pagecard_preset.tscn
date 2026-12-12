@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://d1uh3kr17uxrd"]
+
+[ext_resource type="Script" uid="uid://bjwrtoxfqs705" path="res://addons/uzil/advance/states/node/states_inst_node.gd" id="1_8hbps"]
+[ext_resource type="Script" uid="uid://cf87mj0dsm75a" path="res://addons/uzil/advance/states/node/states_state_node.gd" id="2_33rt2"]
+[ext_resource type="Script" uid="uid://cn2tbwvfkt3k0" path="res://addons/uzil/advance/states/handlers_state/handler_state_pagecard_change_page.gd" id="3_rl6gy"]
+[ext_resource type="Script" uid="uid://cbktkyuqdxu30" path="res://addons/uzil/advance/states/handlers_state/handler_state_states_go_state.gd" id="4_envv5"]
+[ext_resource type="Script" uid="uid://dqld6wiil2vv2" path="res://addons/uzil/advance/states/handlers_state/handler_state_pagecard_query.gd" id="5_2nh1n"]
+[ext_resource type="Script" uid="uid://bxgmmb5ajpu16" path="res://addons/uzil/advance/states/handlers_state/handler_state_btn_go_state.gd" id="10_2d0bb"]
+[ext_resource type="Script" uid="uid://wj1763heu244" path="res://addons/uzil/advance/page_card/node/page_card_inst_node.gd" id="12_ug8bh"]
+[ext_resource type="Script" uid="uid://b174tw66fvlsa" path="res://addons/uzil/advance/page_card/node/page_card_page_node.gd" id="13_vt67u"]
+[ext_resource type="Script" uid="uid://d4f714a86fds" path="res://addons/uzil/advance/page_card/node/page_card_card_node.gd" id="14_4byns"]
+
+[node name="director" type="Node" unique_id=1946930155]
+
+[node name="states" type="Node" parent="." unique_id=1103094249 node_paths=PackedStringArray("state_nodes", "states_root")]
+script = ExtResource("1_8hbps")
+inst_key = "example"
+default_state_id = "init"
+state_nodes = [NodePath("init"), NodePath("intro"), NodePath("step_1"), NodePath("step_2"), NodePath("step_3"), NodePath("step_4"), NodePath("bonus"), NodePath("result"), NodePath("ending"), NodePath("end")]
+states_root = NodePath("..")
+is_process = true
+
+[node name="init" type="Node" parent="states" unique_id=2084442517]
+script = ExtResource("2_33rt2")
+id = "init"
+handler_set_type = 1
+handler_scripts = Array[GDScript]([ExtResource("3_rl6gy"), ExtResource("4_envv5")])
+data = {
+"pagecard_change_page.inst_key": "example",
+"pagecard_change_page.page": "page_main",
+"states_go_state.inst_key": "example",
+"states_go_state.runtime_idx": 0,
+"states_go_state.state": "intro"
+}
+
+[node name="intro" type="Node" parent="states" unique_id=957760294]
+script = ExtResource("2_33rt2")
+handler_set_type = 1
+handler_scripts = Array[GDScript]([ExtResource("5_2nh1n")])
+data = {
+"btn_start": NodePath("../../panel_intro/btn_start"),
+"pagecard_query.inst_key": "example",
+"pagecard_query.query": "+id:intro,logo"
+}
+
+[node name="step_1" type="Node" parent="states" unique_id=1999334130]
+script = ExtResource("2_33rt2")
+handler_set_type = 1
+handler_scripts = Array[GDScript]([ExtResource("5_2nh1n")])
+data = {
+"pagecard_query.inst_key": "example",
+"pagecard_query.query": "+id:game,hud,step_1"
+}
+
+[node name="step_2" type="Node" parent="states" unique_id=1100532184]
+script = ExtResource("2_33rt2")
+handler_set_type = 1
+handler_scripts = Array[GDScript]([ExtResource("5_2nh1n")])
+data = {
+"pagecard_query.inst_key": "example",
+"pagecard_query.query": "+id:game,hud,step_2"
+}
+
+[node name="step_3" type="Node" parent="states" unique_id=2048645847]
+script = ExtResource("2_33rt2")
+handler_set_type = 1
+handler_scripts = Array[GDScript]([ExtResource("5_2nh1n")])
+data = {
+"pagecard_query.inst_key": "example",
+"pagecard_query.query": "+id:game,hud,step_3"
+}
+
+[node name="step_4" type="Node" parent="states" unique_id=1529682655]
+script = ExtResource("2_33rt2")
+handler_set_type = 1
+handler_scripts = Array[GDScript]([ExtResource("5_2nh1n"), ExtResource("10_2d0bb")])
+data = {
+"btn_go_state.btn": NodePath("../../panel_game/nextpage/btn_next"),
+"btn_go_state.go_state": "result",
+"pagecard_query.inst_key": "example",
+"pagecard_query.query": "+id:game,hud,step_4"
+}
+
+[node name="bonus" type="Node" parent="states" unique_id=1202440715]
+script = ExtResource("2_33rt2")
+handler_set_type = 1
+handler_scripts = Array[GDScript]([ExtResource("5_2nh1n")])
+data = {
+"pagecard_query.inst_key": "example",
+"pagecard_query.query": "+id:bonus"
+}
+
+[node name="result" type="Node" parent="states" unique_id=388575328]
+script = ExtResource("2_33rt2")
+handler_set_type = 1
+handler_scripts = Array[GDScript]([ExtResource("3_rl6gy"), ExtResource("5_2nh1n"), ExtResource("10_2d0bb")])
+data = {
+"btn_go_state.btn": NodePath("../../panel_result/btn_done"),
+"btn_go_state.go_state": "ending",
+"pagecard_change_page.inst_key": "example",
+"pagecard_change_page.page": "page_result",
+"pagecard_query.inst_key": "example",
+"pagecard_query.query": "+id:result"
+}
+
+[node name="ending" type="Node" parent="states" unique_id=279493040]
+script = ExtResource("2_33rt2")
+handler_set_type = 1
+handler_scripts = Array[GDScript]([ExtResource("5_2nh1n"), ExtResource("10_2d0bb")])
+data = {
+"btn_go_state.btn": NodePath("../../panel_end/btn_home"),
+"btn_go_state.go_state": "end",
+"pagecard_query.inst_key": "stage_3",
+"pagecard_query.query": "+id:ending"
+}
+
+[node name="end" type="Node" parent="states" unique_id=36133345]
+script = ExtResource("2_33rt2")
+handler_set_type = 1
+
+[node name="pagecard" type="Node" parent="." unique_id=1636482677 node_paths=PackedStringArray("page_nodes")]
+script = ExtResource("12_ug8bh")
+inst_key = "example"
+page_nodes = [NodePath("page_main"), NodePath("page_result")]
+
+[node name="page_main" type="Node" parent="pagecard" unique_id=1456047365 node_paths=PackedStringArray("card_nodes")]
+script = ExtResource("13_vt67u")
+base_query = "+id:video_bg,bgm_1"
+card_nodes = [NodePath("bgm_1"), NodePath("video_bg"), NodePath("intro"), NodePath("logo"), NodePath("hud"), NodePath("game"), NodePath("step_1"), NodePath("step_2"), NodePath("step_3"), NodePath("step_4"), NodePath("bonus")]
+
+[node name="bgm_1" type="Node" parent="pagecard/page_main" unique_id=41221038]
+script = ExtResource("14_4byns")
+
+[node name="video_bg" type="Node" parent="pagecard/page_main" unique_id=1053232099]
+script = ExtResource("14_4byns")
+
+[node name="intro" type="Node" parent="pagecard/page_main" unique_id=1112296180]
+script = ExtResource("14_4byns")
+
+[node name="logo" type="Node" parent="pagecard/page_main" unique_id=876561910]
+script = ExtResource("14_4byns")
+
+[node name="hud" type="Node" parent="pagecard/page_main" unique_id=371603563]
+script = ExtResource("14_4byns")
+
+[node name="game" type="Node" parent="pagecard/page_main" unique_id=1501129660]
+script = ExtResource("14_4byns")
+
+[node name="step_1" type="Node" parent="pagecard/page_main" unique_id=1683355038]
+script = ExtResource("14_4byns")
+
+[node name="step_2" type="Node" parent="pagecard/page_main" unique_id=2149565]
+script = ExtResource("14_4byns")
+
+[node name="step_3" type="Node" parent="pagecard/page_main" unique_id=1160649368]
+script = ExtResource("14_4byns")
+
+[node name="step_4" type="Node" parent="pagecard/page_main" unique_id=342858169]
+script = ExtResource("14_4byns")
+
+[node name="bonus" type="Node" parent="pagecard/page_main" unique_id=1252962855]
+script = ExtResource("14_4byns")
+
+[node name="page_result" type="Node" parent="pagecard" unique_id=145262435 node_paths=PackedStringArray("card_nodes")]
+script = ExtResource("13_vt67u")
+base_query = "+id:video_bg_result,bgm_2"
+card_nodes = [NodePath("bgm_2"), NodePath("video_bg_result"), NodePath("result"), NodePath("ending")]
+
+[node name="bgm_2" type="Node" parent="pagecard/page_result" unique_id=463884818]
+script = ExtResource("14_4byns")
+
+[node name="video_bg_result" type="Node" parent="pagecard/page_result" unique_id=315342557]
+script = ExtResource("14_4byns")
+
+[node name="result" type="Node" parent="pagecard/page_result" unique_id=926065035]
+script = ExtResource("14_4byns")
+
+[node name="ending" type="Node" parent="pagecard/page_result" unique_id=947893814]
+script = ExtResource("14_4byns")

@@ -1,0 +1,73 @@
+
+window.gdbridge = (function(){
+	let self = {}
+	
+	self.log = function (msg) {
+		console.log(msg)
+	}
+	
+	/*== provide function for Godot to call ==*/
+
+	self.id_to_fn = {}
+
+	/** [for WebJS] register function from WebJS to Godot */
+	self.fn = function (id, fn) {
+		console.log(`[GDBridge] on id[${id}]`)
+		self.id_to_fn[id] = fn
+	}
+
+	/** [for WebJS] unregister function from WebJS to Godot */
+	self.unfn = function (id) {
+		console.log(`[GDBridge] unfn id[${id}]`)
+		delete self.id_to_fn[id]
+	}
+
+	/** 
+	 * [for Godot] invoke from Godot to WebJS
+	 * @param {string} id - the id of the function to invoke
+	 * @param {any[]} args - the arguments to pass to the function
+	 * @param {function} ret_cb - the callback to return the result, first argument is the error message
+	 */
+	self.invoke = function (id, args, ret_cb) {
+		console.log(`[GDBridge] invoke id[${id}]`)
+		let func = self.id_to_fn[id]
+		if (func != null) {
+			func(...args, ret_cb)
+		} else {
+			ret_cb("not found function", null)
+		}
+	}
+
+	/*== provide function for WebJS to call ==*/
+	
+	self.msg_to_listener = {}
+
+	/** [for Godot] reg event from WebJS to Godot */
+	self.on = function (msg, on_cb, ret_cb) {
+		console.log(`[GDBridge] on msg[${msg}]`)
+		if (self.msg_to_listener[msg] == null) {
+			self.msg_to_listener[msg] = on_cb
+		}
+		ret_cb()
+	}
+	
+	/** [for Godot] unreg event from WebJS to Godot */
+	self.off = function (msg, ret_cb) {
+		console.log(`[GDBridge] off msg[${msg}]`)
+		delete self.msg_to_listener[msg]
+		ret_cb()
+	}
+
+	/** [for WebJS] emit event from WebJS to Godot */
+	self.emit = function (msg, args) {
+		console.log(`[GDBridge] emit msg[${msg}]`)
+		let on_cb = self.msg_to_listener[msg]
+		if (on_cb != null) {
+			on_cb(...args)
+		}
+	}
+	
+	return self
+})();
+
+console.log("gdbridge inited")
