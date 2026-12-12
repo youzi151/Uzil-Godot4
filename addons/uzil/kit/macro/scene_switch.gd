@@ -12,6 +12,13 @@ var is_load_cmdline_arg := true
 var _current_scenes : Array = []
 var _current_scenes_node : Dictionary = {}
 
+## 準備要釋放的場景
+var _to_release_scenes : Array = []
+
+## 根節點
+@export
+var root_node : Node
+
 ## 要載入到哪個節點底下
 @export
 var id_to_parent_node : Dictionary = {}
@@ -26,6 +33,9 @@ var id_to_scene_path : Dictionary = {}
 func _ready () :
 	var default_parent : String = "__default"
 	var default_scene : String = "__default"
+	
+	if self.root_node == null :
+		self.root_node = self
 	
 	for id in self.id_to_parent_node:
 		self.id_to_parent_node[id] = self.get_node(self.id_to_parent_node[id])
@@ -44,7 +54,16 @@ func _ready () :
 					default_scene = scene_name
 	
 	if self.id_to_scene_path.has(default_scene) :
-		self.switch_scene.call_deferred(default_parent, default_scene, false)
+		self.switch_scene.call_deferred(default_scene, default_parent, false)
+
+func _process (_dt) :
+	if self._to_release_scenes.size() > 0 : 
+		for each_scene in self._to_release_scenes :
+			if each_scene.has_method(&"_scene_switch_exit") :
+				await each_scene.call(&"_scene_switch_exit", self)
+			each_scene.get_parent().remove_child(each_scene)
+			each_scene.queue_free()
+		self._to_release_scenes.clear()
 
 # Extends ====================
 
@@ -57,7 +76,7 @@ func get_current_scenes () :
 	return self._current_scenes.duplicate()
 
 ## 切換場景
-func switch_scene (parent_id: String, scene_id: String, is_release_other := true) :
+func switch_scene (scene_id : String, parent_id := "__default", is_release_other := true) :
 	if not self.is_enabled: return null
 	if not self.id_to_parent_node.has(parent_id): return null
 	if not self.id_to_scene_path.has(scene_id): return null
@@ -88,14 +107,18 @@ func switch_scene (parent_id: String, scene_id: String, is_release_other := true
 			await scene_node.ready
 	# 釋放 當前場景
 	if is_release_other :
-		for each_id : String in self._current_scenes_node :
+		for each_id : String in self._current_scenes_node.keys() :
 			if each_id == scene_id : continue
 			var scene : Node = self._current_scenes_node[each_id]
 			#G.print("release %s" % [each_id])
-			scene.get_parent().remove_child(scene)
-			scene.queue_free()
+			if not self._to_release_scenes.has(scene) :
+				self._to_release_scenes.push_back(scene)
+			
 			self._current_scenes_node.erase(each_id)
 			self._current_scenes.erase(each_id)
+	
+	if scene_node.has_method(&"_scene_switch_enter") :
+		scene_node.call(&"_scene_switch_enter", self, self.root_node)
 	
 	return scene_node
 
