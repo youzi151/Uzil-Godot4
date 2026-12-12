@@ -30,6 +30,7 @@ class Ctrlr :
 class SignalWaiter :
 	var name := ""
 	var is_emited : bool = false
+	var is_closed : bool = false
 	var ret = null
 	signal on_emit
 	func until_emit () :
@@ -38,10 +39,14 @@ class SignalWaiter :
 	func emit (_ret = null) :
 		self.is_emited = true
 		self.ret = _ret
+		if self.is_closed : return
 		self.on_emit.emit(_ret)
 	func clear () :
 		for each in self.on_emit.get_connections() :
 			self.on_emit.disconnect(each["callable"])
+	func close () :
+		self.is_closed = true
+	
 	func print_ref () :
 		G.print("%s : %s" % [self.name, self.get_reference_count()])
 
