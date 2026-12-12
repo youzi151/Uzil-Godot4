@@ -19,6 +19,11 @@ func process (runtime, state, _dt) :
 func on_enter (runtime, state) :
 	var dict_util = UREQ.acc(&"Uzil:Util").dict
 	
+	var active_flag : String = dict_util.get_with_fallbacks(state.data, ["pause_afk.active_flag", "active_flag"], "")
+	if not active_flag.is_empty() :
+		if G.flags.get(active_flag, true) == false :
+			return
+	
 	var condition_id = dict_util.get_with_fallbacks(state.data, ["pause_afk.condition_id", "condition_id"], null)
 	if condition_id == null : return
 	
@@ -29,6 +34,11 @@ func on_enter (runtime, state) :
 ## 當 狀態 離開
 func on_exit (runtime, state) :
 	var dict_util = UREQ.acc(&"Uzil:Util").dict
+	
+	var active_flag : String = dict_util.get_with_fallbacks(state.data, ["pause_afk.active_flag", "active_flag"], "")
+	if not active_flag.is_empty() :
+		if G.flags.get(active_flag, true) == false :
+			return
 	
 	var condition_id = dict_util.get_with_fallbacks(state.data, ["pause_afk.condition_id", "condition_id"], null)
 	if condition_id == null : return
