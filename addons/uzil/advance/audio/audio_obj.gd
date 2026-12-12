@@ -36,6 +36,9 @@ var _target_volume_db := 0.0
 ## 音量漸變速度 (秒)
 var fade_speed_volume_sec := -1.0
 
+## 音高隨機範圍
+var pitch_rand := []
+
 ## 所屬群組
 var _layers : Array[String] = []
 
@@ -100,14 +103,14 @@ func _signal_finished () :
 			is_stream_loop = (self.audio_player.stream as AudioStreamOggVorbis).loop
 		
 	
-	if self.is_loop and not is_stream_loop :
+	if self._is_loop and not is_stream_loop :
 		
 		# 呼叫 循環事件
 		self.on_loop.emit()
 		
 		self.play()
 	
-	if not self.is_loop :
+	if not self._is_loop :
 		# 呼叫 停止事件
 		self.on_end.emit()
 		
@@ -128,6 +131,8 @@ func is_playing () -> bool :
 
 ## 播放
 func play () :
+	if self.pitch_rand.size() > 1 :
+		self.audio_player.pitch_scale = randf_range(self.pitch_rand[0], self.pitch_rand[1])
 	self.audio_player.play()
 	self._is_call_stop = false
 	self.update_layered()
@@ -137,7 +142,7 @@ func stop (is_force := true) :
 	if self.audio_player == null : return
 	
 	# 若 非強制 且 是循環模式
-	if not is_force and self.is_loop :
+	if not is_force and self._is_loop :
 		# 註記 呼叫停止
 		self._is_call_stop = true
 	else :
@@ -150,10 +155,7 @@ func pause () :
 
 ## 恢復
 func resume () :
-	if not self.audio_player.playing :
-		self.play()
-	else :
-		self.audio_player.stream_paused = false
+	self.audio_player.stream_paused = false
 
 ## 取得 時間
 func get_time () -> float :
@@ -182,7 +184,10 @@ func set_data (data: Dictionary) :
 			self.play()
 		elif not _is_playing and self.is_playing() :
 			self.pause()
-		
+	
+	if data.has("pitch_rand") :
+		self.pitch_rand = data["pitch_rand"]
+	
 	if data.has("pitch") :
 		self.audio_player.pitch_scale = data["pitch"]
 	
@@ -197,7 +202,7 @@ func set_data (data: Dictionary) :
 func set_loop (is_loop := true) :
 	self._is_loop = is_loop
 	if self.audio_player.stream is AudioStreamOggVorbis :
-		(self.audio_player.stream as AudioStreamOggVorbis).loop = self.is_loop
+		(self.audio_player.stream as AudioStreamOggVorbis).loop = self._is_loop
 
 ## 設置 時間
 func set_time (time: float) :
