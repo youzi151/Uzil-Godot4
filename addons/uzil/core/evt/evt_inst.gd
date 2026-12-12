@@ -54,6 +54,8 @@ func emit (data = null, options = null) :
 		if not self._listener_list.has(each) : continue
 		# 若 控制終止
 		if ctrlr.is_call_stop() : break
+		# 重置開關
+		ctrlr.reset_off_this_listener()
 		
 		# 若 尚未啟用 則 繼續 下個
 		if not each.enabled : continue
@@ -68,7 +70,7 @@ func emit (data = null, options = null) :
 		await each.emit(ctrlr)
 		
 		# 若 呼叫計數 為 0 則 註銷
-		if each.call_times == 0 : 
+		if each.call_times == 0 or ctrlr.is_call_off_this_listener() : 
 			if self._listener_list.has(each) :
 				self._listener_list.erase(each)
 	

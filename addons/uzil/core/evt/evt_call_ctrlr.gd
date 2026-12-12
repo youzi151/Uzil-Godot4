@@ -18,6 +18,9 @@ var _current_listener = null
 ## 是否已停止呼叫
 var _is_call_stop := false
 
+## 是否關閉此次偵聽者
+var _is_call_off_this_listener := false
+
 ## 是否暫停中
 var _is_pause := false
 
@@ -60,6 +63,17 @@ func stop () :
 ## 是否已經停止呼叫
 func is_call_stop () -> bool :
 	return self._is_call_stop
+
+## 關閉偵聽
+func off_this_listener () :
+	self._is_call_off_this_listener = true
+## 關閉偵聽
+func reset_off_this_listener () :
+	self._is_call_off_this_listener = false
+
+## 是否已經呼叫關閉這個偵聽
+func is_call_off_this_listener () -> bool :
+	return self._is_call_off_this_listener
 
 ## 暫停
 func pause () :
