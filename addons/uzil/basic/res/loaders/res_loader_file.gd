@@ -30,6 +30,14 @@ func _init (res_inst) :
 
 # Interface ==================
 
+## 是否處理 此路徑
+## file:// 且格式為 png / jpg / jpeg / ogg. 格式取 type_hint, 否則取副檔名.
+func res_can_handle (full_path: String, options = null) -> bool :
+	if not full_path.begins_with("file://") :
+		return false
+	var format := self._request_format(full_path, options)
+	return format == "png" or format == "jpg" or format == "ogg"
+
 ## 檢查 資源是否存在
 func res_exist (full_path: String, options = null) :
 	return self.full_path_to_res_info.has(full_path)
@@ -115,11 +123,7 @@ func load_by_path (full_path: String, options = null) :
 		return null
 	
 	# 格式 由 type_hint 或 副檔名
-	var format := type_hint
-	if format.is_empty() :
-		format = full_path.get_extension().to_lower()
-	if format == "jpeg" :
-		format = "jpg"
+	var format := self._request_format(full_path, options)
 	
 	var bytes : PackedByteArray = FileAccess.get_file_as_bytes(full_path)
 	var res = self._bytes_to_res(format, bytes, full_path)
@@ -130,6 +134,17 @@ func load_by_path (full_path: String, options = null) :
 	return res
 
 # Private ====================
+
+## 請求格式. type_hint 優先, 否則副檔名. jpeg 視為 jpg.
+func _request_format (full_path: String, options = null) -> String :
+	var format := ""
+	if options != null and options.has("type_hint") :
+		format = str(options["type_hint"]).to_lower()
+	if format.is_empty() :
+		format = full_path.get_extension().to_lower()
+	if format == "jpeg" :
+		format = "jpg"
+	return format
 
 ## 位元組 轉 資源
 func _bytes_to_res (format: String, bytes: PackedByteArray, full_path: String) :

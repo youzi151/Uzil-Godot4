@@ -47,10 +47,11 @@ func _init () :
 	self.Util = UREQ.acc(&"Uzil:Util")
 	
 	self.built_in_loader = Uzil.load_script(Res.PATH.path_join("loaders/res_loader_built_in.gd")).new(self)
-	self.set_loader("_built_in", self.built_in_loader)
-	
 	self.file_loader = Uzil.load_script(Res.PATH.path_join("loaders/res_loader_file.gd")).new(self)
+	
+	# 內建讀取器 對任何路徑都回 true, 因此需排在最後
 	self.set_loader("_file", self.file_loader)
+	self.set_loader("_built_in", self.built_in_loader)
 	
 	self.default_loader = self.built_in_loader
 
@@ -79,18 +80,24 @@ func set_loader (id: String, loader) :
 ## 持有
 func hold (full_path: String, holder = null, options = null) :
 	
-	# 讀取器
+	# 讀取器. 有指定 id 則用該讀取器, 否則依註冊順序取第一個願意處理此路徑的.
 	var loader = self.default_loader
 	var loader_id := ""
 	
-	# 選項
-	if options != null :
-		# 試取得 讀取器
-		if options.has("loader") :
-			var opt_loader_id = options["loader"]
-			if opt_loader_id != "" and self.id_to_loader.has(opt_loader_id) :
-				loader_id = opt_loader_id
-				loader = self.id_to_loader[loader_id]
+	var opt_loader_id = ""
+	if options != null and options.has("loader") :
+		opt_loader_id = options["loader"]
+	
+	if opt_loader_id != "" and self.id_to_loader.has(opt_loader_id) :
+		loader_id = opt_loader_id
+		loader = self.id_to_loader[loader_id]
+	else :
+		for id in self.id_to_loader :
+			var each = self.id_to_loader[id]
+			if each.has_method("res_can_handle") and each.res_can_handle(full_path, options) :
+				loader_id = id
+				loader = each
+				break
 	
 	var res_info = null
 	# 若 該讀取器 存在 該路徑資源 則 取用

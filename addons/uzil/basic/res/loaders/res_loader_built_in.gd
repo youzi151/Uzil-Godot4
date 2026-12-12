@@ -72,6 +72,11 @@ func _init (res_inst) :
 
 # Interface ==================
 
+## 是否處理 此路徑
+## 不判斷其他讀取器. 任何路徑皆可, 較特定的讀取器需註冊在此讀取器之前.
+func res_can_handle (_full_path: String, _options = null) -> bool :
+	return true
+
 ## 檢查 資源是否存在
 func res_exist (full_path: String, options = null) :
 	return self.full_path_to_res_info.has(full_path)
