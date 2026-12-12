@@ -21,6 +21,9 @@ var typ = null
 ## 變數
 var v := {}
 
+## 標記
+var flags := {}
+
 # GDScript ===================
 
 func _init () :
