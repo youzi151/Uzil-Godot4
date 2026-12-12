@@ -66,8 +66,7 @@ func _ready () :
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process (_dt: float) :
-	if Engine.is_editor_hint() : return
-	
+	#if Engine.is_editor_hint() : return
 	if self.mode == TextureSetMode.NODE :
 		if self._last_texture != self._get_tex_from_node() :
 			self.refresh()

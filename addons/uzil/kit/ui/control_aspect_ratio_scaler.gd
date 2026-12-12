@@ -102,17 +102,18 @@ func _refresh () :
 	
 	# 來源 尺寸 與 實際尺寸(縮放過的)
 	var src_size := Vector2.ONE
-	var src_size_rect := Vector2.ONE
+	#var src_size_rect := Vector2.ONE
 	# 取 來源
 	if self.src_target != null :
 		src_size = self.src_target.size
-		src_size_rect = self.src_target.get_global_rect().size
+		#src_size_rect = self.src_target.get_global_rect().size
+		#print("%s are %s / %s" % [self.src_target.name, src_size, src_size_rect])
 	# 或 取root為來源
 	else :
 		if Engine.is_editor_hint() : return
 		if not self.is_inside_tree() : return
 		src_size = self.get_tree().root.size
-		src_size_rect = src_size
+		#src_size_rect = src_size
 	
 	self._is_ignore_refresh = true
 	
@@ -137,9 +138,9 @@ func _refresh () :
 				is_fit_width = dst_content_ratio > src_target_ratio
 	# 貼合 寬 或 高
 	if is_fit_width :
-		scale = src_size_rect.x / self.dst_content.size.x
+		scale = src_size.x / self.dst_content.size.x
 	else :
-		scale = src_size_rect.y / self.dst_content.size.y
+		scale = src_size.y / self.dst_content.size.y
 	
 	# 若要自動調整另一邊尺寸
 	if is_resize_other_side :

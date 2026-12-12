@@ -39,11 +39,18 @@ extends Node
 var _is_hover := false
 ## 是否按壓
 var _is_btn_down := false
+## 是否關閉
+var _is_disabled := false
 
 # GDScript ===================
 
 func _ready () :
 	self._target_setup(null, self.target)
+
+func _process (_dt) :
+	if self.target.disabled != self._is_disabled :
+		self._is_disabled = self.target.disabled
+		self.update_color()
 
 # Extends ====================
 
@@ -108,6 +115,8 @@ func _target_setup (last_target, new_target) :
 		# 抓取 原始顏色
 		if self.is_auto_setup_original_color :
 			self.original_color = new_target.modulate
+		
+		self._is_disabled = new_target.disabled
 		
 		# 向 目標 註冊 事件
 		if not new_target.mouse_entered.is_connected(self.on_hover) :
