@@ -28,10 +28,12 @@ func _ready () :
 
 ## 啟用卡片
 func _card_active (_options: Dictionary) :
+	self.visible = true
 	self.video_bg_node.set_video(self._get_bid_user(), self.video_name, self.priority)
 
 ## 關閉卡片
 func _card_deactive (_options: Dictionary) :
+	self.visible = false
 	self.video_bg_node.clear_video(self._get_bid_user())
 
 # Public =====================
